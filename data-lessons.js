@@ -1,0 +1,677 @@
+/* data-lessons.js: the curriculum. Each ex.play string uses the sequence syntax: C4 D4:2 E4+G4+B4 _:1 */
+window.PP = window.PP || {};
+PP.STAGES = [
+  {
+    id: 1, title: 'First Contact', weeks: 'Weeks 1–2', level: 'Beginner',
+    blurb: 'Find your way around the keyboard, set up your hands and learn what the notes on the page mean.',
+    lessons: [
+      {
+        id: '1.1', title: 'The keyboard map', mins: 20,
+        goals: ['Sit so your arms and wrists stay relaxed', 'Find any C by looking at the black keys', 'Name every white key'],
+        warm: 'Sit on the front half of the bench with forearms level to the keys and shoulders loose. Drop each finger onto a key five times, letting the weight of your arm do the work.',
+        learn: [
+          'The keyboard repeats seven letter names: A B C D E F G. Black keys come in groups of two and three. C is the white key just left of every group of two black keys. F is just left of every group of three.',
+          'Right is higher, left is lower. The C nearest the centre of the keyboard is middle C, written C4. The next C up is C5, and the same letter again is always one octave away.',
+          'Each black key is named from its white neighbour. Sharp (♯) means the black key to the right, flat (♭) the black key to the left. One black key has two names, such as C♯ and D♭. That is called an enharmonic pair.'
+        ],
+        ex: [
+          { t: 'Find every C', d: 'Press each C from the lowest to the highest on your instrument and say its name. Count how many octaves you have.', play: 'C3 C4 C5', bpm: 70 },
+          { t: 'Walk the white keys', d: 'With one finger, play C D E F G A B C. Say each name as you press it.', play: 'C4 D4 E4 F4 G4 A4 B4 C5', bpm: 100 },
+          { t: 'Every key in order', d: 'Play every key, black and white, from C up to the next C. This is the chromatic scale.', play: 'C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5', bpm: 160 }
+        ],
+        check: ['I can find every C and every F without counting from the left', 'I can name all the white keys quickly', 'I know that each black key has two names'],
+        links: { theory: 'notes', ear: 'direction' }
+      },
+      {
+        id: '1.2', title: 'Fingers and five-finger position', mins: 25,
+        goals: ['Number your fingers 1 to 5 from the thumb', 'Play C to G in each hand with even tone', 'Keep curved fingers and a loose wrist'],
+        warm: 'Shake out both hands. Rest your right hand on C D E F G with a curved shape, as if holding a small ball.',
+        learn: [
+          'Fingers are numbered 1 to 5 from the thumb. In C position your right hand plays 1 = C, 2 = D, 3 = E, 4 = F, 5 = G. Your left hand mirrors it an octave lower: 5 = C, 4 = D, 3 = E, 2 = F, 1 = G.',
+          'Play from the fingertip with a firm knuckle bridge. Let each note ring for its full length and release it just as the next one arrives, with no overlap and no gap.',
+          'Slow and even beats fast and uneven. Make every note the same volume before you add speed.'
+        ],
+        ex: [
+          { t: 'Right hand up and down', d: 'Fingers 1 2 3 4 5 4 3 2 1. Slowly, evenly.', play: 'C4 D4 E4 F4 G4 F4 E4 D4 C4:2', bpm: 80 },
+          { t: 'Left hand up and down', d: 'Fingers 5 4 3 2 1 2 3 4 5, starting on C below middle C.', play: 'C3 D3 E3 F3 G3 F3 E3 D3 C3:2', bpm: 80 },
+          { t: 'Skips: 1 3 5', d: 'Skip a finger each time. This is the shape of a chord.', play: 'C4 E4 G4 E4 C4:2', bpm: 80 }
+        ],
+        check: ['Both hands play C to G evenly at 60 beats per minute', 'My wrist stays level and relaxed', 'I can play 1-3-5 without looking down'],
+        links: { theory: 'notes', ear: 'direction' }
+      },
+      {
+        id: '1.3', title: 'Pulse and note values', mins: 20,
+        goals: ['Keep a steady beat with the metronome', 'Count whole, half and quarter notes in 4/4', 'Recognise a rest'],
+        warm: 'Switch on the metronome at 60 and tap the beat on your knee. Count 1 2 3 4 out loud for a minute.',
+        learn: [
+          'Music rides on a steady pulse. Bars group the pulses, and the time signature tells you how many. In 4/4 there are four quarter-note beats in every bar.',
+          'A quarter note lasts one beat, a half note two, a whole note four. A rest is silence for the same length. Count through rests, because the beat never stops.',
+          'Use the metronome from now on. If you cannot keep time at a speed, slow the metronome down. Speed is the last thing to add.'
+        ],
+        ex: [
+          { t: 'Quarter notes', d: 'One note on every click. Count 1 2 3 4.', play: 'C4 C4 C4 C4 D4 D4 D4 D4', bpm: 70 },
+          { t: 'Mixed values', d: 'Count aloud. The half note lasts for two counts and the whole note for four.', play: 'E4 E4 G4:2 E4:2 C4:2 C4:4', bpm: 70 },
+          { t: 'A rest in the bar', d: 'Count the silent beat. The rest is part of the music.', play: 'C4 D4 E4 _ E4 D4 C4 _', bpm: 70 }
+        ],
+        check: ['I can play along with the metronome at 60 without drifting', 'I can tell a quarter, half and whole note apart on the page', 'I count the rests silently'],
+        links: { theory: 'rhythm' },
+        widgets: ['rhythmLab']
+      },
+      {
+        id: '1.4', title: 'Reading the staff', mins: 30,
+        goals: ['Read the five notes of C position in treble and bass clef', 'Know middle C sits between the two staves', 'Name notes on the lines and spaces'],
+        warm: 'Play C to G slowly in each hand and say each note name aloud.',
+        learn: [
+          'Notes live on a staff of five lines. The treble clef (right hand) curls around the G above middle C. The bass clef (left hand) has its two dots around the F below middle C. Middle C sits on a short ledger line between the staves.',
+          'Treble lines from the bottom are E G B D F (Every Good Boy Does Fine). Spaces spell F A C E. Bass lines are G B D F A (Good Boys Do Fine Always) and spaces are A C E G (All Cows Eat Grass).',
+          'Do not read by counting lines. Learn anchor notes (middle C, treble G, bass F) and read everything else as steps and skips away from them.'
+        ],
+        ex: [
+          { t: 'Flashcards: five notes', d: 'Use the note reader below on the first range until you answer without thinking.', play: 'C4 D4 E4 F4 G4', bpm: 100 },
+          { t: 'Flashcards: full octave', d: 'Move to the one-octave range, then try both clefs mixed.', play: 'C4 E4 G4 C5', bpm: 100 }
+        ],
+        check: ['I can name any note in C position instantly', 'I know where middle C is on both staves', 'I can read stepwise and skipping patterns'],
+        links: { theory: 'reading' },
+        widgets: ['noteReader']
+      }
+    ]
+  },
+  {
+    id: 2, title: 'Hands Together', weeks: 'Weeks 3–5', level: 'Beginner',
+    blurb: 'Build your first scale, learn the shape of a chord and play a tune with an accompaniment.',
+    lessons: [
+      {
+        id: '2.1', title: 'Whole steps, half steps and five-finger patterns', mins: 25,
+        goals: ['Tell a half step from a whole step', 'Build a major five-finger pattern from any note', 'Play patterns in C, G and F'],
+        warm: 'Play C-position up and down with each hand. Then play every key from C to the next C with one finger.',
+        learn: [
+          'A half step is the distance to the very next key, black or white. A whole step skips one key. E to F and B to C are half steps because no black key sits between them.',
+          'A major five-finger pattern is whole, whole, half, whole (W W H W). C position fits this. In G position you play G A B C D, and in F position F G A B♭ C. Finger 4 plays the black key in F.',
+          'You are already thinking in intervals. The same shape works from any starting note.'
+        ],
+        ex: [
+          { t: 'G position', d: 'Right hand: 1 on G. Left hand: 5 on G, an octave lower.', play: 'G4 A4 B4 C5 D5 C5 B4 A4 G4:2', bpm: 90 },
+          { t: 'F position', d: 'Finger 4 reaches the black key B♭.', play: 'F4 G4 A4 Bb4 C5 Bb4 A4 G4 F4:2', bpm: 90 },
+          { t: 'Compare the shapes', d: 'Play C, G and F positions one after the other and notice that the pattern sounds the same.', play: 'C4 D4 E4 F4 G4 G4 A4 B4 C5 D5 F4 G4 A4 Bb4 C5', bpm: 120 }
+        ],
+        check: ['I can find half steps on the keyboard', 'I can play major five-finger patterns on C, G and F', 'I understand W W H W'],
+        links: { theory: 'intervals', ear: 'intervals' }
+      },
+      {
+        id: '2.2', title: 'The C major scale', mins: 30,
+        goals: ['Play one octave of C major with the correct fingering', 'Cross the thumb under smoothly', 'Play hands separately, then together'],
+        warm: 'Play C and G five-finger patterns with each hand.',
+        learn: [
+          'A major scale is W W H W W W H. For C major that is all the white keys. Right-hand fingering is 1 2 3 1 2 3 4 5. Left-hand fingering is 5 4 3 2 1 3 2 1.',
+          'The thumb passes under the hand, not the hand over the thumb. Keep the wrist level and the elbow slightly forward as you cross.',
+          'Practice hands separately first. Then play the two hands together an octave apart at a slow tempo, with the metronome.'
+        ],
+        ex: [
+          { t: 'One octave up and down', d: 'Right hand only. Fingers 1 2 3 1 2 3 4 5, then back.', play: 'C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4:2', bpm: 100 },
+          { t: 'Left hand', d: 'Fingers 5 4 3 2 1 3 2 1. Same notes, an octave lower.', play: 'C3 D3 E3 F3 G3 A3 B3 C4 B3 A3 G3 F3 E3 D3 C3:2', bpm: 100 },
+          { t: 'Hands together', d: 'Both hands an octave apart. Start at 60 bpm.', play: 'C3+C4 D3+D4 E3+E4 F3+F4 G3+G4 A3+A4 B3+B4 C4+C5:2', bpm: 80 }
+        ],
+        check: ['I can play C major up and down with each hand at 80 bpm', 'My thumb crosses without a bump', 'Hands together works at a slow tempo'],
+        links: { theory: 'major-scale', ear: 'scales' }
+      },
+      {
+        id: '2.3', title: 'Left-hand chords and broken patterns', mins: 30,
+        goals: ['Build C, F and G chords', 'Play a block-chord I–IV–V–I', 'Play a broken-chord and Alberti pattern'],
+        warm: 'C major scale with each hand, then 1-3-5 in C position.',
+        learn: [
+          'A triad stacks two thirds: root, third, fifth. C major is C E G, F major is F A C, G major is G B D. These are the three chords that carry most simple songs: I, IV and V.',
+          'Keep the left hand compact. Play F as C F A (second inversion) and G as B D G (first inversion) so your hand barely moves between chords.',
+          'Breaking a chord into notes gives you accompaniment patterns. The Alberti pattern is low, high, middle, high.'
+        ],
+        ex: [
+          { t: 'Block chords I–IV–V–I', d: 'Left hand only, close position.', play: 'C3+E3+G3:2 C3+F3+A3:2 B2+D3+G3:2 C3+E3+G3:2', bpm: 90 },
+          { t: 'Broken chord', d: 'Bottom to top and back down. Keep it even.', play: 'C3 E3 G3 E3 C3 E3 G3 E3', bpm: 110 },
+          { t: 'Alberti bass', d: 'Low, high, middle, high.', play: 'C3 G3 E3 G3 C3 G3 E3 G3 B2 G3 D3 G3 B2 G3 D3 G3', bpm: 120 }
+        ],
+        check: ['I can play I, IV and V in C with the left hand', 'I can switch between them without looking', 'I can play an Alberti pattern in time'],
+        links: { theory: 'triads', ear: 'triads' }
+      },
+      {
+        id: '2.4', title: 'Your first piece: melody with accompaniment', mins: 35,
+        goals: ['Play a short melody with the right hand', 'Add simple left-hand chords', 'Practise with the learning method: chunk, slow, join'],
+        warm: 'C major scale hands together, then C–F–G–C block chords.',
+        learn: [
+          'The melody of Ode to Joy (Beethoven, public domain) fits C position almost entirely. It is a perfect first piece.',
+          'Method: split into two-bar chunks, practise each hand alone, then hands together at half speed. Loop any bar that fails. Join the chunks last.',
+          'Add the left hand on beat 1 of each bar: a C chord for the first two bars, G for the next, then back to C. Stay quiet in the left hand so the melody sings.'
+        ],
+        ex: [
+          { t: 'Melody (right hand)', d: 'First phrase, then the second. Watch the dotted rhythm near the end.', play: 'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:0.5 D4:2', bpm: 100 },
+          { t: 'Left-hand chords', d: 'Hold each chord for a bar of four beats.', play: 'C3+E3+G3:4 C3+E3+G3:4 B2+D3+G3:4 C3+E3+G3:4', bpm: 100 }
+        ],
+        check: ['I can play the melody without stopping', 'I can add the left-hand chords', 'Both hands together at half tempo'],
+        links: { theory: 'rhythm' }
+      }
+    ]
+  },
+  {
+    id: 3, title: 'Keys & Chords', weeks: 'Weeks 6–9', level: 'Beginner to intermediate',
+    blurb: 'Scales in more keys, triads and inversions, the progressions that run through pop and folk, and minor keys.',
+    lessons: [
+      {
+        id: '3.1', title: 'Sharps, flats and key signatures', mins: 35,
+        goals: ['Play G, D and F major scales', 'Read a key signature', 'Know which notes are altered in each key'],
+        warm: 'C major scale, then G position and F position five-finger patterns.',
+        learn: [
+          'Every major scale uses the same pattern W W H W W W H. Starting on a different note means some notes must be raised or lowered to keep the pattern. A key signature lists those changes once, at the start of the line.',
+          'G major has one sharp (F♯). D major has two (F♯ C♯). F major has one flat (B♭). Right-hand fingering for G and D is the same as C (1 2 3 1 2 3 4 5). F major uses 1 2 3 4 1 2 3 4.',
+          'Learn one new scale a week and always play it in two ways: hands separately, then together. Check yourself against the scale explorer below.'
+        ],
+        ex: [
+          { t: 'G major', d: 'One sharp: F♯.', play: 'G3 A3 B3 C4 D4 E4 F#4 G4 F#4 E4 D4 C4 B3 A3 G3:2', bpm: 110 },
+          { t: 'D major', d: 'Two sharps: F♯ and C♯.', play: 'D4 E4 F#4 G4 A4 B4 C#5 D5 C#5 B4 A4 G4 F#4 E4 D4:2', bpm: 110 },
+          { t: 'F major', d: 'One flat: B♭. The right hand uses 1 2 3 4 1 2 3 4.', play: 'F3 G3 A3 Bb3 C4 D4 E4 F4 E4 D4 C4 Bb3 A3 G3 F3:2', bpm: 110 }
+        ],
+        check: ['G, D and F major are comfortable hands separately', 'I can say the sharps or flats in each key', 'I can find the key from a signature'],
+        links: { theory: 'major-scale', ear: 'scales' },
+        widgets: [['scaleExplorer', { root: 'G', scale: 'major' }]]
+      },
+      {
+        id: '3.2', title: 'Triads and inversions', mins: 30,
+        goals: ['Build major and minor triads on any note', 'Play three positions of a triad', 'Hear the difference between major and minor'],
+        warm: 'G, D and F major scales.',
+        learn: [
+          'A major triad is root, major third (4 half steps), perfect fifth (7). A minor triad lowers the third by a half step. That one note changes the colour.',
+          'Inversions put a different note on the bottom. C major: C E G (root position), E G C (first inversion), G C E (second inversion). Same chord, three voicings.',
+          'Practise moving through the three inversions smoothly in both hands, then across several keys.'
+        ],
+        ex: [
+          { t: 'C major inversions', d: 'Root, first, second, then back to root an octave up.', play: 'C4+E4+G4:2 E4+G4+C5:2 G4+C5+E5:2 C5+E5+G5:2', bpm: 90 },
+          { t: 'Major then minor', d: 'Only the third moves.', play: 'C4+E4+G4:2 C4+Eb4+G4:2 F4+A4+C5:2 F4+Ab4+C5:2', bpm: 90 }
+        ],
+        check: ['I can build any major or minor triad', 'I can play three inversions of C, F and G', 'I hear major versus minor'],
+        links: { theory: 'triads', ear: 'triads' },
+        widgets: [['chordExplorer', { root: 'C', q: 'maj' }]]
+      },
+      {
+        id: '3.3', title: 'Progressions that carry songs', mins: 35,
+        goals: ['Play I–IV–V–I and I–V–vi–IV in C and G', 'Use Roman numerals to think in any key', 'Coordinate chords in the left hand with a melody on top'],
+        warm: 'Triad inversions in C, F and G.',
+        learn: [
+          'Roman numerals name chords by their place in the scale. In C, I = C, IV = F, V = G and vi = Am. Because numerals work in any key, you can transpose a whole song by thinking in numbers.',
+          'Two progressions cover a remarkable amount of music: I–IV–V–I and I–V–vi–IV (C–G–Am–F). Learn both until you can play them in C, G, F and D without reading.',
+          'Try singing or playing a simple melody on the right while the left plays the chords.'
+        ],
+        ex: [
+          { t: 'I–V–vi–IV in C', d: 'Hold each chord for a bar, right hand on a close inversion.', play: 'C4+E4+G4:4 B3+D4+G4:4 C4+E4+A4:4 C4+F4+A4:4', bpm: 90 },
+          { t: 'ii–V–I preview', d: 'This progression is the core of jazz. We return to it in Stage 5.', play: 'D4+F4+A4:4 B3+D4+G4:4 C4+E4+G4:4', bpm: 90 }
+        ],
+        check: ['I can play I–IV–V–I in three keys', 'I can play I–V–vi–IV in C and G', 'I can name a chord by its Roman numeral'],
+        links: { theory: 'diatonic', ear: 'progressions' },
+        widgets: [['diatonic', { root: 'C', sevenths: false }]]
+      },
+      {
+        id: '3.4', title: 'Rhythm: eighths, dots, ties and 3/4', mins: 30,
+        goals: ['Count eighth notes with "and"', 'Play dotted rhythms and ties', 'Feel the difference between 4/4 and 3/4'],
+        warm: 'Clap quarter notes with the metronome at 70.',
+        learn: [
+          'Eighth notes are two per beat. Count 1-and-2-and-3-and-4-and, tapping your foot on the numbers. A dot adds half the note’s value, so a dotted quarter lasts one and a half beats. A tie joins two notes into one longer sound.',
+          'In 3/4 time (waltz) there are three beats per bar and the first is strongest: oom-pah-pah, in the left hand.',
+          'Rhythm errors hide behind correct notes. Clap the rhythm on its own before you play it.'
+        ],
+        ex: [
+          { t: 'Eighths and quarters', d: 'Count 1-and-2-and aloud.', play: 'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4 G4 A4:0.5 G4:0.5 F4:0.5 E4:0.5 C4:2', bpm: 90 },
+          { t: 'Waltz accompaniment', d: 'Low note, then two chords. Strong-weak-weak.', play: 'C3 E3+G3 E3+G3 G2 D3+F3 D3+F3 C3 E3+G3 E3+G3', bpm: 130 }
+        ],
+        check: ['I can count and play eighth-note passages', 'I can play a dotted quarter and an eighth', 'I can keep 3/4 feel'],
+        links: { theory: 'rhythm' },
+        widgets: ['rhythmLab']
+      },
+      {
+        id: '3.5', title: 'Minor keys', mins: 30,
+        goals: ['Play A minor in natural, harmonic and melodic forms', 'Know that each major key has a relative minor', 'Play a minor progression'],
+        warm: 'C major scale and I–V–vi–IV.',
+        learn: [
+          'The relative minor starts on the sixth note of the major scale and shares its key signature. A minor is the relative of C major, so it has no sharps or flats.',
+          'Natural minor is the plain scale. Harmonic minor raises the seventh by a half step (G♯ in A minor) to make a stronger pull to the tonic. Melodic minor raises the sixth and seventh going up.',
+          'A minor progression: Am–Dm–E–Am. E major uses the raised G♯, which is the harmonic minor sound.'
+        ],
+        ex: [
+          { t: 'Natural minor', d: 'A B C D E F G A.', play: 'A3 B3 C4 D4 E4 F4 G4 A4', bpm: 120 },
+          { t: 'Harmonic minor', d: 'The G♯ leaves a gap of a step and a half.', play: 'A3 B3 C4 D4 E4 F4 G#4 A4', bpm: 120 },
+          { t: 'Melodic minor (up)', d: 'F♯ and G♯ going up.', play: 'A3 B3 C4 D4 E4 F#4 G#4 A4', bpm: 120 },
+          { t: 'Minor progression', d: 'Am, Dm, E, Am.', play: 'A3+C4+E4:4 D3+F3+A3:4 E3+G#3+B3:4 A2+C3+E3:4', bpm: 90 }
+        ],
+        check: ['I can play A minor three ways', 'I know the relative minor of C, G and F', 'I can hear minor versus major'],
+        links: { theory: 'minor-scales', ear: 'scales' },
+        widgets: [['scaleExplorer', { root: 'A', scale: 'harmonic' }]]
+      }
+    ]
+  },
+  {
+    id: 4, title: 'Fluency', weeks: 'Weeks 10–14', level: 'Intermediate',
+    blurb: 'All twelve keys, the habits that make you a reader, expression, and the way to learn a piece without wasting time.',
+    lessons: [
+      {
+        id: '4.1', title: 'The circle of fifths and all twelve keys', mins: 35,
+        goals: ['Use the circle of fifths to find any key signature', 'Plan one new major scale per week', 'Play the C, G, D, A and E scales in two octaves'],
+        warm: 'G, D and F major scales.',
+        learn: [
+          'Move up a fifth (clockwise) and you add a sharp. Move up a fourth (counter-clockwise) and you add a flat. Seven sharps or flats is the limit. The circle also lists each key’s relative minor.',
+          'Learn a scale in this order: the notes, then right hand, then left hand, then hands together, then two octaves. Fingering for B, F♯ and D♭ has the thumb on a white key and the long fingers on black.',
+          'A weekly plan: C and G week one, D and A week two, E and B week three, F and B♭ week four, then the remaining flat keys.'
+        ],
+        ex: [{ t: 'Explore the circle', d: 'Click a key to hear its scale and see its chords and key signature.', play: 'C4 G4 D5', bpm: 90 }],
+        check: ['I can name the key signature of any major key', 'I have played a new scale this week', 'I can name each key’s relative minor'],
+        links: { theory: 'major-scale' },
+        widgets: ['circle']
+      },
+      {
+        id: '4.2', title: 'A sight-reading routine', mins: 25,
+        goals: ['Build a 5-minute daily reading habit', 'Keep going through mistakes', 'Scan the key, time signature and range first'],
+        warm: 'Note flashcards, both clefs, one octave.',
+        learn: [
+          'Sight-reading is a separate skill from learning a piece. Use easy material, two or three levels below your level, every day for five minutes.',
+          'Before you play: check the key signature, time signature, rhythm patterns and the range of each hand. Set a tempo slow enough that you will not stop. Count one bar before you start.',
+          'Never go back. The goal is to keep the pulse and recover. If you miss a note, skip to the next beat.'
+        ],
+        ex: [{ t: 'Daily flashcards', d: 'Use mixed clefs and the full-staff range until every card is instant.', play: 'C4 E4 G4', bpm: 90 }],
+        check: ['I have a daily sight-reading slot', 'I can read the notes in a five-finger position without looking', 'I can keep going after a mistake'],
+        links: { theory: 'reading' },
+        widgets: ['noteReader']
+      },
+      {
+        id: '4.3', title: 'Dynamics, articulation and pedal', mins: 30,
+        goals: ['Control soft and loud (p, mf, f) and crescendo', 'Play legato and staccato on purpose', 'Use the sustain pedal cleanly'],
+        warm: 'Scales with exaggerated dynamics: very soft going up, loud coming down.',
+        learn: [
+          'Dynamics are the weight of the arm, not a faster finger. Practise a C major scale getting louder going up and softer coming down.',
+          'Legato means connected, staccato means short. Play a scale legato, then staccato, then one hand of each.',
+          'For legato pedal, press the pedal just after you play the chord, then lift and press again exactly when the chord changes. The pedal should never blur two chords together.'
+        ],
+        ex: [
+          { t: 'Crescendo and diminuendo', d: 'Listen: soft to loud on the way up.', play: 'C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4', bpm: 140 },
+          { t: 'Staccato scale', d: 'Short notes with silence between.', play: 'C4:0.5 _:0.5 D4:0.5 _:0.5 E4:0.5 _:0.5 F4:0.5 _:0.5 G4:0.5', bpm: 120 }
+        ],
+        check: ['I can play a scale with a smooth crescendo', 'I can change pedal cleanly on chord changes', 'I can play legato and staccato on demand'],
+        links: {}
+      },
+      {
+        id: '4.4', title: 'Accompaniment patterns and chord symbols', mins: 35,
+        goals: ['Read chord symbols (C, Am, G7, Cmaj7)', 'Play four accompaniment patterns', 'Play a lead sheet'],
+        warm: 'I–IV–V–I in C, G and F.',
+        learn: [
+          'A lead sheet gives you the melody and chord symbols but not the left hand. You decide how to play the chords. Letters name the root; "m" means minor; "7" adds a flat seventh; "maj7" adds a major seventh.',
+          'Four patterns to learn: block chords, broken chords, Alberti and the ballad arpeggio (root, fifth, root, third, fifth, third). Choose by tempo and mood.',
+          'Chord symbols are the bridge to jazz. In Stage 5 they get a fourth note.'
+        ],
+        ex: [
+          { t: 'Ballad arpeggio', d: 'Root, fifth, octave, third, fifth, third.', play: 'C3 G3 C4 E4 G4 E4 C4 G3', bpm: 110 },
+          { t: 'Pop pattern', d: 'Hold the root, play chords on the off-beats.', play: 'C3 _:0.5 E3+G3:0.5 _ E3+G3 C3 _:0.5 E3+G3:0.5 _ E3+G3', bpm: 100 }
+        ],
+        check: ['I can read letter chord symbols', 'I can play four accompaniment patterns', 'I can play a chord chart in time'],
+        links: { theory: 'diatonic', ear: 'progressions' }
+      },
+      {
+        id: '4.5', title: 'How to learn a piece well', mins: 25,
+        goals: ['Use a repeatable practice method', 'Record and review yourself', 'Choose repertoire at the right level'],
+        warm: 'Your usual scales.',
+        learn: [
+          'The practice method: listen to the piece, mark the sections, then work two bars at a time. Hands alone first. Slow tempo with the metronome. Loop only the hard bars. Raise the tempo in small steps (about 4 bpm) and only after three clean repetitions.',
+          'Record yourself once a week. The recording hears what you cannot hear while playing. It also shows progress.',
+          'Repertoire ideas that are in the public domain: Bach’s Minuet in G (from the Notebook for Anna Magdalena Bach), Satie’s Gymnopédie No. 1 and simplified Chopin preludes. Choose pieces where you can play 80% at tempo.'
+        ],
+        ex: [],
+        check: ['I have a piece I am learning with this method', 'I recorded myself this week', 'I know my slowest bar and how I will fix it'],
+        links: {}
+      }
+    ]
+  },
+  {
+    id: 5, title: 'Seventh Chords & ii–V–I', weeks: 'Weeks 15–20', level: 'Advanced: jazz starts here', advanced: true,
+    blurb: 'The harmony of jazz begins with four-note chords. You learn the four main qualities, the chords of the major scale, the ii–V–I and the swing feel.',
+    prereq: 'You are ready when you can play every major scale you have learned with both hands, play triads in inversions and read a chord chart.',
+    lessons: [
+      {
+        id: '5.1', title: 'The four chords of jazz', mins: 35,
+        goals: ['Build maj7, 7, m7 and m7♭5 on any root', 'Hear the difference between them', 'Play them in the right hand with a root in the left'],
+        warm: 'Triad inversions in C, F and G. Then the C major scale hands together.',
+        learn: [
+          'Add another third on top of a triad and you get a seventh chord. Four types cover most of jazz. Cmaj7 (C E G B) is smooth and open. C7 (C E G B♭) is the dominant: it wants to move. Cm7 (C E♭ G B♭) is mellow. Cm7♭5 (C E♭ G♭ B♭) is darker and also called half-diminished.',
+          'Compare them by changing one note. Lower the 7th of maj7 and you have 7. Lower the 3rd of 7 and you have m7. Lower the 5th of m7 and you have m7♭5.',
+          'Play each type from the same root, then from different roots, until you can name the sound.'
+        ],
+        ex: [
+          { t: 'Four qualities on C', d: 'maj7, 7, m7, m7♭5. Change only one note at a time.', play: 'C4+E4+G4+B4:3 C4+E4+G4+Bb4:3 C4+Eb4+G4+Bb4:3 C4+Eb4+Gb4+Bb4:3', bpm: 80 },
+          { t: 'Same qualities on F', d: 'Check you can find them without the chart.', play: 'F3+A3+C4+E4:3 F3+A3+C4+Eb4:3 F3+Ab3+C4+Eb4:3 F3+Ab3+B3+Eb4:3', bpm: 80 }
+        ],
+        check: ['I can build maj7, 7, m7 and m7♭5 from any root', 'I can name them by ear', 'I know the one-note differences'],
+        links: { theory: 'seventh-chords', ear: 'sevenths' },
+        widgets: [['chordExplorer', { root: 'C', q: 'maj7' }]]
+      },
+      {
+        id: '5.2', title: 'The chords of the major scale', mins: 35,
+        goals: ['Stack sevenths on every degree', 'Learn Imaj7 ii7 iii7 IVmaj7 V7 vi7 viiø7', 'Hear tonic, subdominant and dominant roles'],
+        warm: 'The four qualities on C, then F.',
+        learn: [
+          'Stack thirds on each note of a major scale using only notes of the scale and you get these seventh chords: Imaj7, ii7, iii7, IVmaj7, V7, vi7 and viiø7. In C they are Cmaj7, Dm7, Em7, Fmaj7, G7, Am7 and Bm7♭5.',
+          'Chords fall into three jobs. Tonic chords (I, iii, vi) feel at rest. Subdominant chords (ii, IV) move away from home. Dominant chords (V, viiø) pull strongly back to I.',
+          'Learn this table in C, F and G first, then add the rest. This is the vocabulary of every jazz standard.'
+        ],
+        ex: [
+          { t: 'Every diatonic seventh in C', d: 'Listen to the pattern of qualities.', play: 'C4+E4+G4+B4:2 D4+F4+A4+C5:2 E4+G4+B4+D5:2 F4+A4+C5+E5:2 G4+B4+D5+F5:2 A4+C5+E5+G5:2 B4+D5+F5+A5:2 C5+E5+G5+B5:4', bpm: 90 }
+        ],
+        check: ['I can name the seventh chord on each degree of C, F and G', 'I know which are major, minor, dominant and half-diminished', 'I can play them in the right hand with a root in the left'],
+        links: { theory: 'diatonic', ear: 'sevenths' },
+        widgets: [['diatonic', { root: 'C', sevenths: true }]]
+      },
+      {
+        id: '5.3', title: 'ii–V–I and guide tones', mins: 40,
+        goals: ['Play ii–V–I in C, F and G', 'Find the 3rd and 7th (guide tones) in each chord', 'Hear how the 7th falls to the next 3rd'],
+        warm: 'Diatonic sevenths in C. Then the three chords Dm7, G7 and Cmaj7 in close position.',
+        learn: [
+          'ii–V–I is the most common progression in jazz. In C: Dm7–G7–Cmaj7. Each chord leads naturally to the next, and most standards are chains of them.',
+          'The 3rd and 7th of a chord define its quality, so they are called guide tones. In a ii–V–I the 7th of each chord falls by a half step to the 3rd of the next: C (7th of Dm7) falls to B (3rd of G7), and F (7th of G7) falls to E (3rd of Cmaj7). Learn to hear these two lines.',
+          'Play with a shell voicing in the left hand: root plus 7th (or root plus 3rd), with the right hand adding other notes.'
+        ],
+        ex: [
+          { t: 'Guide-tone lines', d: 'Line 1 (3rds and 7ths): F, F, E. Line 2: C, B, B. Hear both.', play: 'F4 F4 E4:2 C4 B3 B3:2', bpm: 90 },
+          { t: 'Shell voicings, version 1', d: 'Root and 7th, then root and 3rd, then root and 7th.', play: 'D2+C3:3 G2+B2:3 C2+B2:4', bpm: 80 },
+          { t: 'Shell voicings, version 2', d: 'Root and 3rd, then root and 7th, then root and 3rd.', play: 'D3+F3:3 G2+F3:3 C3+E3:4', bpm: 80 }
+        ],
+        check: ['I can play ii–V–I in C, F and G', 'I can find 3rds and 7ths without counting', 'I hear the 7th resolve down to the next 3rd'],
+        links: { theory: 'ii-v-i', ear: 'progressions', jazz: 'band', preset: 'ii-v-i' },
+        widgets: ['voicingLab']
+      },
+      {
+        id: '5.4', title: 'The 12-bar blues', mins: 35,
+        goals: ['Know the 12-bar blues form', 'Play it with shell voicings in two keys', 'Add one jazz substitution'],
+        warm: 'ii–V–I in C and F with shell voicings.',
+        learn: [
+          'The basic 12-bar blues: four bars of I7, two bars of IV7, two bars of I7, then V7, IV7, I7, V7 (or I7). In C: C7 C7 C7 C7 | F7 F7 C7 C7 | G7 F7 C7 G7.',
+          'Jazz blues adds movement: a ii–V into bar 5 (Gm7 C7), a diminished passing chord in bar 6 (F♯ dim7), and a ii–V–I turnaround at the end. The Jazz Lab has this progression ready to play with a band.',
+          'Play the form with just roots and sevenths in the left hand, then add the right hand. Listen to where you are in the 12 bars.'
+        ],
+        ex: [
+          { t: 'Blues in C: bars 1–4', d: 'Left hand shells: root and 7th.', play: 'C3+Bb3:4 C3+Bb3:4 C3+Bb3:4 C3+Bb3:4', bpm: 100 },
+          { t: 'Blues in C: bars 5–8', d: 'Move to IV7, then back to I7.', play: 'F3+Eb4:4 F3+Eb4:4 C3+Bb3:4 C3+Bb3:4', bpm: 100 },
+          { t: 'Blues in C: bars 9–12', d: 'V7, IV7, I7, V7.', play: 'G2+F3:4 F3+Eb4:4 C3+Bb3:4 G2+F3:4', bpm: 100 }
+        ],
+        check: ['I can play the blues form without the chart', 'I can say which bar I am in', 'I can add one substitution'],
+        links: { theory: 'forms', jazz: 'band', preset: 'blues' }
+      },
+      {
+        id: '5.5', title: 'Swing feel', mins: 30,
+        goals: ['Play swung eighth notes', 'Accent beats 2 and 4', 'Keep time with the ride rhythm'],
+        warm: 'Rhythm lab: straight eighths, then swung.',
+        learn: [
+          'Swing turns each pair of eighth notes into a long-short pattern, roughly two thirds and one third of the beat, like triplets with the middle note missing. It is a feel, not a precise ratio, and it relaxes at faster tempos.',
+          'Feel beats 2 and 4 as the strong beats (the hi-hat closes there). Tap your foot or snap on 2 and 4 while you play.',
+          'Practise a scale in swung eighths: it should sound loose and bouncy. Slight accents on the offbeats ("and") sound natural.'
+        ],
+        ex: [
+          { t: 'Straight eighths', d: 'Even. Compare with the next.', play: 'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5', bpm: 100 },
+          { t: 'Swung eighths', d: 'Long-short, long-short.', play: 'C4:0.667 D4:0.333 E4:0.667 F4:0.333 G4:0.667 A4:0.333 B4:0.667 C5:0.333', bpm: 100 }
+        ],
+        check: ['I can swing a scale at 120 bpm', 'I feel beats 2 and 4 strongly', 'I can play with the Jazz Lab band'],
+        links: { theory: 'rhythm', jazz: 'band', preset: 'blues' },
+        widgets: ['rhythmLab']
+      }
+    ]
+  },
+  {
+    id: 6, title: 'Voicings & Comping', weeks: 'Weeks 21–28', level: 'Advanced', advanced: true,
+    blurb: 'Rootless voicings, comping rhythms, ii–V–I in every key, minor ii–V–i and richer extensions.',
+    lessons: [
+      {
+        id: '6.1', title: 'Rootless voicings, Type A and Type B', mins: 40,
+        goals: ['Play Type A and B rootless voicings', 'Move between them with minimal motion', 'Voice a ii–V–I in C'],
+        warm: 'ii–V–I with shell voicings in C, F and G.',
+        learn: [
+          'When a bass player is present you do not need to play the root. Rootless voicings leave it out and put four notes in your left hand. Type A: 3 5 7 9 (or 3 13 7 9 on a dominant). Type B: 7 9 3 5 (or 7 9 3 13 on a dominant).',
+          'The two types fit together by only one or two small steps. In C: Dm7 (Type A: F A C E) → G7 (Type B: F A B E) → Cmaj7 (Type A: E G B D). Only C falls to B, then the rest move by half or whole steps. You can also start on Type B.',
+          'Practise each ii–V–I slowly until the motion is automatic. The Voicing Lab computes both orders in all twelve keys.'
+        ],
+        ex: [
+          { t: 'Start on Type A', d: 'F A C E, F A B E, E G B D.', play: 'F3+A3+C4+E4:3 F3+A3+B3+E4:3 E3+G3+B3+D4:4', bpm: 80 },
+          { t: 'Start on Type B', d: 'C E F A, B E F A, B D E G.', play: 'C4+E4+F4+A4:3 B3+E4+F4+A4:3 B3+D4+E4+G4:4', bpm: 80 }
+        ],
+        check: ['I can play both voicing orders in C', 'I can play them in F, B♭ and G', 'I hear the smooth voice-leading'],
+        links: { theory: 'ii-v-i', ear: 'sevenths', jazz: 'voicings' },
+        widgets: ['voicingLab']
+      },
+      {
+        id: '6.2', title: 'Comping rhythms', mins: 35,
+        goals: ['Play the Charleston rhythm', 'Anticipate chord changes', 'Leave space for a soloist'],
+        warm: 'Rhythm lab: Charleston pattern.',
+        learn: [
+          'Comping is accompanying a soloist. The classic rhythm is the Charleston: a long chord on beat 1 and a short chord on the "and" of 2. Learn to play it in every ii–V–I.',
+          'Other tools: play a chord an eighth note early (anticipation) before a change; sit out for a bar; play quarter-note stabs for a driving feel. The best comping is sparse and varied.',
+          'Listen to the band and react to the soloist, not to a pattern in your head.'
+        ],
+        ex: [
+          { t: 'Charleston on Cmaj7', d: 'Chord on 1, then the "and" of 2.', play: 'E3+G3+B3+D4:1.5 _:0.5 E3+G3+B3+D4:0.5 _:1.5', bpm: 100 }
+        ],
+        check: ['I can comp the Charleston without losing the beat', 'I can vary the rhythm every few bars', 'I leave space'],
+        links: { theory: 'rhythm', jazz: 'band', preset: 'ii-v-i' },
+        widgets: ['rhythmLab']
+      },
+      {
+        id: '6.3', title: 'ii–V–I in all twelve keys', mins: 40,
+        goals: ['Play the major ii–V–I in any key', 'Learn the cycle of fourths', 'Add a key per week'],
+        warm: 'ii–V–I in C, F and B♭ with Type A or B.',
+        learn: [
+          'Moving each ii–V–I up a fourth (C, F, B♭, E♭, A♭, D♭, G♭, B, E, A, D, G) visits every key. This cycle is the backbone of jazz harmony.',
+          'Plan: one new key each week with Types A and B, then the full cycle slowly with a metronome at 60 bpm.',
+          'Say the chord names aloud as you play. If you cannot name it, you do not know it yet.'
+        ],
+        ex: [{ t: 'Use the Voicing Lab', d: 'Press Next key (up a 4th) and play along.', play: 'F3+A3+C4+E4:3 F3+A3+B3+E4:3 E3+G3+B3+D4:4', bpm: 80 }],
+        check: ['I can play ii–V–I in six keys', 'I can name the chords in all twelve', 'I play the cycle at 60 bpm'],
+        links: { theory: 'ii-v-i', jazz: 'voicings' },
+        widgets: ['voicingLab']
+      },
+      {
+        id: '6.4', title: 'Minor ii–V–i and altered dominants', mins: 40,
+        goals: ['Play iim7♭5–V7♭9–im7', 'Hear the darker sound of the altered dominant', 'Play it in C, F and G minor'],
+        warm: 'Major ii–V–I in all keys you know.',
+        learn: [
+          'In a minor key the ii chord is half-diminished (Dm7♭5 in C minor), the V chord is dominant and tends to be altered (G7♭9 or G7alt), and the tonic is m7 (or m6).',
+          'An altered dominant adds tension tones: ♭9, ♯9, ♭5 (♯11) and ♭13. They all resolve into the tonic chord. Start with just ♭9.',
+          'Compare major and minor ii–V–I side by side: only the ii and the I change quality, but the mood changes completely.'
+        ],
+        ex: [
+          { t: 'Minor ii–V–i in C minor (Dm7♭5, G7♭9, Cm7)', d: 'Switch to the minor option in the Voicing Lab and play along.', play: 'F3+Ab3+C4+E4:3 F3+Ab3+B3+E4:3 Eb3+G3+Bb3+D4:4', bpm: 80 }
+        ],
+        check: ['I can play minor ii–V–i in three keys', 'I can hear an altered dominant', 'I can tell the minor from the major ii–V–I'],
+        links: { theory: 'extensions', ear: 'sevenths', jazz: 'band', preset: 'minor-ii-v-i' },
+        widgets: ['voicingLab']
+      },
+      {
+        id: '6.5', title: 'Extensions, alterations and the tritone substitution', mins: 40,
+        goals: ['Add 9ths and 13ths', 'Know the common alterations', 'Use the tritone substitution'],
+        warm: 'ii–V–I in your two strongest keys.',
+        learn: [
+          'Extensions are chord tones above the seventh: 9, 11, 13. They are natural colours, not new chords. Dominant chords also accept alterations (♭9, ♯9, ♯11, ♭13) for tension.',
+          'Tritone substitution: replace a dominant seventh chord with the dominant chord a tritone away. D♭7 can replace G7 because they share the same 3rd and 7th (B and F vs C♭ and F). The bass line then moves by half steps: Dm7, D♭7, Cmaj7.',
+          'Start by using one extension in each chord. Do not add more notes than you can hear.'
+        ],
+        ex: [
+          { t: 'Tritone substitution', d: 'Dm7, D♭7, Cmaj7: the bass descends by half steps.', play: 'D3+F3+A3+C4:3 Db3+F3+Ab3+B3:3 C3+E3+G3+B3:4', bpm: 80 }
+        ],
+        check: ['I can add a 9th or 13th to every chord', 'I can play a tritone substitution', 'I hear why it works'],
+        links: { theory: 'substitution', jazz: 'band', preset: 'tritone' },
+        widgets: [['chordExplorer', { root: 'G', q: '13' }]]
+      }
+    ]
+  },
+  {
+    id: 7, title: 'Improvisation', weeks: 'Weeks 29–40', level: 'Advanced', advanced: true,
+    blurb: 'Build a vocabulary and learn to use it: blues scale, chord tones, modes, bebop language, motif development and transcription.',
+    lessons: [
+      {
+        id: '7.1', title: 'First solos: pentatonic and blues scales', mins: 35,
+        goals: ['Play the C blues scale', 'Solo over a C blues with three notes', 'Use rhythm before pitch'],
+        warm: 'Comp the blues in C with shells.',
+        learn: [
+          'The blues scale (R ♭3 4 ♭5 5 ♭7) works over the whole blues in C. Start with the minor pentatonic (C E♭ F G B♭), which has no wrong notes.',
+          'Limit yourself: use only three notes and make interesting rhythms. Phrase in short ideas with rests in between, like a conversation.',
+          'Start the Jazz Lab band on the blues preset and solo with your right hand.'
+        ],
+        ex: [
+          { t: 'C blues scale', d: 'Listen to the ♭5, the "blue note".', play: 'C4 Eb4 F4 Gb4 G4 Bb4 C5 Bb4 G4 Gb4 F4 Eb4 C4:2', bpm: 120 },
+          { t: 'A three-note idea', d: 'Repeat, change the rhythm, rest.', play: 'Eb4:0.5 F4:0.5 G4 _ Eb4:0.5 F4:0.5 G4:0.5 Bb4:1.5 _:2', bpm: 100 }
+        ],
+        check: ['I can play the blues scale in C and F', 'I can solo for a chorus using three notes', 'I use rests'],
+        links: { theory: 'major-scale', jazz: 'band', preset: 'blues' },
+        widgets: [['scaleExplorer', { root: 'C', scale: 'blues' }]]
+      },
+      {
+        id: '7.2', title: 'Chord tones and guide-tone lines', mins: 40,
+        goals: ['Solo with only chord tones', 'Land on a 3rd on beat 1 of each new chord', 'Connect chords by half steps'],
+        warm: 'ii–V–I Type A and B with the band at 100 bpm.',
+        learn: [
+          'Chord tones (1 3 5 7) are the safest notes. Start every phrase on a chord tone, and land on one at each chord change, ideally the 3rd or 7th. This makes the harmony audible in your melody.',
+          'Example line over Dm7, G7, Cmaj7: D F A C, B G F D, then E. Each bar uses only chord tones, and the last note is the 3rd of Cmaj7.',
+          'Practise: play the line, then change the starting note and the direction. Then use the same shape in another key.'
+        ],
+        ex: [
+          { t: 'Chord-tone line', d: 'Dm7: D F A C. G7: B G F D. Cmaj7: E.', play: 'D4 F4 A4 C5 B4 G4 F4 D4 E4:4', bpm: 110 }
+        ],
+        check: ['I can solo with chord tones only over ii–V–I', 'I land on 3rds or 7ths at chord changes', 'I can do it in three keys'],
+        links: { theory: 'ii-v-i', ear: 'degrees', jazz: 'band', preset: 'ii-v-i' }
+      },
+      {
+        id: '7.3', title: 'Modes and chord-scale thinking', mins: 40,
+        goals: ['Match a scale to each chord type', 'Play D Dorian, G Mixolydian and C Lydian', 'Hear the character of each mode'],
+        warm: 'Chord-tone lines over ii–V–I.',
+        learn: [
+          'A mode is a scale that starts on a different note of the same set. C major starting on D is D Dorian: D E F G A B C. Each chord type has a natural scale: m7 → Dorian, 7 → Mixolydian, maj7 → Lydian or Ionian, m7♭5 → Locrian.',
+          'In a ii–V–I in C every chord can use C major notes. The scale for G7 can also be altered if it goes to a minor chord. The Jazz Lab band shows the suggested scale and the guide tones for each chord as you play.',
+          'Choose notes by function, not just by scale. Stress the 3rd and 7th, and use the other scale tones to connect them.'
+        ],
+        ex: [
+          { t: 'Scale for each chord', d: 'D Dorian over Dm7, G Mixolydian over G7, C Lydian over Cmaj7.', play: 'D4 E4 F4 G4 A4 B4 C5 D5 G4 A4 B4 C5 D5 E5 F5 G5 C5 D5 E5 F#5 G5 A5 B5 C6', bpm: 180 }
+        ],
+        check: ['I know which scale suits each chord type', 'I can play D Dorian, G Mixolydian and C Lydian', 'I can hear the difference'],
+        links: { theory: 'modes', ear: 'scales', jazz: 'band', preset: 'ii-v-i' },
+        widgets: [['scaleExplorer', { root: 'D', scale: 'dorian' }]]
+      },
+      {
+        id: '7.4', title: 'Bebop language: approach notes and enclosures', mins: 40,
+        goals: ['Use chromatic approach notes', 'Play an enclosure', 'Use the bebop dominant scale'],
+        warm: 'Mode scales over ii–V–I.',
+        learn: [
+          'An approach note is a note one half step above or below a target chord tone, played just before it. An enclosure surrounds the target: one note above it (often diatonic), one below (chromatic), then the target. To E: F, D♯, E.',
+          'The bebop dominant scale adds a passing tone between the ♭7 and the root (G A B C D E F F♯). Played down from the root, the chord tones fall on the beats: G, F, D, B land on beats 1 to 4 when you play eight notes.',
+          'Learn each device in one key, then use it over ii–V–I. Do not overuse; two or three devices in a phrase is plenty.'
+        ],
+        ex: [
+          { t: 'Enclosure to E', d: 'F above, D♯ below, then E.', play: 'F4:0.5 D#4:0.5 E4:2', bpm: 100 },
+          { t: 'G bebop dominant, descending', d: 'Chord tones G F D B land on the beats.', play: 'G4:0.5 F#4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 B3:0.5 A3:0.5 G3:2', bpm: 130 }
+        ],
+        check: ['I can play enclosures to any chord tone', 'I know the bebop dominant scale in C and F', 'I use them sparingly'],
+        links: { theory: 'modes', jazz: 'band', preset: 'ii-v-i' }
+      },
+      {
+        id: '7.5', title: 'Motifs, space and form', mins: 40,
+        goals: ['Develop a short idea in five ways', 'Play fewer notes with more meaning', 'Know where you are in the form'],
+        warm: 'Improvise on the blues for two choruses.',
+        learn: [
+          'Develop a motif: repeat it, move it up or down (sequence), change the rhythm, invert it, or cut it short. A solo built from one idea sounds composed.',
+          'Space is half of the music. Aim to rest for at least a beat or two between phrases. Start a phrase on different beats, including the "and".',
+          'Keep track of the form. Sing the chord changes inside your head. If you lose the form, return to the root or the 3rd.'
+        ],
+        ex: [],
+        check: ['I can develop a motif five ways', 'I played a chorus with rests', 'I never lost the form'],
+        links: { jazz: 'compose' }
+      },
+      {
+        id: '7.6', title: 'Learning from records: transcription', mins: 40,
+        goals: ['Transcribe a two-bar phrase by ear', 'Write it as notes or degrees', 'Play it in three keys'],
+        warm: 'Interval ear training: five minutes.',
+        learn: [
+          'Transcribing is the fastest way to build vocabulary. Choose a short phrase (two bars) from a recording you love. Slow it down in playback software, sing it, then find the first note and work out the rest by ear.',
+          'Write it as scale degrees so you can move it to any key. Play it in C, F and B♭. Then change a note, the rhythm or the ending until it becomes yours.',
+          'Use the notes box on this page to log what you transcribe and what you learned.'
+        ],
+        ex: [],
+        check: ['I transcribed a phrase', 'I can play it in three keys', 'I used one idea in my own solo'],
+        links: { ear: 'echo' }
+      }
+    ]
+  },
+  {
+    id: 8, title: 'Composition & Arranging', weeks: 'Weeks 41–52', level: 'Advanced', advanced: true,
+    blurb: 'Write melodies from motifs, harmonize and reharmonize them, choose a form and finish a tune you can play and solo over.',
+    lessons: [
+      {
+        id: '8.1', title: 'Writing a melody: motif to phrase', mins: 40,
+        goals: ['Invent a two- to four-note motif', 'Extend it to a 4-bar phrase', 'Write question and answer phrases'],
+        warm: 'Improvise over a chord loop for five minutes.',
+        learn: [
+          'Start with rhythm. A memorable melody usually has a clear rhythmic motif that returns. Choose a shape (up, down, leap, step) and repeat it with changes.',
+          'A four-bar phrase often asks a question (ending away from home) and the next four bars answer (ending on the tonic). Keep the highest note for one important moment.',
+          'Use the Motif Lab to generate and transform ideas. Do not accept the first result. Edit until you can sing it.'
+        ],
+        ex: [],
+        check: ['I wrote a motif I can sing', 'I wrote a question-and-answer phrase', 'I used a transformation'],
+        links: { jazz: 'compose' }
+      },
+      {
+        id: '8.2', title: 'Harmonizing a melody', mins: 40,
+        goals: ['Pick chords that fit melody notes', 'Control the harmonic rhythm', 'End phrases with a cadence'],
+        warm: 'ii–V–I in your three best keys.',
+        learn: [
+          'For each strong beat, find chords that contain the melody note as a chord tone, or as an extension. Choose the one that gives a natural bass motion. Typically change chords once or twice a bar.',
+          'End phrases with a cadence: ii–V–I for a strong close, or V–I. Use the vi chord (a deceptive cadence) to delay the ending.',
+          'Test the result by playing the chords alone. If they sound like a song without the melody, you have a good progression.'
+        ],
+        ex: [],
+        check: ['I harmonized a 4-bar melody', 'I used a ii–V–I cadence', 'The chords work alone'],
+        links: { theory: 'diatonic', jazz: 'compose' }
+      },
+      {
+        id: '8.3', title: 'Reharmonization', mins: 40,
+        goals: ['Use secondary dominants', 'Use the tritone substitution and related ii chords', 'Borrow chords from the parallel minor'],
+        warm: 'Play a standard progression, then change one chord.',
+        learn: [
+          'A secondary dominant is the V7 of a chord other than I. In C, A7 leads to Dm7 (V7/ii). Insert it before the target: Cmaj7 A7 Dm7 G7. Put a related ii before any dominant: Am7 D7 Dm7 G7 for the ii–V of the next chord.',
+          'The tritone substitution swaps V7 for ♭II7 (D♭7 for G7). Modal interchange borrows chords from the parallel minor, such as ♭VII7 (B♭7) and iv (Fm7).',
+          'Change one chord per phrase and listen. Keep the changes that you can hear as improvements.'
+        ],
+        ex: [
+          { t: 'Cmaj7 A7 Dm7 G7', d: 'The turnaround with a secondary dominant.', play: 'C4+E4+G4+B4:2 A3+C#4+E4+G4:2 D4+F4+A4+C5:2 G3+B3+D4+F4:2', bpm: 90 }
+        ],
+        check: ['I used a secondary dominant', 'I used the tritone sub', 'I can explain each change'],
+        links: { theory: 'substitution', jazz: 'band', preset: 'turnaround' }
+      },
+      {
+        id: '8.4', title: 'Song forms and lead sheets', mins: 35,
+        goals: ['Know 12-bar, AABA and ABAC forms', 'Write a lead sheet', 'Choose a form for your tune'],
+        warm: 'Play the blues and a rhythm-changes A section.',
+        learn: [
+          'Common forms: the 12-bar blues, the 32-bar AABA (two A sections, a contrasting bridge, then A again) and ABAC. A section is usually 8 bars, but 4 and 16 are common.',
+          'A lead sheet has the title, key, tempo or feel, the melody, the chord symbols and repeat signs. Use clear bar lines and give the form a label.',
+          'The Lead Sheet Builder lets you type the chords bar by bar and play them back with the band.'
+        ],
+        ex: [],
+        check: ['I know the structure of AABA', 'I filled in a lead sheet', 'I chose a form'],
+        links: { theory: 'forms', jazz: 'compose' }
+      },
+      {
+        id: '8.5', title: 'Capstone: write, arrange and perform', mins: 60,
+        goals: ['Finish an original tune', 'Arrange an intro, head, solo and ending', 'Record your performance'],
+        warm: 'Play your own tune slowly through twice.',
+        learn: [
+          'Choose a form and key. Write an 8-bar A section with a motif, then a contrasting B section. Harmonize and reharmonize, then write the lead sheet.',
+          'Plan the performance: intro (4 bars), head, two choruses of your own improvisation, head out, and a short ending. Practise each section separately.',
+          'Record it. Listen back and make one improvement. Then you are done, and you have finished the course.'
+        ],
+        ex: [],
+        check: ['The tune has a title, key and lead sheet', 'I can play head and solo', 'I recorded a complete take'],
+        links: { jazz: 'compose' }
+      }
+    ]
+  }
+];
+
+PP.allLessons = function () {
+  const out = [];
+  PP.STAGES.forEach(function (s) { s.lessons.forEach(function (l) { l.stage = s; out.push(l); }); });
+  return out;
+};
