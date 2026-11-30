@@ -212,8 +212,9 @@ window.PP = window.PP || {};
   const rootOptions = ROOTS.map(function (r) { return [r, M.pretty(r)]; });
   function rootMidi(name, base) { const p = M.parseName(name); return M.rootMidiNear(p.pc, base || 60); }
 
-  function playOn(kb, seq, bpm, onEnd) {
-    return PP.audio.playSeq(seq, bpm, function (midis, ms) { kb.flash(midis, ms * 0.9); }, { onEnd: onEnd });
+  // onStep(i) gets the index of each sounding event (same as its token index in seq), for staff highlighting.
+  function playOn(kb, seq, bpm, onEnd, onStep) {
+    return PP.audio.playSeq(seq, bpm, function (midis, ms, i) { kb.flash(midis, ms * 0.9); if (onStep) onStep(i); }, { onEnd: onEnd });
   }
 
   function chips(names, cls) {

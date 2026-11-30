@@ -127,7 +127,7 @@ window.PP = window.PP || {};
     if (PP.metro) PP.metro.stop();
   }
 
-  // Play a sequence; onStep(midis, ms) lets the UI light keys. Returns {cancel, done}.
+  // Play a sequence; onStep(midis, ms, i) lets the UI light keys (i = event index, rests skipped). Returns {cancel, done}.
   function playSeq(seq, bpm, onStep, opts) {
     if (!ensure()) return { cancel: function () {} };
     opts = opts || {};
@@ -136,13 +136,13 @@ window.PP = window.PP || {};
     let t = ctx.currentTime + 0.06;
     const timers = [];
     const voices = [];
-    seq.forEach(function (ev) {
+    seq.forEach(function (ev, i) {
       const d = ev.beats * spb;
       const hold = d * (opts.legato === false ? 0.85 : 0.97);
       ev.midis.forEach(function (m) { voices.push(piano(m, t, hold + 0.05, opts.vel || 0.78)); });
       if (onStep && ev.midis.length) {
         const delay = (t - ctx.currentTime) * 1000;
-        timers.push(setTimeout(function () { onStep(ev.midis, d * 1000); }, delay));
+        timers.push(setTimeout(function () { onStep(ev.midis, d * 1000, i); }, delay));
       }
       t += d;
     });

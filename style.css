@@ -201,6 +201,34 @@ input[type="number"] { width: 84px; }
 .ex .btn { flex: none; }
 .sticky-done { position: sticky; bottom: 0; background: var(--paper); padding: 12px 0; margin-top: 12px; border-top: 1px solid var(--line); }
 @media (max-width: 560px) { .ex { flex-direction: column; } }
+.ex.has-staff { flex-direction: column; align-items: stretch; gap: 10px; }
+.ex-head { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; }
+@media (max-width: 560px) { .ex-head { flex-direction: column; } }
+
+/* ---- staff notation (notation.js) ---- */
+.notation-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.notation { display: block; max-width: 100%; height: auto; color: var(--ink); }
+.notation .sl, .notation .bl, .notation .stem { stroke: var(--ink); stroke-width: 1; }
+.notation .sl { stroke: var(--muted); }
+.notation .stem { stroke-width: 1.3; }
+.notation .bl.end { stroke-width: 3; }
+.notation .nh, .notation .dot, .notation .rest { fill: var(--ink); stroke: none; }
+.notation .nh.open { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.notation .flag { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.notation .clef, .notation .ts, .notation .acc, .notation .rest-g { fill: var(--ink); font-family: 'Noto Music', 'Segoe UI Symbol', 'Apple Symbols', serif; }
+.notation .ts { font-family: var(--display); font-weight: 800; }
+.notation .clef { font-size: 36px; }
+.notation .ts { font-size: 15px; }
+.notation .acc { font-size: 17px; }
+.notation .rest-g { font-size: 26px; }
+.notation .lab { fill: var(--brass); font: 600 13px var(--body); }
+.notation .trip { fill: var(--muted); font: italic 600 11px var(--body); }
+.notation .ev * { transition: fill .12s, stroke .12s; }
+.notation .ev.on .nh, .notation .ev.on .dot, .notation .ev.on .rest, .notation .ev.on .acc, .notation .ev.on .rest-g, .notation .ev.on .lab { fill: var(--accent); }
+.notation .ev.on .nh.open { fill: none; stroke: var(--accent); }
+.notation .ev.on .stem, .notation .ev.on .flag, .notation .ev.on .led { stroke: var(--accent); }
+.sheet-staff { margin: 14px 0 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.sheet-staff:empty { display: none; }
 
 /* ---- widgets ---- */
 .widget { margin: 6px 0 4px; }

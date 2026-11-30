@@ -197,6 +197,19 @@ window.PP = window.PP || {};
     const grid = h('div', { class: 'sheet' });
     const msg = h('p', { class: 'small muted' });
     let barMap = [];
+    // Chord staff under the grid: one chord per event, redrawn as bars change.
+    const staffBox = h('div', { class: 'sheet-staff' });
+    let staff = null, staffStarts = [];
+    function drawStaff() {
+      const chart = chartOf();
+      staffStarts = []; let n = 0;
+      chart.forEach(function (bar) { staffStarts.push(n); n += bar.length; });
+      staffBox.innerHTML = '';
+      staff = null;
+      if (!chart.length) return;
+      staff = PP.notation.render(PP.notation.chordEvents(chart), { label: 'Chord tones for each bar of ' + (t.title || 'the lead sheet') });
+      staffBox.appendChild(staff.el);
+    }
     function updateRn(i, cell) {
       const b = parseBar(t.bars[i]);
       const rn = cell.querySelector('.rn');
@@ -209,9 +222,10 @@ window.PP = window.PP || {};
       t.bars.forEach(function (txt, i) {
         const inp = h('input', { type: 'text', id: 'bar' + i, class: 'barin', value: txt, 'aria-label': 'Bar ' + (i + 1) + ' chords', autocomplete: 'off', spellcheck: 'false' });
         const cell = h('div', { class: 'barcell', 'data-i': i }, h('span', { class: 'bn', text: i + 1 }), inp, h('span', { class: 'rn' }));
-        inp.addEventListener('input', function () { t.bars[i] = inp.value; PP.store.save(); updateRn(i, cell); });
+        inp.addEventListener('input', function () { t.bars[i] = inp.value; PP.store.save(); updateRn(i, cell); if (!PP.band.running) drawStaff(); });
         grid.appendChild(cell); updateRn(i, cell);
       });
+      drawStaff();
     }
     function chartOf() {
       const chart = []; barMap = []; let prev = null;
@@ -235,8 +249,10 @@ window.PP = window.PP || {};
       PP.band.onChord = function (e) {
         Array.prototype.forEach.call(grid.querySelectorAll('.on'), function (x) { x.classList.remove('on'); });
         const cell = grid.children[barMap[e.bar]]; if (cell) cell.classList.add('on');
+        if (staff && staffStarts[e.bar] !== undefined) staff.highlight(staffStarts[e.bar] + (e.ci || 0));
       };
-      PP.band.onStop = function () { playBtn.textContent = 'Play with the band'; playBtn.classList.remove('stop'); Array.prototype.forEach.call(grid.querySelectorAll('.on'), function (x) { x.classList.remove('on'); }); };
+      PP.band.onStop = function () { playBtn.textContent = 'Play with the band'; playBtn.classList.remove('stop'); Array.prototype.forEach.call(grid.querySelectorAll('.on'), function (x) { x.classList.remove('on'); }); if (staff) staff.clear(); drawStaff(); };
+      drawStaff();
       playBtn.textContent = 'Stop'; playBtn.classList.add('stop');
       PP.band.start(chart);
     }, 'primary');
@@ -256,7 +272,7 @@ window.PP = window.PP || {};
       h('div', { class: 'controls' }, h('div', { class: 'field' }, h('label', { for: 'tune-title', text: 'Title' }), title),
         PP.select('Key', KEY_OPTS, t.key, function (v) { t.key = v; PP.store.save(); draw(); }),
         h('div', { class: 'field' }, h('label', { for: 'tune-bpm', text: 'Tempo' }), bpm), bpmLab),
-      grid, msg,
+      grid, staffBox, msg,
       h('div', { class: 'controls' }, playBtn,
         PP.btn('Add 4 bars', function () { for (let i = 0; i < 4; i++) t.bars.push(''); PP.store.save(); draw(); }),
         PP.btn('Remove last 4', function () { if (t.bars.length > 4) { t.bars.length -= 4; PP.store.save(); draw(); } }),

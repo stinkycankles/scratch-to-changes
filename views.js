@@ -204,6 +204,7 @@ window.PP = window.PP || {};
     if (!l) { el.appendChild(h('p', { text: 'That lesson does not exist.' })); return; }
     const all = PP.allLessons(), idx = all.indexOf(l);
     const kb = PP.Keyboard({ lo: 36, hi: 84 });
+    const staves = [];
     const doneBtn = h('button', { class: 'btn big' + (S().done[l.id] ? '' : ' primary'), type: 'button' });
     function paintDone() { doneBtn.textContent = S().done[l.id] ? 'Done. Mark as not done' : 'Mark lesson complete'; doneBtn.classList.toggle('primary', !S().done[l.id]); }
     doneBtn.addEventListener('click', function () { if (S().done[l.id]) delete S().done[l.id]; else S().done[l.id] = true; PP.store.save(); paintDone(); });
@@ -241,9 +242,18 @@ window.PP = window.PP || {};
       h('h2', { text: 'Exercises' }),
       h('div', { class: 'controls' }, mBtn, h('div', { class: 'field' }, h('label', { for: 'lesson-bpm', text: 'Metronome' }), bIn), bLab),
       l.ex.length ? h('div', { class: 'exlist' }, l.ex.map(function (ex, i) {
-        return h('div', { class: 'ex' },
-          h('div', {}, h('h3', { text: (i + 1) + '. ' + ex.t }), h('p', { text: ex.d })),
-          ex.play ? PP.btn('Hear it', function () { PP.audio.stopAll(); PP.playOn(kb, ex.play, ex.bpm || 90); }) : null);
+        // staves collects every exercise's staff so a new "Hear it" clears the old highlight.
+        const staff = ex.play ? PP.notation.render(ex.play, { meter: ex.meter, label: 'Notation for exercise ' + (i + 1) + ', ' + ex.t }) : null;
+        if (staff) staves.push(staff);
+        return h('div', { class: 'ex' + (staff ? ' has-staff' : '') },
+          h('div', { class: 'ex-head' },
+            h('div', {}, h('h3', { text: (i + 1) + '. ' + ex.t }), h('p', { text: ex.d })),
+            ex.play ? PP.btn('Hear it', function () {
+              PP.audio.stopAll();
+              staves.forEach(function (st) { st.clear(); });
+              PP.playOn(kb, ex.play, ex.bpm || 90, function () { staff.clear(); }, function (k) { staff.highlight(k); });
+            }) : null),
+          staff ? staff.el : null);
       })) : h('p', { class: 'muted', text: 'This lesson has no written exercises. Apply the method to your own repertoire.' }),
       kb.el));
     kb.scrollToMiddle();

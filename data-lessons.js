@@ -216,7 +216,7 @@ PP.STAGES = [
         ],
         ex: [
           { t: 'Eighths and quarters', d: 'Count 1-and-2-and aloud.', play: 'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4 G4 A4:0.5 G4:0.5 F4:0.5 E4:0.5 C4:2', bpm: 90 },
-          { t: 'Waltz accompaniment', d: 'Low note, then two chords. Strong-weak-weak.', play: 'C3 E3+G3 E3+G3 G2 D3+F3 D3+F3 C3 E3+G3 E3+G3', bpm: 130 }
+          { t: 'Waltz accompaniment', d: 'Low note, then two chords. Strong-weak-weak.', play: 'C3 E3+G3 E3+G3 G2 D3+F3 D3+F3 C3 E3+G3 E3+G3', bpm: 130, meter: 3 }
         ],
         check: ['I can count and play eighth-note passages', 'I can play a dotted quarter and an eighth', 'I can keep 3/4 feel'],
         links: { theory: 'rhythm' },
