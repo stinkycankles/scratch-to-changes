@@ -370,3 +370,12 @@ input[type="number"] { width: 84px; }
 .tuner.in-tune .tuner-note { color: var(--good); }
 .tuner-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 4px; }
 .tuner-hz { font-size: 13px; margin-top: 10px; }
+
+/* Recordings (takes) on lesson pages */
+.rec-time { color: var(--bad); font-variant-numeric: tabular-nums; }
+.takes { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.take { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+.take-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.take-body { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.take-body audio { flex: 1 1 260px; min-width: 0; max-width: 100%; height: 36px; }
+.rec-panel .mic-msg { margin-top: 8px; }

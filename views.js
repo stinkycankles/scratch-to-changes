@@ -273,6 +273,7 @@ window.PP = window.PP || {};
 
     const notes = h('textarea', { id: 'lesson-notes', rows: 4, placeholder: 'What worked, what is hard, what to do next time…', oninput: function (e) { S().notes[l.id] = e.target.value; PP.store.save(); } });
     notes.value = S().notes[l.id] || '';
+    el.appendChild(PP.rec.panel(l.id, cleanup));
     el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Practice notes' }), h('label', { class: 'sr', for: 'lesson-notes', text: 'Notes' }), notes));
 
     // links
