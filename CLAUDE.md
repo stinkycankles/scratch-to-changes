@@ -1,5 +1,9 @@
 # Scratch to Changes
 
+**Read `PROGRESS.md` first, every session.** Resume from its first unfinished item and don't redo finished ones.
+Update it at the end of every sub-step, before every commit, and before any large job (do content in batches of 5 to 10, recording each batch).
+Every commit must leave the app loading with no JS errors. `PROGRESS.md` is not an app file: never add it to the service worker's precache list.
+
 Piano learning app: beginner course, theory, ear training, and an advanced jazz track
 (improvisation and composition). Vanilla JS, no build step, no dependencies.
 
