@@ -15,11 +15,62 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
 - [x] Fix: augmented chords voice as a dominant 7#5 (368d421)
 - [x] Lesson 1.1 "Back down" exercise, chromatic scale in flats (c1742fb)
 
-### Round 2: the 12-step plan
-- [ ] Waiting on the 12-step list. It hasn't been pasted into the session yet, so its steps and sub-steps (e.g. "4b Use the notation renderer in lessons") are not written here. Add them as soon as it arrives.
+### Round 2: the 12-step "Big update" plan
+- [ ] 1 Drill system
+  - [ ] 1a data-drills.js (PP.DRILLS) schema: id, title, level, skill, minutes, instructions, check, targets, play, band, lessonIds
+  - [ ] 1b drills.js runner: instructions, metronome, play example, timer, bpm stepper, "Log this drill"
+  - [ ] 1c Logging: practice log entry (date, minutes, bpm) + per-drill stats (times, last, best bpm); store migration
+  - [ ] 1d 80+ drills, all levels and skills, beginner technique strong in stages 1-2 (batches of 10, recorded below)
+- [ ] 2 Drills attached to lessons
+  - [ ] 2a "Practice" section at the bottom of every lesson
+  - [ ] 2b Honest times: reading time and practice time shown separately; lesson 1.1 gets real practice
+- [ ] 3 Drill library tab
+  - [ ] 3a #drills and #drill-<id> routes, nav entry
+  - [ ] 3b Level + skill filters (combinable), grouped sections, search, cards with done N / last done
+  - [ ] 3c Random drill button; "Drills for today" on Today
+- [ ] 4 Notation and staff reading
+  - [ ] 4a Renderer (reading.js, own SVG engraver): treble, bass, grand staff, ledger lines, accidentals, key/time signatures, rests, beams, ties, chords
+  - [ ] 4b Use the renderer in lessons, lead sheet builder, voicing lab, drills; highlight notes as they sound
+  - [ ] 4c Note reader (levels, keyboard/computer keys/mic answers, weak notes recur)
+  - [ ] 4d Interval reader, chord reader, rhythm reader (tap back)
+  - [ ] 4e Reading drills in library + links from lessons; reading stats in store
+- [ ] 5 Microphone (builds on round-1 mic.js)
+  - [ ] 5a Permission flow, HTTPS/localhost message, EC/NS/AGC off
+  - [ ] 5b Monophonic YIN with stability filter, octave sanity check, live note display
+  - [ ] 5c Chroma chord detection with disclaimer, fallback to one-at-a-time
+  - [ ] 5d Use in play-this-note/scale drills, note reader, echo ear training, play-along check with staff highlights
+  - [ ] 5e Offline, graceful with no mic; honest accuracy notes (acoustic / digital / phone)
+- [ ] 6 Recording (builds on round-1 recorder.js)
+  - [ ] 6a MediaRecorder, optional band mix-in
+  - [ ] 6b IndexedDB with date, drill/lesson, bpm, note; Recordings list: play, rename, delete, storage used
+  - [ ] 6c Compare view: reference then take
+  - [ ] 6d Export recordings (one by one if large)
+- [ ] 7 Theory expansion to ~35 topics, 600-1000 words each (batches of 5)
+  - [ ] 7a Deepen the existing 14
+  - [ ] 7b Add the 21 new topics
+  - [ ] 7c Checked written exercises + links to lessons, drills, tunes
+- [ ] 8 Jazz standards: 15-20, chord progressions only, easy to hard, analysis + improv + voicing exercise each
+- [ ] 9 Analysis drills (skill: analysis), checked by the engine with explanations
+- [ ] 10 Sync, export, import
+  - [ ] 10a Settings: versioned JSON export/import with safe merge
+  - [ ] 10b Cross-device sync: present options and WAIT for the user's choice (round 1 already built a sync-code backend; ask whether to keep it)
+- [ ] 11 PWA
+  - [ ] 11a manifest.webmanifest + icons 192/512/maskable 512 (PNG generated locally)
+  - [ ] 11b sw.js versioned precache, cache-first, update prompt, relative URLs
+  - [ ] 11c Self-hosted Latin woff2 fonts in fonts/ with system fallback
+  - [ ] 11d iOS/Android meta, safe areas, install hint, audio-tap + silent-switch note
+  - [ ] 11e storage.persist() after first log/lesson + "Saved on this device"
+  - [ ] 11f Offline indicator
+  - [ ] 11g Hosting recommendation (no deploy without asking)
+- [ ] 12 Final verification: routes, errors, 390px overflow, play strings, answer keys, logging, migration, SW, offline, installability; then README + CLAUDE.md + report
+
+Per-step check (every step): headless browser, visit every route, no JS errors, no horizontal overflow at 390px.
+
+### Drill batches written
+(none yet)
 
 ## Current step
-PROGRESS.md set up; waiting for the 12-step plan before starting new work.
+Step 1a: designing the drill schema and store migration.
 
 ## Last completed
 Created PROGRESS.md and added the read-it-first and precache rules to CLAUDE.md.
@@ -30,10 +81,12 @@ Created PROGRESS.md and added the read-it-first and precache rules to CLAUDE.md.
 - Augmented chords voice as dominant 7#5 (C+ = E G# Bb D), because a plain triad had no rootless voicing; user said "Yes, fix it".
 - Recordings stay on the device (IndexedDB) and are never uploaded or synced. Rule from the user: never store or upload audio without telling them.
 - Standing rules from the user: no dependencies without approval; keep light and dark themes working; spell notes correctly (Bb not A#); propose the simplest option first and ask before choosing; report what changed after each step; commit after each step.
+- Round 2 rules from the user: no tests/quizzes/gating, nothing locked; mic not MIDI; must work offline and install as a PWA; depth over breadth; no copyrighted melodies or lyrics; no deploy/publish/accounts without asking; every new file goes in the SW precache.
+- Notation: keep extending our own SVG engraver (no VexFlow), since the user prefers that and round 1 already has notation.js.
 - PROGRESS.md is not an app file and must never go in a service worker precache list.
 
 ## Open questions for me
-- Please paste the 12-step plan so I can fill in Round 2 of the checklist.
+- Step 10b: sync choice. Ask when we get there (round 1 already has a sync-code backend).
 
 ## Known issues / not working
 - No service worker exists yet, so the precache rule has nothing to apply to until one is added.
@@ -44,5 +97,5 @@ Created PROGRESS.md and added the read-it-first and precache rules to CLAUDE.md.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
 
 ## Next actions
-Get the 12-step plan from the user, write it into Round 2 as `[ ]` items with sub-steps, then start at step 1.
+Start step 1a: write data-drills.js schema and drills.js runner.
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
