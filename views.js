@@ -79,7 +79,7 @@ window.PP = window.PP || {};
           h('span', { class: 'meter' }, h('span', { style: 'width:' + p.pct + '%' })), h('span', { class: 'sbp mono', text: p.done + '/' + p.total }));
       })));
 
-    const earRows = PP.ear.MODES.concat([{ id: 'echo', title: 'Melody echo' }]).filter(function (m) { return S().ear[m.id] && S().ear[m.id].n; });
+    const earRows = PP.ear.MODES.concat([{ id: 'echo', title: 'Melody echo' }, { id: 'rhythm', title: 'Rhythm check' }]).filter(function (m) { return S().ear[m.id] && S().ear[m.id].n; });
     const earCard = h('section', { class: 'panel' }, h('h2', { text: 'Ear training' }),
       earRows.length ? h('div', { class: 'earrows' }, earRows.map(function (m) {
         const st = S().ear[m.id];

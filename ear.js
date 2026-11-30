@@ -210,6 +210,14 @@ window.PP = window.PP || {};
         h('div', { class: 'meta' }, h('span', { text: 'Level ' + st.level }), h('span', { text: acc }))));
     });
     root.appendChild(grid);
+    root.appendChild(h('h2', { text: 'With a microphone' }));
+    const rs = stats('rhythm');
+    root.appendChild(h('div', { class: 'cards' },
+      h('a', { class: 'card link', href: '#ear-tuner' }, h('h3', { text: 'Tuner' }), h('p', { text: 'Sing or play a note and see its name and how many cents sharp or flat it is.' }),
+        h('div', { class: 'meta' }, h('span', { text: 'Uses the mic' }))),
+      h('a', { class: 'card link', href: '#ear-rhythm' }, h('h3', { text: 'Rhythm check' }), h('p', { text: 'Clap or play along to a count-in, straight or swung. See how early or late each hit was.' }),
+        h('div', { class: 'meta' }, h('span', { text: 'Uses the mic' }), h('span', { text: rs.n ? rs.ok + ' good of ' + rs.n + ' takes' : 'Not started' })))));
+    root.appendChild(h('p', { class: 'small muted', text: PP.mic.PRIVACY }));
     root.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'A ten-minute routine' }),
       h('ol', {}, h('li', { text: 'Two minutes: higher or lower, or intervals at your current level.' }), h('li', { text: 'Three minutes: chord quality (triads at first, then sevenths).' }),
         h('li', { text: 'Three minutes: scale degrees or progressions.' }), h('li', { text: 'Two minutes: melody echo. Play back something you just heard.' }))));
@@ -217,6 +225,8 @@ window.PP = window.PP || {};
 
   function modeView(root, id, cleanup) {
     if (id === 'echo') return echoView(root, cleanup);
+    if (id === 'tuner') return tunerView(root, cleanup);
+    if (id === 'rhythm') return rhythmView(root, cleanup);
     const mode = modeById(id);
     if (!mode) { root.appendChild(h('p', { text: 'Unknown ear training mode.' })); return; }
     const st = stats(id);
@@ -301,7 +311,8 @@ window.PP = window.PP || {};
   function echoView(root, cleanup) {
     const st = stats('echo');
     const LEVELS = ['3 notes in C position', '4 notes in C major', '5 notes in any key', '6 notes with blue notes'];
-    let melody = null, played = [], listening = false;
+    let melody = null, played = [];
+    const tracker = PP.mic.NoteTracker({ hold: 4, gap: 3 }), det = PP.mic.OnsetDetector({ floor: 0.02, ratio: 2 });
     const kb = PP.Keyboard({ lo: 60, hi: 84, labels: 'c' });
     const status = h('div', { class: 'feedback', 'aria-live': 'polite' });
     const chips = h('div', { class: 'chips' });
@@ -334,7 +345,10 @@ window.PP = window.PP || {};
       const seq = [];
       if (st.level === 4) { seq.push({ midis: [melody.tonic], beats: 1 }); seq.push({ midis: [], beats: 0.5 }); }
       melody.notes.forEach(function (m) { seq.push({ midis: [m], beats: 1 }); });
-      PP.audio.playSeq(seq, 90);
+      const hd = PP.audio.playSeq(seq, 90);
+      // Ignore the mic while the melody plays, so the speakers are not taken for the player.
+      if (hd && hd.end) PP.mic.mute(hd.end - PP.audio.ensure().currentTime + 0.3);
+      tracker.reset();
     }
     function renderChips() {
       chips.innerHTML = '';
@@ -344,7 +358,7 @@ window.PP = window.PP || {};
         chips.appendChild(h('span', { class: cls, text: p === undefined ? '·' : M.pcName(p, false) }));
       }
     }
-    kb.onNote = function (m) {
+    function submitNote(m) {
       if (!melody || played.length >= melody.notes.length) return;
       played.push(m); renderChips();
       if (played.length === melody.notes.length) {
@@ -356,11 +370,18 @@ window.PP = window.PP || {};
         const o = {}; melody.notes.forEach(function (n) { o[n] = 'guide'; }); kb.setMarks(o);
         stat.textContent = 'All time: ' + st.ok + ' of ' + st.n;
       }
-    };
+    }
+    kb.onNote = submitNote;
+    const mic = PP.mic.toggle('Listen to me', function (fr) {
+      const atk = det.feed(fr.level, fr.t);
+      const m = tracker.feed(fr.midi, atk);
+      if (m !== null) { kb.flash([m], 300); submitNote(m); }
+    }, cleanup);
     const levelSel = h('select', { id: 'echo-level' }, LEVELS.map(function (l, i) { const o = h('option', { value: i + 1, text: (i + 1) + '. ' + l }); if (i + 1 === st.level) o.selected = true; return o; }));
     levelSel.addEventListener('change', function () { st.level = +levelSel.value; PP.store.save(); if (melody) make(); });
     const body = h('div', { class: 'ear-stage', hidden: true },
-      h('div', { class: 'controls' }, PP.btn('Replay', function () { playMel(); }), PP.btn('Clear my notes', function () { played = []; renderChips(); status.textContent = 'Play it again.'; status.className = 'feedback'; kb.setMarks({}); }), PP.btn('New melody', make, 'primary')),
+      h('div', { class: 'controls' }, PP.btn('Replay', function () { playMel(); }), PP.btn('Clear my notes', function () { played = []; renderChips(); status.textContent = 'Play it again.'; status.className = 'feedback'; kb.setMarks({}); }), PP.btn('New melody', make, 'primary'), mic.el),
+      h('p', { class: 'small muted', text: 'Listen to me: play on a real piano and the mic hears the notes. ' + PP.mic.PRIVACY }),
       status, chips, kb.el);
     const start = PP.btn('Start', function () { start.hidden = true; body.hidden = false; make(); }, 'primary big');
     root.appendChild(h('header', { class: 'page-head' }, h('a', { class: 'crumb', href: '#ear', text: 'Ear training' }), h('h1', { text: 'Melody echo' }),
@@ -368,6 +389,123 @@ window.PP = window.PP || {};
     root.appendChild(h('section', { class: 'panel' }, h('div', { class: 'controls' }, h('div', { class: 'field' }, h('label', { for: 'echo-level', text: 'Level' }), levelSel)), start, body, stat));
     stat.textContent = st.n ? 'All time: ' + st.ok + ' of ' + st.n : '';
     cleanup.push(function () { kb.onNote = null; });
+  }
+
+  function micHead(root, title, lead) {
+    root.appendChild(h('header', { class: 'page-head' }, h('a', { class: 'crumb', href: '#ear', text: 'Ear training' }), h('h1', { text: title }),
+      h('p', { class: 'lead', text: lead })));
+  }
+
+  // ---- tuner ----
+  function tunerView(root, cleanup) {
+    const name = h('div', { class: 'tuner-note', text: '–' });
+    const off = h('div', { class: 'tuner-cents', text: 'Play or sing a note' });
+    const needle = h('span', { class: 'tuner-needle' });
+    const meter = h('div', { class: 'tuner-meter', role: 'meter', 'aria-label': 'Cents sharp or flat', 'aria-valuemin': '-50', 'aria-valuemax': '50', 'aria-valuenow': '0' },
+      h('span', { class: 'tuner-zone' }), h('span', { class: 'tuner-mid' }), needle);
+    const hz = h('div', { class: 'small muted tuner-hz', text: '' });
+    const box = h('div', { class: 'tuner idle' }, name, meter,
+      h('div', { class: 'tuner-scale small muted' }, h('span', { text: '−50 flat' }), h('span', { text: '0' }), h('span', { text: 'sharp +50' })), off, hz);
+    let cur = null, cents = 0, lastT = 0;
+    const mic = PP.mic.toggle('Start the tuner', function (fr) {
+      if (fr.midi === null) {
+        if (fr.t - lastT > 0.6) box.classList.add('idle');
+        return;
+      }
+      lastT = fr.t;
+      const n = PP.mic.nearest(fr.freq);
+      cents = n.midi === cur ? cents * 0.7 + n.cents * 0.3 : n.cents; // smooth while the note holds
+      cur = n.midi;
+      const c = Math.round(cents);
+      box.classList.remove('idle');
+      box.classList.toggle('in-tune', Math.abs(c) <= 5);
+      name.textContent = M.pcName(cur, false) + (Math.floor(cur / 12) - 1);
+      off.textContent = Math.abs(c) <= 5 ? 'In tune (' + (c > 0 ? '+' : '') + c + ' cents)' : Math.abs(c) + ' cents ' + (c > 0 ? 'sharp' : 'flat');
+      needle.style.left = (50 + Math.max(-50, Math.min(50, c))) + '%';
+      meter.setAttribute('aria-valuenow', String(c));
+      hz.textContent = fr.freq.toFixed(1) + ' Hz';
+    }, cleanup, function (on) { if (!on) box.classList.add('idle'); });
+    micHead(root, 'Tuner', 'Sing or play one note at a time. The name is the nearest note; the needle shows how far off it is, in cents (100 cents is a half step).');
+    root.appendChild(h('section', { class: 'panel' }, h('div', { class: 'controls' }, mic.el), box,
+      h('p', { class: 'small muted', text: PP.mic.PRIVACY })));
+  }
+
+  // ---- rhythm check ----
+  function rhythmView(root, cleanup) {
+    const st = stats('rhythm');
+    const opt = { bpm: '90', sub: '1', feel: 'straight', clicks: 'count' };
+    const BEATS = 8;
+    let running = false, taking = null, timer = 0;
+    const det = PP.mic.OnsetDetector({ floor: 0.03, ratio: 2.5, refractory: 0.08 });
+    const status = h('div', { class: 'feedback', 'aria-live': 'polite', text: 'Turn on the mic, then start a take.' });
+    const chips = h('div', { class: 'chips' });
+    const summary = h('div', { class: 'small' });
+    const total = h('div', { class: 'small muted' });
+    const go = PP.btn('Start a take', run, 'primary');
+    go.disabled = true;
+    const mic = PP.mic.toggle('Turn on the mic', function (fr) {
+      const atk = det.feed(fr.level, fr.t);
+      if (taking && atk && !fr.muted) taking.push(fr.t);
+    }, cleanup, function (on) { go.disabled = !on || running; });
+    function sel(key, label, items) { return PP.select(label, items, opt[key], function (v) { opt[key] = v; }); }
+    function renderTotal() { total.textContent = st.n ? 'All time: ' + st.ok + ' good takes of ' + st.n : ''; }
+
+    function run() {
+      const ctx = PP.audio.ensure();
+      PP.audio.stopAll();
+      running = true; go.disabled = true; chips.innerHTML = ''; summary.textContent = '';
+      const spb = 60 / +opt.bpm, sub = +opt.sub, swing = opt.feel === 'swing';
+      const t0 = ctx.currentTime + 0.2;
+      for (let i = 0; i < 4; i++) PP.audio.click(t0 + i * spb, i === 0);
+      const start = t0 + 4 * spb;
+      if (opt.clicks === 'all') for (let i = 0; i < BEATS; i++) PP.audio.click(start + i * spb, i % 4 === 0);
+      // Ignore the count-in clicks. With clicks all the way, headphones keep them out of the mic.
+      PP.mic.mute(start - ctx.currentTime - 0.08);
+      taking = [];
+      status.className = 'feedback';
+      status.textContent = 'Count-in: 1, 2, 3, 4. Then play ' + (sub === 2 ? 'eighth notes' : 'quarter notes') + ' for two bars.';
+      const grid = PP.mic.rhythmGrid(start, spb, BEATS, sub, swing);
+      const end = start + BEATS * spb + 0.25;
+      timer = setTimeout(function () { finish(grid, spb, sub, swing, ctx); }, (end - ctx.currentTime) * 1000);
+    }
+    function finish(grid, spb, sub, swing, ctx) {
+      if (!taking) return;
+      // Sound leaves the speakers a little after it is scheduled; take that off.
+      const lat = ctx.outputLatency || ctx.baseLatency || 0;
+      const hits = taking.map(function (t) { return t - lat; });
+      taking = null; running = false; go.disabled = !mic.on;
+      const gap = spb / sub * (swing && sub === 2 ? 2 / 3 : 1);
+      const r = PP.mic.scoreRhythm(hits, grid, Math.min(0.09, gap * 0.4));
+      r.results.forEach(function (x) {
+        if (x.offset === null) { chips.appendChild(h('span', { class: 'chip no', text: 'miss' })); return; }
+        const ms = Math.round(x.offset * 1000);
+        chips.appendChild(h('span', { class: Math.abs(ms) <= 40 ? 'chip ok' : 'chip', text: (ms > 0 ? '+' : '') + ms }));
+      });
+      const good = r.hits >= grid.length * 0.8 && r.spread < 0.035;
+      st.n++; if (good) st.ok++; PP.store.save(); renderTotal();
+      const meanMs = Math.round(r.mean * 1000);
+      if (!r.hits) {
+        status.className = 'feedback bad';
+        status.textContent = hits.length ? 'None of your hits landed near the beat. Try a slower tempo.' : 'Nothing heard. Play louder or move closer to the mic.';
+      } else {
+        status.className = 'feedback ' + (good ? 'good' : 'bad');
+        status.textContent = (good ? 'Steady. ' : 'Keep at it. ') + r.hits + ' of ' + grid.length + ' on the beat' + (r.misses ? ', ' + r.misses + ' missed' : '') + (r.extras ? ', ' + r.extras + ' extra' : '') + '.';
+        summary.textContent = 'On average ' + (Math.abs(meanMs) <= 10 ? 'right on time' : Math.abs(meanMs) + ' ms ' + (meanMs > 0 ? 'late' : 'early')) + ' · spread ' + Math.round(r.spread * 1000) + ' ms (under 35 is steady)';
+      }
+    }
+    cleanup.push(function () { clearTimeout(timer); taking = null; });
+
+    micHead(root, 'Rhythm check', 'After a four-click count-in, clap or play the beat for two bars. Each chip shows how early (−) or late (+) a hit was, in milliseconds.');
+    root.appendChild(h('section', { class: 'panel' },
+      h('div', { class: 'controls' },
+        sel('bpm', 'Tempo', [['60', '60 bpm'], ['90', '90 bpm'], ['120', '120 bpm'], ['160', '160 bpm']]),
+        sel('sub', 'Notes', [['1', 'Quarters'], ['2', 'Eighths']]),
+        sel('feel', 'Feel', [['straight', 'Straight'], ['swing', 'Swing']]),
+        sel('clicks', 'Clicks', [['count', 'Count-in only'], ['all', 'All the way (use headphones)']])),
+      h('div', { class: 'controls' }, mic.el, go),
+      status, chips, summary, total,
+      h('p', { class: 'small muted', text: 'Swing puts the second eighth two thirds through the beat. Short, sharp sounds (claps, staccato notes) are timed best. ' + PP.mic.PRIVACY })));
+    renderTotal();
   }
 
   PP.ear = { MODES: MODES, indexView: indexView, modeView: modeView };

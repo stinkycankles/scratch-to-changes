@@ -347,3 +347,26 @@ input[type="number"] { width: 84px; }
 .sync-code { font-family: var(--mono); font-size: 15px; letter-spacing: .04em; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; user-select: all; }
 .sync-msg:empty { display: none; }
 .sync-msg.bad { color: var(--bad); }
+
+/* ---------- microphone ---------- */
+.mic-wrap { display: inline-flex; flex-direction: column; gap: 6px; }
+.mic-btn { display: inline-flex; align-items: center; gap: 8px; }
+.mic-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+.mic-btn.listening { border-color: var(--bad); }
+.mic-btn.listening .mic-dot { background: var(--bad); animation: mic-pulse 1.2s ease-in-out infinite; }
+@keyframes mic-pulse { 50% { opacity: .35; } }
+.mic-msg { color: var(--bad); margin: 0; max-width: 420px; }
+
+.tuner { text-align: center; margin: 20px auto; max-width: 480px; }
+.tuner.idle .tuner-note, .tuner.idle .tuner-needle { opacity: .35; }
+.tuner-note { font-family: var(--display); font-size: 72px; line-height: 1; color: var(--ink); }
+.tuner-cents, .tuner-hz { font-family: var(--mono); color: var(--muted); }
+.tuner-cents { font-size: 18px; margin: 6px 0 14px; }
+.tuner-meter { position: relative; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.tuner-zone { position: absolute; top: 0; bottom: 0; left: 45%; width: 10%; background: var(--soft); }
+.tuner-mid { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--line); }
+.tuner-needle { position: absolute; top: 4px; bottom: 4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--accent); transition: left .08s linear; }
+.tuner.in-tune .tuner-needle { background: var(--good); }
+.tuner.in-tune .tuner-note { color: var(--good); }
+.tuner-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 4px; }
+.tuner-hz { font-size: 13px; margin-top: 10px; }
