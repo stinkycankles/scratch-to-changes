@@ -184,9 +184,10 @@ window.PP = window.PP || {};
     '7b9': { A: ['3', '13', 'b7', 'b9'], B: ['b7', 'b9', '3', '13'] },
     '7#9': { A: ['3', '13', 'b7', '#9'], B: ['b7', '#9', '3', '13'] },
     '7#11': { A: ['3', '13', 'b7', '#11'], B: ['b7', '#11', '3', '13'] },
-    '7sus': { A: ['4', '13', 'b7', '9'], B: ['b7', '9', '4', '13'] }
+    '7sus': { A: ['4', '13', 'b7', '9'], B: ['b7', '9', '4', '13'] },
+    aug: { A: ['3', '#5', 'b7', '9'], B: ['b7', '9', '3', '#5'] } // as a dominant 7#5: C+ = E G# Bb D
   };
-  const VOICE_ALIAS = { maj: 'maj7', maj9: 'maj7', min: 'm7', m9: 'm7', '9': '7', '13': '7', sus4: '7sus', dim: 'm7b5', aug: '7' };
+  const VOICE_ALIAS = { maj: 'maj7', maj9: 'maj7', min: 'm7', m9: 'm7', '9': '7', '13': '7', sus4: '7sus', dim: 'm7b5' };
 
   function voicing(sym, type) {
     const c = parseChord(sym);

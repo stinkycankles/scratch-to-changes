@@ -135,6 +135,14 @@ test('rootless voicings: A and B forms in C', () => {
   assert.deepEqual(M.voicing('Ebm7', 'A').names, ['Gb', 'Bb', 'Db', 'F']);
 });
 
+test('augmented chords voice as a dominant 7#5 and keep the raised fifth', () => {
+  const v = (s, t) => { const x = M.voicing(s, t); return [x.names, x.ivs, x.midis]; };
+  assert.deepEqual(v('C+', 'A'), [['E', 'G#', 'Bb', 'D'], ['3', '#5', 'b7', '9'], [52, 56, 58, 62]]);
+  assert.deepEqual(v('C+', 'B'), [['Bb', 'D', 'E', 'G#'], ['b7', '9', '3', '#5'], [58, 62, 64, 68]]);
+  assert.deepEqual(M.voicing('Gaug', 'A').names, ['B', 'D#', 'F', 'A']);
+  assert.deepEqual(M.voicing('Bb+', 'A').names, ['D', 'F#', 'Ab', 'C']);
+});
+
 test('every voicing: no root, ascending, from Eb3 up, names match the sound', () => {
   for (const root of ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B']) {
     for (const k of Object.keys(M.CHORDS)) {
