@@ -310,3 +310,12 @@ input[type="number"] { width: 84px; }
 @media (max-width: 560px) { .mrow { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- sync panel ---------- */
+.sync { margin-top: 16px; }
+.sync summary { cursor: pointer; }
+.sync-body { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.sync-body input[type="text"] { max-width: 420px; }
+.sync-code { font-family: var(--mono); font-size: 15px; letter-spacing: .04em; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; user-select: all; }
+.sync-msg:empty { display: none; }
+.sync-msg.bad { color: var(--bad); }

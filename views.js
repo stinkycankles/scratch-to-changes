@@ -99,6 +99,70 @@ window.PP = window.PP || {};
     el.appendChild(h('div', { class: 'two' }, stageCard, earCard));
     el.appendChild(plan);
     el.appendChild(h('p', { class: 'small muted' }, 'Progress is saved in this browser. ', h('button', { class: 'linkbtn', type: 'button', onclick: function () { if (confirmReset()) { PP.store.reset(); PP.render(); } }, text: 'Reset all progress' })));
+    el.appendChild(syncPanel());
+  }
+
+  // ---------- optional sync across devices ----------
+  function syncPanel() {
+    const Y = PP.sync;
+    const box = h('details', { class: 'panel sync' });
+    if (!Y || !Y.watch) return box;
+    if (Y.enabled()) box.open = true;
+    const sum = h('summary', {}, h('b', { text: 'Sync across devices' }), h('span', { class: 'sync-state small muted' }));
+    const body = h('div', { class: 'sync-body' });
+    box.appendChild(sum); box.appendChild(body);
+    const msg = h('p', { class: 'small sync-msg', role: 'status' });
+    function say(t, bad) { msg.textContent = t || ''; msg.classList.toggle('bad', !!bad); }
+    function ago(iso) {
+      if (!iso) return 'not yet';
+      const s = Math.round((Date.now() - new Date(iso)) / 1000);
+      return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : new Date(iso).toLocaleString();
+    }
+    function input(id, value, ph) { return h('input', { type: 'text', id: id, value: value || '', placeholder: ph, autocomplete: 'off', spellcheck: 'false' }); }
+    let armed = false;
+    function draw() {
+      body.textContent = '';
+      const c = Y.config, st = Y.status;
+      const label = st === 'off' ? 'Off' : st === 'syncing' ? 'Syncing…' : st === 'offline' ? 'Offline, will retry' : st === 'error' ? 'Problem' : 'On';
+      sum.querySelector('.sync-state').textContent = ' · ' + label;
+      if (!Y.enabled()) {
+        const url = input('sync-url', c.url, 'https://your-worker.workers.dev');
+        const code = input('sync-code', '', '26-character code from your other device');
+        body.appendChild(h('p', { class: 'small muted', text: 'Off by default. Progress stays in this browser unless you turn this on. When on, your progress (lessons done, checklists, practice notes, ear-training scores, practice log and lead sheet) is copied to the sync server you enter below, which you run yourself. Recordings and audio are never uploaded.' }));
+        body.appendChild(h('div', { class: 'field' }, h('label', { for: 'sync-url', text: 'Sync server' }), url));
+        body.appendChild(h('div', { class: 'controls' },
+          h('button', { class: 'btn primary', type: 'button', text: 'Create a new sync code', onclick: function () {
+            say('Creating…'); Y.create(url.value).then(function () { say(''); draw(); }, function (e) { say(e.message, true); });
+          } })));
+        body.appendChild(h('div', { class: 'field' }, h('label', { for: 'sync-code', text: 'Or join with a code' }), code));
+        body.appendChild(h('div', { class: 'controls' },
+          h('button', { class: 'btn', type: 'button', text: 'Join', onclick: function () {
+            say('Joining…'); Y.join(url.value, code.value).then(function () { say('Joined. Progress from both devices was merged.'); PP.render(); }, function (e) { say(e.message, true); });
+          } })));
+      } else {
+        const codeEl = h('code', { class: 'sync-code', text: c.code.replace(/(.{5})/g, '$1 ').trim() });
+        body.appendChild(h('p', { class: 'small muted', text: 'Enter this code on your other device. Anyone with it can read and change your progress, so keep it private.' }));
+        body.appendChild(h('div', { class: 'controls' }, codeEl,
+          h('button', { class: 'btn small', type: 'button', text: 'Copy', onclick: function () {
+            (navigator.clipboard ? navigator.clipboard.writeText(c.code) : Promise.reject()).then(function () { say('Code copied.'); }, function () { say('Copy failed. Select the code and copy it by hand.', true); });
+          } })));
+        body.appendChild(h('p', { class: 'small' }, 'Server: ', h('span', { class: 'muted', text: c.url }), h('br'), 'Last synced: ', h('span', { class: 'muted', text: ago(c.syncedAt) + (c.dirty ? ' (changes waiting)' : '') })));
+        if (st === 'offline' || st === 'error') say(Y.message, true);
+        const del = h('button', { class: 'btn small stop', type: 'button', text: 'Delete server copy', onclick: function () {
+          if (!armed) { armed = true; del.textContent = 'Click again to delete it from the server'; setTimeout(function () { armed = false; del.textContent = 'Delete server copy'; }, 4000); return; }
+          armed = false; say('Deleting…');
+          Y.deleteRemote().then(function () { say('Server copy deleted. Progress on this device is unchanged.'); draw(); }, function (e) { say(e.message, true); });
+        } });
+        body.appendChild(h('div', { class: 'controls' },
+          h('button', { class: 'btn small', type: 'button', text: 'Sync now', onclick: function () { say(''); Y.syncNow(); } }),
+          h('button', { class: 'btn small', type: 'button', text: 'Turn off', onclick: function () { Y.off(); say('Sync is off. Progress on this device is unchanged.'); draw(); } }),
+          del));
+      }
+      body.appendChild(msg);
+    }
+    draw();
+    cleanup.push(Y.watch(function () { if (!body.contains(document.activeElement)) draw(); else sum.querySelector('.sync-state').textContent = ' · ' + Y.status; }));
+    return box;
   }
   let resetArmed = false;
   function confirmReset() {

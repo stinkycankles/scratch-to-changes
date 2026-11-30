@@ -1,0 +1,9 @@
+name = "scratch-to-changes-sync"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# Create the namespace with: npx wrangler kv namespace create SYNC
+# then paste the id it prints here.
+[[kv_namespaces]]
+binding = "SYNC"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

@@ -46,14 +46,30 @@ window.PP = window.PP || {};
   const store = (function () {
     const KEY = 'scratchToChanges.v1';
     let s = {};
-    function load() {
-      try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { s = {}; }
+    const listeners = [];
+    function normalize() {
       s.done = s.done || {}; s.checks = s.checks || {}; s.notes = s.notes || {}; s.ear = s.ear || {}; s.log = s.log || {};
       s.tune = s.tune || null; s.pref = s.pref || {};
     }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+    function load() {
+      try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { s = {}; }
+      normalize();
+    }
+    function write() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+    function save() { write(); listeners.forEach(function (f) { try { f(); } catch (e) {} }); }
+    // Swap in new data (from sync) without telling save listeners. Mutates in place so views
+    // holding a reference to PP.store.s keep writing to the live object.
+    function replace(obj) {
+      Object.keys(s).forEach(function (k) { delete s[k]; });
+      Object.assign(s, JSON.parse(JSON.stringify(obj || {})));
+      normalize(); write();
+    }
     load();
-    return { get s() { return s; }, save: save, reset: function () { s = {}; save(); load(); } };
+    return {
+      get s() { return s; }, save: save, replace: replace,
+      onSave: function (f) { listeners.push(f); },
+      reset: function () { Object.keys(s).forEach(function (k) { delete s[k]; }); normalize(); save(); }
+    };
   })();
 
   function today() { return new Date().toLocaleDateString('en-CA'); }
