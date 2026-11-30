@@ -17,7 +17,8 @@ PP.STAGES = [
         ex: [
           { t: 'Find every C', d: 'Press each C from the lowest to the highest on your instrument and say its name. Count how many octaves you have.', play: 'C3 C4 C5', bpm: 70 },
           { t: 'Walk the white keys', d: 'With one finger, play C D E F G A B C. Say each name as you press it.', play: 'C4 D4 E4 F4 G4 A4 B4 C5', bpm: 100 },
-          { t: 'Every key in order', d: 'Play every key, black and white, from C up to the next C. This is the chromatic scale.', play: 'C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5', bpm: 160 }
+          { t: 'Every key in order', d: 'Play every key, black and white, from C up to the next C. This is the chromatic scale.', play: 'C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5', bpm: 160 },
+          { t: 'Back down', d: 'Now come back down from C to C. Going up we call the black keys sharps; coming down we call them flats, so the key that was A# is now Bb. Same key, other name.', play: 'C5 B4 Bb4 A4 Ab4 G4 Gb4 F4 E4 Eb4 D4 Db4 C4', bpm: 160 }
         ],
         check: ['I can find every C and every F without counting from the left', 'I can name all the white keys quickly', 'I know that each black key has two names'],
         links: { theory: 'notes', ear: 'direction' }
