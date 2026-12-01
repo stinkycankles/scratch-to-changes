@@ -85,6 +85,48 @@ window.PP = window.PP || {};
     };
   }
 
+  // Plucked-string voice: clean electric-ish tone, bright pick attack that settles. opts {damp: short palm-muted, long}.
+  function pluck(midi, t, dur, vel, o) {
+    if (!ensure()) return { release: function () {} };
+    o = o || {};
+    t = t === undefined ? ctx.currentTime : t;
+    vel = vel === undefined ? 0.8 : vel;
+    const f = M.freq(midi);
+    const g = ctx.createGain(), lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(Math.min(7000, f * 8 + 1200), t);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(600, f * 2.2), t + (o.damp ? 0.1 : 0.5));
+    const peak = 0.19 * vel;
+    const tau = o.damp ? 0.07 : Math.max(0.5, 1.8 - midi / 70);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + 0.003);
+    g.gain.setTargetAtTime(peak * 0.04, t + 0.003, tau);
+    const parts = [['sawtooth', 1, 0.5], ['triangle', 2, 0.35], ['sine', 3, 0.14]];
+    const oscs = parts.map(function (p, i) {
+      const os = ctx.createOscillator(), og = ctx.createGain();
+      os.type = p[0]; os.frequency.value = f * p[1]; os.detune.value = i ? (i % 2 ? 4 : -4) : 0;
+      og.gain.value = p[2];
+      os.connect(og); og.connect(lp); os.start(t);
+      return os;
+    });
+    lp.connect(g); g.connect(master);
+    function stopAt(when) { oscs.forEach(function (os) { try { os.stop(when); } catch (e) {} }); }
+    const len = o.damp ? Math.min(dur, 0.2) : dur;
+    if (isFinite(len)) { g.gain.setTargetAtTime(0, t + len, o.damp ? 0.03 : 0.12); stopAt(t + len + 0.8); return { release: function () {} }; }
+    return { release: function () {
+      const n = ctx.currentTime, v = Math.max(0.0001, g.gain.value);
+      g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(v, n); g.gain.setTargetAtTime(0, n, 0.1); stopAt(n + 0.8);
+    } };
+  }
+  function isGuitar() { return !!(PP.shell && PP.shell.instrument && PP.shell.instrument() === 'guitar'); }
+  // Voice for a note: opts.voice 'piano' | 'guitar', else the current instrument. Flags: pm = palm mute, lr = let ring.
+  function note(guitar, midi, t, dur, vel, flags) {
+    if (!guitar) return piano(midi, t, dur, vel);
+    const fl = flags || [];
+    const damp = fl.indexOf('pm') >= 0;
+    return pluck(midi, t, fl.indexOf('lr') >= 0 ? dur * 1.6 : dur, vel, { damp: damp });
+  }
+
   function bass(midi, t, dur, vel) {
     if (!ensure()) return;
     vel = vel === undefined ? 0.8 : vel;
@@ -168,7 +210,9 @@ window.PP = window.PP || {};
         if (prev && prev.tie && prev.midis.indexOf(m) >= 0) return;
         let len = ev.beats;
         for (let j = i; seq[j] && seq[j].tie && seq[j + 1] && seq[j + 1].midis.indexOf(m) >= 0; j++) len += seq[j + 1].beats;
-        voices.push(piano(m, t, len * spb * k + 0.05, opts.vel || 0.78));
+        const rank = order.indexOf(m);
+        const off = strum ? rank * 0.022 : arp ? rank * (d / Math.max(order.length, 1)) : 0;
+        voices.push(note(gtr, m, t + off, len * spb * k + 0.05 - (arp ? off : 0), opts.vel || 0.78, fl));
       });
       if (onStep && ev.midis.length) {
         const delay = (t - ctx.currentTime) * 1000;
@@ -325,7 +369,7 @@ window.PP = window.PP || {};
         if (v) {
           band.prevVoicing = v.midis;
           const play = function (when, beats, vel) {
-            v.midis.forEach(function (m) { piano(m, when, beats * spb, vel * rand()); });
+            v.midis.forEach(function (m, n) { if (gv) pluck(m, when + n * 0.018, beats * spb, vel * rand()); else piano(m, when, beats * spb, vel * rand()); });
           };
           const segBeats = e.len;
           if (band.comp === 'sustained') play(t, segBeats * 0.95, 0.5);
@@ -341,7 +385,7 @@ window.PP = window.PP || {};
   };
 
   PP.audio = {
-    ensure: ensure, now: now, mix: mix, piano: piano, bass: bass, click: click, parseSeq: parseSeq, playSeq: playSeq,
+    ensure: ensure, now: now, mix: mix, piano: piano, pluck: pluck, bass: bass, click: click, parseSeq: parseSeq, playSeq: playSeq,
     stopAll: stopAll, Transport: Transport, playPattern: playPattern,
     noteOn: function (m) { return piano(m, undefined, Infinity, 0.85); },
     playNotes: function (midis, dur) { ensure(); midis.forEach(function (m) { piano(m, undefined, dur || 1.4, 0.75); }); }

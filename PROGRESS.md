@@ -15,7 +15,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
 - [~] Phase 3: notation, tab and guitar
   - [x] A1 notation + tab renderer (tab.js, PP.score; Notation/Tab/Both per instrument in pref.score; guitar staff 8va; play strings take S/F, NAME@S, h/p/s/b/bh/r/v, !pm !lr !st !ar)
   - [x] A2 reading practice (reading.js + reading-gtr.js: note/interval/chord/rhythm readers, guitar fretboard-notes and read-tab, PP.Fretboard, weak notes weighted, per-instrument stats, drills skill reading; sw v28)
-  - [ ] A3 guitar engine + plucked voice
+  - [x] A3 guitar engine + plucked voice
   - [ ] A4 fretboard tool
   - [ ] A5 verify, commit
 - [ ] Phase 4: microphone and recording
@@ -23,7 +23,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 3 Part A step 3: guitar engine in M.gtr (CAGED, pentatonic boxes, 7 positions, string-set triads/sevenths, drop 2/3) + plucked voice (strum, arpeggio).
+Phase 3 Part A step 4: fretboard tool (fretboard.js) replacing PLAN.guitar.keys in comingsoon.js; engine is gtr-engine.js (M.gtr.caged, positionsOf, triads, sevenths, bandVoicing), voice is PP.audio.pluck.
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.

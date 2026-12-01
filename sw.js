@@ -1,11 +1,12 @@
 /* sw.js: offline cache for Scratch to Changes.
    Bump VERSION whenever any file below changes; the app then offers "Update available, reload".
    Every app file must be listed. PROGRESS.md and other notes are deliberately left out. */
-const VERSION = 'v28';
+const VERSION = 'v29';
 const CACHE = 'stc-' + VERSION;
 const FILES = [
   './', 'index.html', 'style.css', 'components.css', 'layout.css', 'screens.css', 'icons.js', 'shell.js', 'comingsoon.js', 'manifest.webmanifest',
-  'music.js', 'audio.js', 'mic.js', 'recorder.js', 'shape.js', 'ui.js', 'notation.js', 'tab.js', 'sync.js', 'backup.js',
+  'music.js',
+  'gtr-engine.js', 'audio.js', 'mic.js', 'recorder.js', 'shape.js', 'ui.js', 'notation.js', 'tab.js', 'sync.js', 'backup.js',
   'data-lessons.js', 'data-theory.js', 'data-drills.js', 'data-standards.js',
   'analysis.js', 'ear.js', 'jazz.js', 'session.js', 'drills.js', 'reading.js', 'reading-gtr.js', 'views.js', 'pwa.js', 'main.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
