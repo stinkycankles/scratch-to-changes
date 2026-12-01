@@ -16,7 +16,7 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 - [ ] 3 Restyle every screen
   - [x] 3a Today, Course, Theory, Keyboard, Settings, Recordings, Read (screens.css; legacy classes mapped to tokens; sw v6)
   - [x] 3b Lesson in the reference layout (chunks, Play/Start, dropdowns, checklist), ids and progress kept
-  - [ ] 3c Ear (8 modes), Jazz Lab (band, voicings, improv, motif, lead sheet, standards), widgets
+  - [x] 3c Ear (8 modes), Jazz Lab (band, voicings, improv, motif, lead sheet, standards), widgets
 - [ ] 4 Home picker and instruments
   - [ ] 4a Store: per-instrument namespaces, migration of the old save into piano, tested with an old-format copy
   - [ ] 4b Picker, switch, per-instrument nav, Coming soon pages, Today contents
@@ -77,7 +77,7 @@ Round 2 (12 steps) and the v3 deploy; see the history sections at the end.
 - Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
 
 ## Next actions
-Phase 0 Step 3c: Ear (8 modes), Jazz Lab and widgets in the reference style. Step 3b done (lesson grid: chunks, Play example + Start practice, dropdowns with Expand/Collapse all, checklist; sw v7). Then Step 4 instruments.
+Phase 0 Step 4: instrument picker, Piano/Guitar, per-instrument store namespaces with migration, Coming soon pages, Today stats. Step 3c done (Ear, Jazz Lab: monochrome links, custom select caret, neutral accent-color, control rows; sw v8).
 Release notes (deploy only with the user's yes):
 To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
 Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d -Exclude ui_rework_all_devices_side_by_side_fixed.html; Copy-Item icons,fonts $d -Recurse

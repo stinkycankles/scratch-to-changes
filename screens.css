@@ -82,3 +82,25 @@ textarea { min-height: 88px; }
 @media (min-width: 1100px) {
   .lesson-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; align-items: start; }
 }
+
+/* ---- Ear, Jazz Lab, widgets (Step 3c) ---- */
+a { color: var(--text-primary); text-underline-offset: 2px; }
+a.crumb { text-decoration: none; color: var(--text-secondary); margin: 0; }
+a.crumb:hover { color: var(--text-primary); }
+.page-head a.crumb { margin-bottom: 0; }
+select {
+  appearance: none; -webkit-appearance: none;
+  padding: 8px 36px 8px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+}
+input[type="checkbox"], input[type="radio"], input[type="range"], .check input { accent-color: var(--text-primary); }
+.controls { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: flex-end; }
+.controls .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.controls .field label { font-size: var(--fs-caption); color: var(--text-secondary); }
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--s2); }
+.choices .btn, .choices button { min-height: var(--tap); }
+.feedback { background: var(--surface-2); border: var(--hair) solid var(--border); border-radius: var(--r-ctl); padding: var(--s3); color: var(--text-primary); }
+.stats { color: var(--text-secondary); font-size: var(--fs-caption); }
+.tabs a, .tabs button { color: var(--text-secondary); text-decoration: none; }
+.tabs [aria-selected="true"], .tabs .on { color: var(--text-primary); }
