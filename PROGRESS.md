@@ -28,7 +28,7 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
   - [x] a/i/j scaleFor: whole-half diminished scale for dim7 (half-whole kept for 7b9/7#9); maj7 Ionian on the tonic, Lydian elsewhere when a key is known (no key: Ionian); bII7 to I gets Lydian dominant; sus gets Mixolydian. Callers (analysis, jazz, ear) pass key context.
   - [x] Lessons b, c, d, g, h, l, m: 1.1 black keys have two names; 2.4 Ode to Joy LH C C C G; 4.3 legato pedal lift on the new chord; 4.4 ballad arpeggio text matches play; 4.5 Petzold; 6.2 Charleston 1.5 + 0.5; 7.1 scale clashes, land on chord tones
   - [x] Theory e, f, k, n and lesson 8.3: Intervals augmented/diminished wording and major-scale method example; Substitution related ii (Em7 A7), ii7 to iiø7 mode mixture, backdoor ♭VII7; rhythm changes bridge III7 VI7 II7 V7
-  - [ ] tests/content-check.js
+  - [x] tests/content-check.js (17 checks, also run by tests/content-check.test.mjs)
   - [ ] Sweep, sw bump, docs
 
 ### Phase 2: drills and lessons
@@ -47,7 +47,7 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 - [ ] Not started
 
 ## Current step
-Phase 1, tests/content-check.js next.
+Phase 1, sweep, sw bump and docs next.
 
 ## Last completed
 Phase 0, all 6 steps (UI redesign, instruments, practice session timing, sweep). Deployed 2026-12-01 as sw v12 (see Log).
