@@ -38,3 +38,52 @@ test('takes are never part of the synced store', () => {
   assert.ok(!/PP\.store|localStorage|fetch\(|XMLHttpRequest|sendBeacon/.test(src));
   assert.match(rec.PRIVACY, /never uploaded or synced/);
 });
+
+test('slug makes short, safe file-name parts', () => {
+  assert.equal(rec.slug('Lesson 1.2: Hands together!'), 'lesson-1-2-hands-together');
+  assert.equal(rec.slug(''), 'take');
+  assert.equal(rec.slug('!!!'), 'take');
+  const long = rec.slug('a '.repeat(60));
+  assert.ok(long.length <= 48 && !long.endsWith('-'));
+});
+
+test('extFor and fileName match the container', () => {
+  assert.equal(rec.extFor('audio/webm;codecs=opus'), 'webm');
+  assert.equal(rec.extFor('audio/mp4'), 'm4a');
+  assert.equal(rec.extFor('audio/ogg'), 'ogg');
+  assert.equal(rec.extFor(''), 'webm');
+  const created = new Date(2026, 10, 30, 14, 5).getTime();
+  assert.equal(rec.fileName({ created, n: 3, mime: 'audio/webm' }, 'Lesson 1.2'),
+    'scratch-to-changes_lesson-1-2_2026-11-30_1405_take-3.webm');
+  assert.equal(rec.fileName({ created, n: 1, title: 'Best one', mime: 'audio/mp4' }, 'Drill: Scales'),
+    'scratch-to-changes_drill-scales_2026-11-30_1405_best-one.m4a');
+});
+
+test('formatBytes and totalBytes', () => {
+  assert.equal(rec.formatBytes(0), '0 B');
+  assert.equal(rec.formatBytes(512), '512 B');
+  assert.equal(rec.formatBytes(1536), '1.5 KB');
+  assert.equal(rec.formatBytes(50 * 1024), '50 KB');
+  assert.equal(rec.formatBytes(3 * 1024 * 1024), '3.0 MB');
+  assert.equal(rec.formatBytes(-5), '0 B');
+  assert.equal(rec.totalBytes([{ blob: { size: 10 } }, { blob: { size: 5 } }, {}]), 15);
+  assert.equal(rec.totalBytes(undefined), 0);
+});
+
+test('withDefaults reads pre-step-6 takes without a DB upgrade', () => {
+  const old = { id: 1, lessonId: '1.1', created: 5 };
+  const t = rec.withDefaults(old);
+  assert.deepEqual([t.title, t.note, t.bpm, t.band], ['', '', 0, false]);
+  assert.equal(t.lessonId, '1.1');
+  assert.equal(old.title, undefined); // input untouched
+});
+
+test('numberBySource numbers takes within each lesson or drill', () => {
+  const out = rec.numberBySource([
+    { id: 'a', lessonId: '1.1', created: 3 },
+    { id: 'b', lessonId: 'drill-x', created: 1 },
+    { id: 'c', lessonId: '1.1', created: 1 },
+  ]);
+  const n = Object.fromEntries(out.map((t) => [t.id, t.n]));
+  assert.deepEqual(n, { a: 2, b: 1, c: 1 });
+});

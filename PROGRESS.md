@@ -40,11 +40,11 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 5c Chroma chord detection with disclaimer, fallback to one-at-a-time
   - [x] 5d Use in play-this-note/scale drills, note reader, echo ear training, play-along check with staff highlights
   - [x] 5e Offline, graceful with no mic; honest accuracy notes (acoustic / digital / phone)
-- [ ] 6 Recording (builds on round-1 recorder.js)
-  - [ ] 6a MediaRecorder, optional band mix-in
-  - [ ] 6b IndexedDB with date, drill/lesson, bpm, note; Recordings list: play, rename, delete, storage used
-  - [ ] 6c Compare view: reference then take
-  - [ ] 6d Export recordings (one by one if large)
+- [x] 6 Recording (builds on round-1 recorder.js)
+  - [x] 6a MediaRecorder, optional band mix-in (audio.js `mix()` routed into the recording stream)
+  - [x] 6b IndexedDB with date, drill/lesson, bpm, note; Recordings list: play, rename, delete, storage used
+  - [x] 6c Compare view: reference then take
+  - [x] 6d Export recordings (one by one if large)
 - [ ] 7 Theory expansion to ~35 topics, 600-1000 words each (batches of 5)
   - [ ] 7a Deepen the existing 14
   - [ ] 7b Add the 21 new topics
@@ -76,9 +76,10 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 6: recording.
+Step 7a: deepen the existing 14 theory topics (batches of 5).
 
 ## Last completed
+Step 6: recording panel on every lesson and drill (optional band mix-in, bpm, title and note per take), #recordings page grouped by source with storage used, compare (reference then take), per-take download with descriptive file names, 10-minute cap and large-file warning; takes stay on the device. Old takes read via `withDefaults`, no DB upgrade.
 Step 5: mic permission flow (secure-context message, EC/NS/AGC off), steadied `stable` note (majority vote + octave fold), chroma chords with disclaimer, play-along check under every staff (lessons, drills), note reader and echo use the steadied note, honest accuracy note.
 Step 4: engraver extensions, reading.js with note/interval/chord/rhythm readers at #read and #read-*, reading stats in store (`reading` key), reading drills + links.
 Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill library, Drills for today. Step 1 drill system before that (2254869).
@@ -104,8 +105,8 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 ## Files added or changed
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
-- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); `.trail/` (trail index and learnings).
+- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); `.trail/` (trail index and learnings).
 
 ## Next actions
-Step 6a: extend recorder.js with optional band mix-in (route audio.js output into the MediaRecorder stream), then 6b metadata (date, drill/lesson, bpm, note) and a Recordings list.
+Step 7a: rewrite the 14 existing topics in data-theory.js to 600-1000 words each, in batches of 5, recording each batch here. Then 7b (21 new topics), 7c (written exercises + links).
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.

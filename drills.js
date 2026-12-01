@@ -193,7 +193,7 @@
       msg, statLine, histBox,
       h('p', { class: 'muted small', text: 'Logging adds the minutes to today\'s practice and records the tempo on the metronome above.' })));
 
-    if (PP.rec && PP.rec.panel) el.appendChild(PP.rec.panel('drill-' + d.id, cleanup));
+    if (PP.rec && PP.rec.panel) el.appendChild(PP.rec.panel('drill-' + d.id, cleanup, { bpm: function () { return bpm; }, reference: d.play && d.play[0] ? function () { return { seq: d.play[0].seq, bpm: bpm }; } : null }));
 
     // related lessons
     const ls = (d.lessonIds || []).map(function (id) { return PP.allLessons().filter(function (l) { return l.id === id; })[0]; }).filter(Boolean);

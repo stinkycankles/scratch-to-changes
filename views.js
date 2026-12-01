@@ -100,7 +100,7 @@ window.PP = window.PP || {};
       el.appendChild(h('section', { class: 'panel' },
         h('h2', { text: 'Drills for today' }),
         h('div', { class: 'cards' }, PP.drills.forToday(3).map(PP.drills.card)),
-        h('p', { class: 'small muted' }, h('a', { href: '#drills', text: 'All drills' }))));
+        h('p', { class: 'small muted' }, h('a', { href: '#drills', text: 'All drills' }), ' · ', h('a', { href: '#recordings', text: 'Your recordings' }))));
     }
     el.appendChild(h('div', { class: 'two' }, stageCard, earCard));
     el.appendChild(plan);
@@ -293,7 +293,8 @@ window.PP = window.PP || {};
 
     const notes = h('textarea', { id: 'lesson-notes', rows: 4, placeholder: 'What worked, what is hard, what to do next time…', oninput: function (e) { S().notes[l.id] = e.target.value; PP.store.save(); } });
     notes.value = S().notes[l.id] || '';
-    el.appendChild(PP.rec.panel(l.id, cleanup));
+    const refEx = (l.ex || []).filter(function (x) { return x.play; })[0];
+    el.appendChild(PP.rec.panel(l.id, cleanup, { bpm: function () { return bpm; }, reference: refEx ? function () { return { seq: refEx.play, bpm: refEx.bpm || 90 }; } : null }));
     el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Practice notes' }), h('label', { class: 'sr', for: 'lesson-notes', text: 'Notes' }), notes));
 
     // links
@@ -391,6 +392,7 @@ window.PP = window.PP || {};
     else if (v === 'ear') (r.id ? PP.ear.modeView(el, r.id, cleanup) : PP.ear.indexView(el));
     else if (v === 'jazz') PP.jazzLab.view(el, r.id, cleanup);
     else if (v === 'drills') PP.drills.view(el, r.id, cleanup);
+    else if (v === 'recordings') PP.rec.page(el, cleanup);
     else if (v === 'read') PP.reading.view(el, r.id, cleanup);
     else if (v === 'keys') keysView(el);
     else homeView(el);

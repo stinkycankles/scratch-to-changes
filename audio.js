@@ -2,7 +2,7 @@
 window.PP = window.PP || {};
 (function (PP) {
   const M = PP.music;
-  let ctx = null, master = null, noiseBuf = null;
+  let ctx = null, master = null, comp = null, noiseBuf = null;
 
   function ensure() {
     if (!ctx) {
@@ -11,7 +11,7 @@ window.PP = window.PP || {};
       ctx = new AC();
       master = ctx.createGain();
       master.gain.value = 0.85;
-      const comp = ctx.createDynamicsCompressor();
+      comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -14; comp.ratio.value = 4;
       master.connect(comp); comp.connect(ctx.destination);
       noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
@@ -22,6 +22,23 @@ window.PP = window.PP || {};
     return ctx;
   }
   function now() { return ctx ? ctx.currentTime : 0; }
+
+  // Mix a mic stream with everything the app plays (band, metronome, examples) into one stream
+  // for recording. The speakers still get the app's sound as before. Returns null without Web Audio.
+  function mix(micStream) {
+    if (!ensure() || !ctx.createMediaStreamDestination) return null;
+    const dest = ctx.createMediaStreamDestination();
+    const src = ctx.createMediaStreamSource(micStream);
+    src.connect(dest);
+    comp.connect(dest);
+    return {
+      stream: dest.stream,
+      release: function () {
+        try { src.disconnect(); } catch (e) {}
+        try { comp.disconnect(dest); } catch (e) {}
+      }
+    };
+  }
 
   // Piano-like voice. dur === Infinity means held until release().
   function piano(midi, t, dur, vel) {
@@ -319,7 +336,7 @@ window.PP = window.PP || {};
   };
 
   PP.audio = {
-    ensure: ensure, now: now, piano: piano, bass: bass, click: click, parseSeq: parseSeq, playSeq: playSeq,
+    ensure: ensure, now: now, mix: mix, piano: piano, bass: bass, click: click, parseSeq: parseSeq, playSeq: playSeq,
     stopAll: stopAll, Transport: Transport, playPattern: playPattern,
     noteOn: function (m) { return piano(m, undefined, Infinity, 0.85); },
     playNotes: function (midis, dur) { ensure(); midis.forEach(function (m) { piano(m, undefined, dur || 1.4, 0.75); }); }

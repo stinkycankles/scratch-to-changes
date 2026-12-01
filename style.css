@@ -389,6 +389,16 @@ input[type="number"] { width: 84px; }
 .take-body { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .take-body audio { flex: 1 1 260px; min-width: 0; max-width: 100%; height: 36px; }
 .rec-panel .mic-msg { margin-top: 8px; }
+.take audio { display: block; width: 100%; max-width: 100%; height: 36px; margin: 6px 0; }
+.take-head > * { min-width: 0; overflow-wrap: anywhere; }
+.take-note { margin: 4px 0 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.take-actions { margin-top: 6px; flex-wrap: wrap; }
+.take-edit { display: grid; gap: 8px; margin-top: 8px; }
+.take-edit input, .take-edit textarea { width: 100%; box-sizing: border-box; }
+.rec-band { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.rec-usage { margin: 4px 0 0; }
+.rec-groups { display: grid; gap: 16px; margin-top: 16px; }
+.lede { color: var(--muted); max-width: 60ch; margin: 8px 0 0; }
 
 /* ---- drills ---- */
 .drill-card .meta { gap: 8px; flex-wrap: wrap; }
