@@ -1,19 +1,38 @@
 # Scratch to Changes
 
-A piano course from first note to jazz improvisation. Plain HTML, CSS and JavaScript. No build step, no dependencies.
+A piano course from first note to jazz improvisation. Plain HTML, CSS and JavaScript. No build step, no dependencies. It works offline and installs as an app (PWA).
 
-Open `index.html` in a browser, or serve the folder (`python -m http.server 8000`) and visit http://localhost:8000.
+Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000. The service worker, mic and install prompt need http://localhost or HTTPS, so opening `index.html` as a file only gives you the basics.
+
+## What's in it
+- **Course**: 8 stages and 39 lessons. Each lesson has staff notation, playable examples, a Practice section with drills, and a recording panel.
+- **Drills**: 92 short, repeatable drills across 12 skills and 3 levels. They have a metronome, a bpm stepper, a timer, and logging. Analysis drills come with engine-checked quizzes.
+- **Reading**: note, interval, chord, and rhythm readers (`#read`).
+- **Theory**: 35 topics, each with widgets, 3 checked exercises, and Related links.
+- **Ear training**: several modes, including melody echo and a tuner. Answers come from the keyboard, the computer keys, or the mic.
+- **Jazz Lab**: backing band, 18 standards (chord charts only), voicings, improvisation prompts, and a composition/lead-sheet builder.
+- **Microphone**: YIN pitch detection and chroma chord guesses, used for the play-along check under every staff. Audio is analysed live and never stored.
+- **Recordings**: takes per lesson or drill, kept in IndexedDB on this device only. There's a compare view and an export.
+- **Settings**: JSON export/import with a safe merge and one-step undo, plus optional cross-device sync with a sync code (`sync-server/`, a Cloudflare Worker).
 
 ## Structure
 - `music.js`  note spelling, chords, scales, voicings (no DOM, no audio)
-- `audio.js`  Web Audio synth (piano, bass, drums), sequence player, metronome, backing band
-- `ui.js`     DOM helper, localStorage store, playable keyboard, staff drawing, theory widgets
-- `data-lessons.js`  the curriculum: 8 stages, 39 lessons
-- `data-theory.js`   14 theory reference topics
-- `ear.js`    ear training: 8 modes
-- `jazz.js`   Jazz Lab: band, voicings, improv prompts, motif lab, lead sheet builder
-- `views.js`  Today, Course, Lesson, Theory and Keyboard views, plus the hash router
+- `audio.js`  Web Audio synth (piano, bass, drums), sequence player, metronome, backing band, recording mix
+- `ui.js`     DOM helper, localStorage store (`PP.store`), playable keyboard, staff drawing, theory widgets
+- `notation.js`  SVG staff engraver
+- `data-lessons.js`, `data-theory.js`, `data-drills.js`, `data-standards.js`  all course content
+- `drills.js`, `reading.js`, `analysis.js`, `ear.js`, `jazz.js`  the practice tools
+- `mic.js`, `recorder.js`  microphone input and recordings
+- `backup.js`, `sync.js`  export/import and sync
+- `pwa.js`, `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/`  offline app shell
+- `views.js`  Today, Course, Lesson, Theory, Keyboard and Settings views, plus the hash router
 - `main.js`   navigation and computer-keyboard piano
 - `style.css` all styling, light and dark themes
 
 Scripts share one global namespace, `PP`, and load in the order listed in `index.html`.
+
+## Tests
+`node --test tests/*.test.mjs` runs the music engine, content (lessons, drills, theory answer keys, standards), analysis, backup, sync, mic, recorder and PWA precache tests.
+
+## Releasing
+Bump `VERSION` in `sw.js` whenever an app file changes, and list any new app file in `FILES`. Deploy only the app files: the root html/css/js, the manifest, `icons/` and `fonts/`. `PROGRESS.md` has the copy command.

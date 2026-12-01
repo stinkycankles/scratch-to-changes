@@ -58,7 +58,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
 - [x] 10 Sync, export, import
   - [x] 10a Settings: versioned JSON export/import with safe merge
   - [x] 10b Cross-device sync: user chose option 1 (keep the sync-code backend, automatic sync). Tested end to end on the local dev server. Worker deployed 2026-12-01 with the user's yes to https://scratch-to-changes-sync.jacewong12.workers.dev (KV namespace SYNC, id in sync-server/wrangler.toml). Live test from the app: create, auto-upload, delete server copy all passed
-- [ ] 11 PWA
+- [x] 11 PWA
   - [x] 11a manifest.webmanifest + icons 192/512/maskable 512 (PNG generated locally)
   - [x] 11b sw.js versioned precache, cache-first, update prompt, relative URLs
   - [x] 11c Self-hosted Latin woff2 fonts in fonts/ with system fallback
@@ -66,7 +66,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 11e storage.persist() after first log/lesson + "Saved on this device"
   - [x] 11f Offline indicator
   - [x] 11g Hosting recommendation (no deploy without asking): the user deployed it to Cloudflare Pages by direct upload
-- [ ] 12 Final verification: routes, errors, 390px overflow, play strings, answer keys, logging, migration, SW, offline, installability; then README + CLAUDE.md + report
+- [x] 12 Final verification: routes, errors, 390px overflow, play strings, answer keys, logging, migration, SW, offline, installability; then README + CLAUDE.md + report
 
 Per-step check (every step): headless browser, visit every route, no JS errors, no horizontal overflow at 390px.
 
@@ -80,9 +80,10 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 11 is done. Next: step 12.
+Round 2 is done (steps 1-12). Nothing is pending.
 
 ## Last completed
+Step 12 (2026-12-01): final verification. tests/content.test.mjs (new) checks every theory exercise and answer key against the music engine; one question reworded (D7 is the V7 of G, not a pivot). ui.js store hardened: normalize() resets any non-object section, so junk or unparseable saves load as defaults. sw.js VERSION v3. Headless Chrome at 390px: 214 routes (nav plus every in-app link), no JS errors, no overflow, dark theme fine; drill logging writes the log; 7 junk/old saves load cleanly; SW controls the page with 32 files cached (= FILES, no PROGRESS/README/tests); manifest and installability report no errors; offline reload renders routes with fonts. README and CLAUDE.md rewritten for round 2. 99 Node tests pass. Not deployed: the live site is still v2; deploy only with the user's yes.
 Step 11c deployed 2026-12-01 at the user's request with wrangler: 32 files, version 358e00d9; the live sw.js is v2 and the fonts are served.
 Step 11c: the user chose to download the fonts. 4 Latin woff2 files from fonts.gstatic.com (152 KB; Bricolage Grotesque and IBM Plex Sans are variable, one file each; Plex Mono 400 and 500) in fonts/, with @font-face at the top of style.css and the same unicode-range Google uses. Google Fonts links removed from index.html. sw.js VERSION v2 with the fonts precached; tests/pwa.test.mjs checks fonts/ is precached and no Google Fonts URL remains. Headless Chrome: 18 routes at 390px, no errors, 32 files cached, fonts load offline, zero Google requests.
 Step 11 (except 11c): manifest.webmanifest and icons/ (192, 512, maskable 512, apple-touch 180, drawn by a local Node PNG encoder); sw.js (cache stc-v1, every app file precached, cache-first, old caches deleted on activate, waits for the user before skipWaiting); pwa.js (PP.pwa: registers on https/localhost, "Update available" prompt with Reload/Later, offline notice, one-time install hint for iOS and Chromium, storage.persist() after the first completed lesson or logged practice); iOS/Android meta tags and safe-area padding; Home and Settings show "Saved on this device" when persisted, Settings reminds to Export and adds phone tips (tap for sound, iPhone ringer switch). tests/pwa.test.mjs checks the precache list against index.html and the folder and keeps PROGRESS.md out. Headless Chrome check: 18 routes at 390px, no JS errors, no overflow, 28 files cached, reload while offline works. Until 11c, offline falls back to the system fonts in the CSS stacks (the SW skips cross-origin font requests).
@@ -121,9 +122,10 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
 - Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); sync.js, views.js, sync-server/README.md (step 10b); `.trail/` (trail index and learnings); manifest.webmanifest, icons/, sw.js, pwa.js, tests/pwa.test.mjs (new), index.html, style.css, views.js (step 11); fonts/ (new), style.css, index.html, sw.js, tests/pwa.test.mjs (step 11c).
+- Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
 
 ## Next actions
-Step 12. PROGRESS.md never goes in the precache list.
+Round 2 is done. Deploy v3 only with the user's yes. PROGRESS.md never goes in the precache list.
 To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
 Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d; Copy-Item icons,fonts $d -Recurse
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.

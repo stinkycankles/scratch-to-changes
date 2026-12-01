@@ -47,13 +47,15 @@ window.PP = window.PP || {};
     const KEY = 'scratchToChanges.v1';
     let s = {};
     const listeners = [];
+    function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+    // Old or damaged saves load with defaults: every section must be a plain object.
     function normalize() {
-      s.done = s.done || {}; s.checks = s.checks || {}; s.notes = s.notes || {}; s.ear = s.ear || {}; s.log = s.log || {};
-      s.tune = s.tune || null; s.pref = s.pref || {};
-      s.drills = s.drills || {}; s.reading = s.reading || {};
+      ['done', 'checks', 'notes', 'ear', 'log', 'pref', 'drills', 'reading'].forEach(function (k) { if (!isObj(s[k])) s[k] = {}; });
+      if (!isObj(s.tune)) s.tune = null;
     }
     function load() {
-      try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { s = {}; }
+      try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
+      if (!isObj(s)) s = {};
       normalize();
     }
     function write() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
@@ -62,7 +64,8 @@ window.PP = window.PP || {};
     // holding a reference to PP.store.s keep writing to the live object.
     function replace(obj) {
       Object.keys(s).forEach(function (k) { delete s[k]; });
-      Object.assign(s, JSON.parse(JSON.stringify(obj || {})));
+      const copy = JSON.parse(JSON.stringify(obj || {}));
+      if (isObj(copy)) Object.assign(s, copy);
       normalize(); write();
     }
     load();
