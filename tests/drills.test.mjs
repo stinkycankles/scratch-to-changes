@@ -69,3 +69,12 @@ test('every level has drills, and beginners have plenty of technique', () => {
   const bt = PP.DRILLS.filter((d) => d.level === 'beginner' && d.skill === 'technique');
   assert.ok(bt.length >= 10, `only ${bt.length} beginner technique drills`);
 });
+
+test('drill links are in-app hash routes with text', () => {
+  const ROUTE = /^#(home|path|keys|drills|read(-(notes|intervals|chords|rhythm))?|lesson-[0-9.]+|theory-[a-z0-9-]+|ear-[a-z0-9-]+|jazz-[a-z0-9-]+|drill-[a-z0-9-]+)$/;
+  for (const d of PP.DRILLS) {
+    if (!d.link) continue;
+    assert.match(d.link.href, ROUTE, `${d.id}: ${d.link.href}`);
+    assert.ok(d.link.text && d.link.text.length > 3, d.id);
+  }
+});

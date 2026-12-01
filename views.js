@@ -373,6 +373,7 @@ window.PP = window.PP || {};
     if (raw.indexOf('ear-') === 0) return { v: 'ear', id: raw.slice(4) };
     if (raw.indexOf('jazz-') === 0) return { v: 'jazz', id: raw.slice(5) };
     if (raw.indexOf('drill-') === 0) return { v: 'drills', id: raw.slice(6) };
+    if (raw.indexOf('read-') === 0) return { v: 'read', id: raw.slice(5) };
     return { v: raw.split('-')[0] || 'home' };
   }
   PP.cleanup = cleanup;
@@ -389,9 +390,10 @@ window.PP = window.PP || {};
     else if (v === 'ear') (r.id ? PP.ear.modeView(el, r.id, cleanup) : PP.ear.indexView(el));
     else if (v === 'jazz') PP.jazzLab.view(el, r.id, cleanup);
     else if (v === 'drills') PP.drills.view(el, r.id, cleanup);
+    else if (v === 'read') PP.reading.view(el, r.id, cleanup);
     else if (v === 'keys') keysView(el);
     else homeView(el);
-    const active = ['path', 'lesson'].indexOf(v) >= 0 ? 'path' : NAV.some(function (n) { return n[0] === v; }) ? v : 'home';
+    const active = ['path', 'lesson'].indexOf(v) >= 0 ? 'path' : v === 'read' ? 'drills' : NAV.some(function (n) { return n[0] === v; }) ? v : 'home';
     Array.prototype.forEach.call(document.querySelectorAll('.rail nav a'), function (a) {
       const on = a.dataset.v === active;
       a.classList.toggle('on', on);

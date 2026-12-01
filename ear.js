@@ -217,6 +217,10 @@ window.PP = window.PP || {};
         h('div', { class: 'meta' }, h('span', { text: 'Uses the mic' }))),
       h('a', { class: 'card link', href: '#ear-rhythm' }, h('h3', { text: 'Rhythm check' }), h('p', { text: 'Clap or play along to a count-in, straight or swung. See how early or late each hit was.' }),
         h('div', { class: 'meta' }, h('span', { text: 'Uses the mic' }), h('span', { text: rs.n ? rs.ok + ' good of ' + rs.n + ' takes' : 'Not started' })))));
+    root.appendChild(h('h2', { text: 'Reading' }));
+    root.appendChild(h('div', { class: 'cards' },
+      h('a', { class: 'card link', href: '#read-notes' }, h('h3', { text: 'Note reader' }), h('p', { text: 'See a note on the staff, play it. Weak notes come back more often.' })),
+      h('a', { class: 'card link', href: '#read-rhythm' }, h('h3', { text: 'Rhythm reader' }), h('p', { text: 'Read a rhythm, then tap it back after a count-in.' }))));
     root.appendChild(h('p', { class: 'small muted', text: PP.mic.PRIVACY }));
     root.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'A ten-minute routine' }),
       h('ol', {}, h('li', { text: 'Two minutes: higher or lower, or intervals at your current level.' }), h('li', { text: 'Three minutes: chord quality (triads at first, then sevenths).' }),

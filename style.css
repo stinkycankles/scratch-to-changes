@@ -227,6 +227,8 @@ input[type="number"] { width: 84px; }
 .notation .ev.on .nh, .notation .ev.on .dot, .notation .ev.on .rest, .notation .ev.on .acc, .notation .ev.on .rest-g, .notation .ev.on .lab { fill: var(--accent); }
 .notation .ev.on .nh.open { fill: none; stroke: var(--accent); }
 .notation .ev.on .stem, .notation .ev.on .flag, .notation .ev.on .led { stroke: var(--accent); }
+.notation .beam, .notation .tie { fill: var(--ink); stroke: none; }
+.notation .ev.on .beam, .notation .ev.on .tie { fill: var(--accent); }
 .sheet-staff { margin: 14px 0 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
 .sheet-staff:empty { display: none; }
 
@@ -387,3 +389,13 @@ input[type="number"] { width: 84px; }
 .stepper { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .bpm-out { min-width: 72px; text-align: center; font-weight: 600; }
 .timer { font-size: 22px; font-weight: 600; min-width: 64px; display: inline-block; font-variant-numeric: tabular-nums; }
+
+/* ---------- reading trainers ---------- */
+.read-entry { margin-bottom: 18px; }
+.read-staff { display: flex; justify-content: center; align-items: center; min-height: 150px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; overflow-x: auto; }
+.read-staff svg { max-width: 100%; height: auto; }
+.field.check { flex-direction: row; align-items: center; gap: 6px; cursor: pointer; }
+.field.check input { width: auto; margin: 0; }
+.tap-pad { display: block; width: 100%; min-height: 96px; font-size: 20px; margin: 12px 0; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.tap-pad.on { border-color: var(--accent); color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .tap-pad:active { transform: scale(0.99); } }

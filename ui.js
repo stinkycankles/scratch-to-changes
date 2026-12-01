@@ -535,7 +535,14 @@ window.PP = window.PP || {};
     let key = 'C', kind = 'major', startType = 'A';
     const kb = Keyboard({ lo: 36, hi: 79 });
     const cards = h('div', { class: 'vcards' });
+    const staffBox = h('div', { class: 'vstaff' });
+    let staff = null;
     const NOTE = ROOTS;
+    // Name plus the octave that gives this exact midi (handles Cb and B#).
+    function withOct(n, m) {
+      for (let o = Math.floor(m / 12) - 2; o <= Math.floor(m / 12); o++) { const p = M.parseName(n + o); if (p && p.midi === m) return n + o; }
+      return M.pcName(m % 12, false) + (Math.floor(m / 12) - 1);
+    }
     function chordsFor() {
       const kp = M.parseName(key).pc, sh = M.useSharps(key);
       const nm = function (s) { return M.pcName(kp + s, sh); };
@@ -557,8 +564,18 @@ window.PP = window.PP || {};
       c.v.midis.forEach(function (m, j) { map[m] = ['3', 'b3', '7', 'b7', 'bb7'].indexOf(c.v.ivs[j]) >= 0 ? 'guide' : 'hint'; nm[m] = c.v.names[j]; });
       kb.setMarks(map, nm);
     }
+    function drawStaff() {
+      const evs = data.map(function (c) {
+        const b = bassMidi(c.sym);
+        return { names: [withOct(M.parseChord(c.sym).root, b)].concat(c.v.names.map(function (n, j) { return withOct(n, c.v.midis[j]); })), beats: 4, label: M.prettySym(c.sym) };
+      });
+      staff = PP.notation.render(evs, { clef: 'grand', key: kind === 'minor' ? key + 'm' : key, label: 'Notation: ' + data.map(function (c) { return c.sym; }).join(', ') + ', bass root plus voicing' });
+      staffBox.innerHTML = '';
+      staffBox.appendChild(staff.el);
+    }
     function play(i) {
       show(i);
+      if (staff) staff.highlight(i);
       PP.audio.stopAll();
       const c = data[i];
       PP.audio.bass(bassMidi(c.sym), PP.audio.ensure().currentTime + 0.02, 1.6, 0.9);
@@ -569,8 +586,7 @@ window.PP = window.PP || {};
       const seq = [];
       data.forEach(function (c) { seq.push({ midis: c.v.midis.concat([bassMidi(c.sym)]), beats: 3 }); });
       seq[seq.length - 1].beats = 5;
-      playOn(kb, seq, 80);
-      data.forEach(function (c, i) { setTimeout(function () { show(i); }, i * 3 * 60 / 80 * 1000 + 60); });
+      playOn(kb, seq, 80, function () { if (staff) staff.clear(); }, function (i) { show(i); if (staff) staff.highlight(i); });
     }
     function render() {
       data = chordsFor();
@@ -582,6 +598,7 @@ window.PP = window.PP || {};
           h('span', { class: 'vtype', text: 'Type ' + c.v.type + ' · ' + c.v.ivs.map(M.pretty).join(' ') }),
           h('span', { class: 'vnotes mono', text: c.v.names.map(M.pretty).join(' ') })));
       });
+      drawStaff();
       show(0);
     }
     const ui = h('div', { class: 'widget' },
@@ -592,7 +609,7 @@ window.PP = window.PP || {};
         btn('Play all three', playAll, 'primary'),
         btn('Next key (up a 4th)', function () { const pc = (M.parseName(key).pc + 5) % 12; key = M.pcName(pc, false); render(); rebuildKeySel(); })),
       h('p', { class: 'small muted', text: 'Gold keys are the guide tones (3rd and 7th). Blue keys are the other voicing notes. The red-ringed key is the bass root, played by the left hand.' }),
-      cards, kb.el);
+      cards, staffBox, kb.el);
     function rebuildKeySel() {
       const s = ui.querySelector('select');
       if (s) { for (let i = 0; i < s.options.length; i++) if (s.options[i].value === key) s.selectedIndex = i; }

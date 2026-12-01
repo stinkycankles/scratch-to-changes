@@ -106,16 +106,17 @@ window.PP = window.PP || {};
     o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.06);
   }
 
-  // Parse "C4 D4:2 E4+G4+B4 _:1" into [{midis, beats}].
+  // Parse "C4 D4:2 E4+G4+B4 _:1 A4:2~ A4:1" into [{midis, beats, tie}]. A trailing ~ ties into the next event.
   function parseSeq(str) {
     return String(str).trim().split(/\s+/).filter(Boolean).map(function (tok) {
-      const parts = tok.split(':');
+      const tie = tok.indexOf('~') >= 0;
+      const parts = tok.replace(/~/g, '').split(':');
       const beats = parts[1] ? parseFloat(parts[1]) : 1;
       const midis = parts[0] === '_' ? [] : parts[0].split('+').map(function (n) {
         const p = M.parseName(n);
         return p ? p.midi : null;
       }).filter(function (x) { return x !== null; });
-      return { midis: midis, beats: beats };
+      return { midis: midis, beats: beats, tie: tie };
     });
   }
 
@@ -138,8 +139,15 @@ window.PP = window.PP || {};
     const voices = [];
     seq.forEach(function (ev, i) {
       const d = ev.beats * spb;
-      const hold = d * (opts.legato === false ? 0.85 : 0.97);
-      ev.midis.forEach(function (m) { voices.push(piano(m, t, hold + 0.05, opts.vel || 0.78)); });
+      const k = opts.legato === false ? 0.85 : 0.97;
+      const prev = seq[i - 1];
+      ev.midis.forEach(function (m) {
+        // A note tied in from the previous event is already sounding: do not strike it again.
+        if (prev && prev.tie && prev.midis.indexOf(m) >= 0) return;
+        let len = ev.beats;
+        for (let j = i; seq[j] && seq[j].tie && seq[j + 1] && seq[j + 1].midis.indexOf(m) >= 0; j++) len += seq[j + 1].beats;
+        voices.push(piano(m, t, len * spb * k + 0.05, opts.vel || 0.78));
+      });
       if (onStep && ev.midis.length) {
         const delay = (t - ctx.currentTime) * 1000;
         timers.push(setTimeout(function () { onStep(ev.midis, d * 1000, i); }, delay));

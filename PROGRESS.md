@@ -28,12 +28,12 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 3a #drills and #drill-<id> routes, nav entry
   - [x] 3b Level + skill filters (combinable), grouped sections, search, cards with done N / last done
   - [x] 3c Random drill button; "Drills for today" on Today
-- [ ] 4 Notation and staff reading
-  - [ ] 4a Renderer (reading.js, own SVG engraver): treble, bass, grand staff, ledger lines, accidentals, key/time signatures, rests, beams, ties, chords
-  - [ ] 4b Use the renderer in lessons, lead sheet builder, voicing lab, drills; highlight notes as they sound
-  - [ ] 4c Note reader (levels, keyboard/computer keys/mic answers, weak notes recur)
-  - [ ] 4d Interval reader, chord reader, rhythm reader (tap back)
-  - [ ] 4e Reading drills in library + links from lessons; reading stats in store
+- [x] 4 Notation and staff reading
+  - [x] 4a Renderer (notation.js, own SVG engraver): treble, bass, grand staff, ledger lines, accidentals, key/time signatures, rests, beams, ties, chords
+  - [x] 4b Use the renderer in lessons, lead sheet builder, voicing lab (grand staff), drills; highlight notes as they sound
+  - [x] 4c Note reader (levels, keyboard/computer keys/mic answers, weak notes recur)
+  - [x] 4d Interval reader, chord reader, rhythm reader (tap back)
+  - [x] 4e Reading drills in library + links from lessons; reading stats in store
 - [ ] 5 Microphone (builds on round-1 mic.js)
   - [ ] 5a Permission flow, HTTPS/localhost message, EC/NS/AGC off
   - [ ] 5b Monophonic YIN with stability filter, octave sanity check, live note display
@@ -72,13 +72,15 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 - Batch 6: jazz chords, voicings, swing (stages 5-6)
 - Batch 7: improvisation (stage 7)
 - Batch 8: advanced voicings, composition, analysis (stages 6-8)
-Total: 80 drills, tests in tests/drills.test.mjs pass.
+- Batch 9: reading trainers (note, chord, interval, rhythm readers)
+Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 2: Practice section on every lesson.
+Step 5: microphone.
 
 ## Last completed
-Step 1 drill system (80 drills, runner, logging, stats); verified in browser at 390px light and dark.
+Step 4: engraver extensions, reading.js with note/interval/chord/rhythm readers at #read and #read-*, reading stats in store (`reading` key), reading drills + links.
+Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill library, Drills for today. Step 1 drill system before that (2254869).
 
 ## Decisions made
 - Sync uses a sync code and a tiny backend (`sync-server/`), chosen by the user as the simplest option. Only `PP.store` state is synced.
@@ -100,7 +102,8 @@ Step 1 drill system (80 drills, runner, logging, stats); verified in browser at 
 ## Files added or changed
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
+- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); `.trail/` (trail index and learnings).
 
 ## Next actions
-Start step 1a: write data-drills.js schema and drills.js runner.
+Step 5a: in mic.js add a shared permission flow (secure-context check with an HTTPS/localhost message, getUserMedia with echoCancellation/noiseSuppression/autoGainControl false), then 5b stability filter + octave check on the existing YIN.
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.

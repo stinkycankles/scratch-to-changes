@@ -183,6 +183,7 @@
         'Use the landmarks to find neighbours: one step up or down is the next line or space.'
       ],
       check: 'You can find any note within a step or skip of a landmark without counting from the bottom line.',
+      link: { href: '#read-notes', text: 'Open the note reader' },
       targets: { start: 50, goal: 80, note: 'Name first, play second.' },
       play: [{ label: 'Landmarks', seq: 'F3:2 C4:2 G4:2 _:2', bpm: 70 }, { label: 'Neighbours of G', seq: 'G4 A4 G4 F4 G4 B4 G4 E4 G4:2', bpm: 70 }],
       lessonIds: ['1.4']
@@ -193,9 +194,10 @@
         'On the staff, a step goes from a line to the next space (or space to line). A skip goes line to line or space to space.',
         'Before you play, look at the example and say "step up", "skip down" and so on for each move.',
         'Then play it in C position without looking at your hands.',
-        'Try the note reader in the Drills tab for more.'
+        'For more, use the note reader (button below).'
       ],
       check: 'You read the shape of the line, not each note name, and your eyes stay on the page.',
+      link: { href: '#read-notes', text: 'Open the note reader' },
       targets: { start: 50, goal: 90, note: 'Eyes on the page.' },
       play: [{ label: 'Steps and skips', seq: 'C4 D4 E4 C4 E4 G4 F4 D4 E4 C4:2', bpm: 70 }],
       lessonIds: ['1.4', '4.2']
@@ -505,6 +507,7 @@
         'Close your eyes, name a bass-clef note at random, then find it on the keyboard and on the staff.'
       ],
       check: 'You name any bass-clef note within two seconds by counting from a landmark.',
+      link: { href: '#read-notes', text: 'Open the note reader' },
       targets: { start: 50, goal: 80, note: '' },
       play: [{ label: 'Landmarks and neighbours', seq: 'F3 G3 E3 F3:2 C4 B3 D4 C4:2 C2 D2 E2 F2 G2:2', bpm: 66 }],
       lessonIds: ['1.4']
@@ -518,6 +521,7 @@
         'Do the same for ledger lines below the treble staff, down to middle C and below.'
       ],
       check: 'You read A5, B5 and C6 without counting up from the staff each time.',
+      link: { href: '#read-notes', text: 'Open the note reader' },
       targets: { start: 50, goal: 80, note: '' },
       play: [{ label: 'Up over the staff', seq: 'F5 G5 A5 B5 C6:2 A5 F5:2 G5 B5 C6:2', bpm: 66 }],
       lessonIds: ['1.4', '4.2']
@@ -531,6 +535,7 @@
         'Then name the notes to check yourself.'
       ],
       check: 'You can play a melody correctly by reading the gaps, starting on any note.',
+      link: { href: '#read-intervals', text: 'Open the interval reader' },
       targets: { start: 50, goal: 80, note: '' },
       play: [{ label: 'Steps, 3rds, 4ths, 5ths', seq: 'C4 E4 D4 G4 C4 F4 E4 A4 G4 C5:2 G4 E4 C4:2', bpm: 66 }],
       lessonIds: ['1.4', '2.1']
@@ -1106,6 +1111,55 @@
       band: { chart: [['Cmaj7'], ['Am7'], ['Dm7'], ['G7'], ['Em7'], ['A7'], ['Dm7'], ['G7']], bpm: 120 },
       link: { href: '#theory-forms', text: 'Read: forms' },
       lessonIds: ['8.4']
+    },
+    // ---------- Batch 9: reading trainers (step 4e) ----------
+    {
+      id: 'note-reader-daily', title: 'Note reader: two minutes a day', level: 'beginner', skill: 'reading', minutes: 3,
+      instructions: [
+        'Open the note reader at level 1 (treble clef, around middle C).',
+        'Answer on the on-screen keyboard, your computer keys, or your own piano with the mic. Say the name out loud as you play it.',
+        'Accuracy first: a slow right answer beats a fast guess. Notes you miss come back more often until you know them.',
+        'When a set is nearly all right, move up a level: bass clef, then both clefs, then ledger lines and accidentals.'
+      ],
+      check: 'Eighteen of twenty right at your level, each within about two seconds.',
+      link: { href: '#read-notes', text: 'Open the note reader' },
+      lessonIds: ['1.4', '4.2']
+    },
+    {
+      id: 'chord-reader-triads', title: 'Read chords from the staff', level: 'intermediate', skill: 'reading', minutes: 4,
+      instructions: [
+        'Open the chord reader. A stacked chord appears on the staff; name it from the choices.',
+        'Read from the bottom: in root position the lowest note is the root. Then check the 3rd for major or minor.',
+        'Snowman shapes (all lines or all spaces) are root-position triads. A shape with a step in it is an inversion: the upper note of the step is the root.',
+        'Play each chord on the piano after you answer. Move up to sevenths when triads feel easy.'
+      ],
+      check: 'You name root-position triads at a glance and work out inversions in a few seconds.',
+      link: { href: '#read-chords', text: 'Open the chord reader' },
+      lessonIds: ['3.2']
+    },
+    {
+      id: 'interval-reader-sizes', title: 'Name intervals on the staff', level: 'intermediate', skill: 'reading', minutes: 4,
+      instructions: [
+        'Open the interval reader. Two notes appear; name the interval.',
+        'Count the size from lines and spaces first, counting both notes: 3rd, 5th, 6th and so on.',
+        'Then decide the quality from the accidentals: major or minor, perfect, augmented or diminished.',
+        'Play each interval after answering so the sound and the shape stick together.'
+      ],
+      check: 'You get the size from the shape alone, and the quality right most of the time.',
+      link: { href: '#read-intervals', text: 'Open the interval reader' },
+      lessonIds: ['2.1']
+    },
+    {
+      id: 'rhythm-reader-tap', title: 'Tap the rhythm back', level: 'beginner', skill: 'rhythm', minutes: 4,
+      instructions: [
+        'Open the rhythm reader. A one-bar rhythm appears; listen to the count-in.',
+        'Tap along in time with the written notes, and count the rests in your head.',
+        'Read the result for each tap: early, late or on time. Aim for steady, not perfect.',
+        'Move up a level when most bars pass: eighths, then dots and ties, then syncopation.'
+      ],
+      check: 'Most bars pass at your level, and you never lose the beat during rests.',
+      link: { href: '#read-rhythm', text: 'Open the rhythm reader' },
+      lessonIds: ['1.3', '3.4']
     }
     // END DRILLS
   ];
