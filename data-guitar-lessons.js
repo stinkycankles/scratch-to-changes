@@ -384,3 +384,131 @@ PP.GSTAGES.push(
     ]
   });
 })();
+
+/* Stage 4: basic scales, rhythm and strumming (end of the fast-track). */
+(function () {
+  const run = (arr, b) => arr.map((x) => x + ':' + (b || 0.5)).join(' ');
+  const back = (arr) => arr.slice(0, -1).reverse();
+  const CMAJ = ['5/3', '4/0', '4/2', '4/3', '3/0', '3/2', '2/0', '2/1'];
+  const GMAJ = ['6/3', '6/5', '5/2', '5/3', '5/5', '4/2', '4/4', '4/5'];
+  const AMIN = ['5/0', '5/2', '5/3', '4/0', '4/2', '4/3', '3/0', '3/2'];
+  const PENT = ['6/5', '6/8', '5/5', '5/7', '4/5', '4/7', '3/5', '3/7', '2/5', '2/8', '1/5', '1/8'];
+  const EPENT = ['6/0', '6/3', '5/0', '5/2', '4/0', '4/2', '3/0', '3/2', '2/0', '2/3', '1/0', '1/3'];
+  const AB = { Em: '6/0+5/2+4/2+3/0+2/0+1/0', Am: '5/0+4/2+3/2+2/1+1/0', C: '5/3+4/2+3/0+2/1+1/0', G: '6/3+5/2+4/0+3/0+2/0+1/3', D: '4/0+3/2+2/3+1/2' };
+  const sx = (c, b) => AB[c] + '!st:' + b;
+
+  PP.GSTAGES.push({
+    id: 4, title: 'Scales, Rhythm and Strumming', weeks: 'Weeks 9–12', level: 'Beginner',
+    blurb: 'Your first scales on the neck, steady picking, and strumming patterns. This ends the fast-track.',
+    lessons: [
+      {
+        id: 'g4.1', title: 'The major scale on the neck', mins: 25,
+        goals: ['Play C major in open position', 'Play G major from the low E string', 'Say each note name as you play it'],
+        warm: 'Pick the open strings low to high with strict down-strokes, once through at a slow steady pulse.',
+        why: 'A scale is the pool of notes a key uses. Playing it on the neck gives your left hand a map and your right hand a pattern to get steady with.',
+        chunks: [
+          { t: 'C major in open position', d: 'C major has no sharps or flats. Start on the A string, third fret, then climb across the strings using open strings where they fall in the scale. Say the names as you go: C D E F G A B C.', eg: 'One octave of C major.', play: run(CMAJ) },
+          { t: 'The pattern of steps', d: 'Every major scale has the same steps: whole, whole, half, whole, whole, whole, half. On guitar a whole step is two frets and a half step is one fret. The half steps are E to F and B to C, so they sit one fret apart: a handy check when you play.', eg: 'The same scale coming back down.', play: run(CMAJ.slice().reverse()) },
+          { t: 'G major from the low E string', d: 'Start with your second finger on the third fret of the low E string and use the same step pattern. This version has no open strings, so the whole shape can slide anywhere along the neck. Move it up two frets and it becomes A major.', eg: 'G A B C D E F sharp G.', play: run(GMAJ) },
+          { t: 'Fingers and picking', d: 'Use one finger per fret in the position, so your first finger covers the first fret of the shape, and so on. Pick every note with a down-stroke first. Once that is even, alternate down and up.', eg: 'Up and back down, one octave of G major.', play: run(GMAJ.concat(back(GMAJ))) }
+        ],
+        more: {
+          deeper: 'A major scale is seven different notes, and the eighth repeats the first at twice the pitch. Counting steps, rather than memorising a shape, is what lets you build the scale on any starting note.',
+          works: 'Whole and half steps come from the fret spacing: one fret is a half step, two is a whole step. The pattern whole, whole, half, whole, whole, whole, half is the same in every major key.',
+          example: 'Take your G major shape and play it starting from the fifth fret of the low E string. Those are the notes of A major, with the same fingers.',
+          mistakes: ['Guessing at the shape instead of counting steps. Fix: say whole or half each time you move.', 'Letting fingers fly high off the strings. Fix: keep them hovering close to the frets.', 'Rushing the picking hand. Fix: set a slow pulse and keep every note even.'],
+          jazz: 'Every chord scale you meet later is a variation of this one pattern of steps.'
+        },
+        ex: [
+          { t: 'C major, up', d: 'One octave, steady down-strokes.', play: run(CMAJ), bpm: 60 },
+          { t: 'C major, up and down', d: 'Go up and come straight back down without a gap.', play: run(CMAJ.concat(back(CMAJ))), bpm: 60 },
+          { t: 'G major, up and down', d: 'Moveable shape with no open strings.', play: run(GMAJ.concat(back(GMAJ))), bpm: 60 },
+          { t: 'Skip pattern', d: 'Play every second note: C E D F E G F A.', play: '5/3:0.5 4/2:0.5 4/0:0.5 4/3:0.5 4/2:0.5 3/0:0.5 4/3:0.5 3/2:0.5', bpm: 60 }
+        ],
+        check: ['I can play C major and name every note', 'I know the pattern of whole and half steps', 'I can play G major without open strings'],
+        links: { theory: 'major-scale', ear: 'scales' }
+      },
+      {
+        id: 'g4.2', title: 'Minor scale and the pentatonic box', mins: 25,
+        goals: ['Play A natural minor in open position', 'Play the A minor pentatonic box at the fifth fret', 'Hear the minor sound'],
+        warm: 'Play your G major scale once, slowly, to wake up your fingers.',
+        why: 'Minor and pentatonic scales are the base of most rock, blues and jazz lines on the guitar. The pentatonic box is also the first shape most players learn to improvise with.',
+        chunks: [
+          { t: 'A natural minor', d: 'A minor uses the same notes as C major, just starting on A. That makes it easy to find: it begins on the open A string and uses the same open strings. The sound is darker because of where the half steps fall.', eg: 'A B C D E F G A.', play: run(AMIN) },
+          { t: 'Same notes, different home', d: 'C major and A minor share their notes, so they are relative keys. Play C major, then play A minor, and listen to which note feels like home. The feeling of home comes from the note you stop on, not the notes in the scale.', eg: 'Compare the two endings.', play: run(CMAJ.slice(0, 5)) + ' _:0.5 ' + run(AMIN.slice(0, 5)) },
+          { t: 'The pentatonic box', d: 'Take the A minor scale and leave out the second and sixth notes. That leaves five notes: A, C, D, E and G. At the fifth fret on the low E string, the notes fall into a box of two notes per string, and your first and fourth fingers handle each pair.', eg: 'The A minor pentatonic box in position 1.', play: run(PENT) },
+          { t: 'E minor pentatonic in open position', d: 'The same shape with open strings gives E minor pentatonic. It is the shape at the nut, and it is easy to play. Use it to try out a short riff in the key.', eg: 'E minor pentatonic, up one octave.', play: run(EPENT) }
+        ],
+        more: {
+          deeper: 'The pentatonic scale avoids the two notes that clash most against minor chords, which is why almost anything you play in it sounds fine. Later you will add those notes back for more colour.',
+          works: 'Minor pentatonic = root, flat third, fourth, fifth, flat seventh. The notes line up on the neck in a repeating box, which makes the shape easy to move to any root.',
+          example: 'Move the A minor pentatonic box up two frets to the seventh fret and it becomes B minor pentatonic.',
+          mistakes: ['Memorising only the shape and not the root. Fix: always say which note is the root of your box.', 'Pressing too hard on every note. Fix: use only as much pressure as makes the note clear.', 'Playing it up and down only. Fix: use the skip pattern from the last lesson.'],
+          jazz: 'Jazz players use pentatonic scales as a way of outlining chords, then add chromatic passing notes.'
+        },
+        ex: [
+          { t: 'A minor, up and down', d: 'Open position, steady down-strokes.', play: run(AMIN.concat(back(AMIN))), bpm: 60 },
+          { t: 'Pentatonic box, up', d: 'Fifth fret, two notes per string.', play: run(PENT), bpm: 60 },
+          { t: 'Pentatonic box, up and back', d: 'Keep the pulse even through the turn.', play: run(PENT.concat(back(PENT))), bpm: 60 },
+          { t: 'E minor pentatonic', d: 'The open version, one octave and back.', play: run(EPENT.concat(back(EPENT))), bpm: 60 }
+        ],
+        check: ['I can play A minor and hear that it sounds dark', 'I can play the pentatonic box and say its root', 'I know that C major and A minor share notes'],
+        links: { theory: 'minor-scales', ear: 'scales' }
+      },
+      {
+        id: 'g4.3', title: 'Picking and steady time', mins: 20,
+        goals: ['Alternate down and up strokes', 'Play eighth notes in time', 'Keep a steady pulse while changing notes'],
+        warm: 'Tap your foot at a slow pulse and count out loud: 1 2 3 4.',
+        why: 'A steady right hand is what makes a scale sound like music. Alternate picking and a good sense of the beat will carry into everything you play next.',
+        chunks: [
+          { t: 'Down, up, down, up', d: 'Alternate your pick direction on every note: down on the beat, up on the half-beat. It feels slow first, then becomes automatic. Your wrist makes the movement, not your arm.', eg: 'Eighth notes on one string.', play: run(['3/0', '3/0', '3/0', '3/0', '3/0', '3/0', '3/0', '3/0']) },
+          { t: 'Counting the beat', d: 'Count eighth notes as "1 and 2 and 3 and 4 and". The numbers fall on the beat, so they are down-strokes; the ands are up-strokes. Say it aloud as you play.', eg: 'Quarter notes and eighth notes.', play: '3/0:1 3/0:1 3/0:0.5 3/0:0.5 3/0:1' },
+          { t: 'Scale in eighths', d: 'Now play your C major scale in even eighth notes, strictly alternating. When the scale moves to a new string you have to cross; keep the hand moving even at the crossing.', eg: 'C major, alternate picked.', play: run(CMAJ) },
+          { t: 'Rests are part of the beat', d: 'A rest is silence that you still count. Stop the strings with your fretting hand or palm, then restart exactly on time.', eg: 'Two notes, a rest, two notes.', play: '3/0:1 3/0:1 _:1 3/0:1' }
+        ],
+        more: {
+          deeper: 'Alternate picking keeps your hand moving on the beat even when you are not hitting a string. That consistency is what lets you speed up later without losing the pulse.',
+          works: 'The down stroke lands on the beat and the up stroke on the "and", so each beat divides into two equal parts. Four beats of eighths make eight notes in a bar.',
+          example: 'Try playing the pentatonic box in eighth notes. The extra width of the shape makes crossing strings harder.',
+          mistakes: ['Switching to all down-strokes when it gets hard. Fix: slow down until alternating is easy.', 'Rushing on the crossings. Fix: practise two-string patterns first.', 'Gripping the pick too tightly. Fix: hold it loosely between thumb and first finger.'],
+          jazz: 'Swing eighth notes use the same alternate picking, with the downbeats a little longer.'
+        },
+        ex: [
+          { t: 'Open string eighths', d: 'Eight even notes on one string.', play: run(['3/0', '3/0', '3/0', '3/0', '3/0', '3/0', '3/0', '3/0']), bpm: 60 },
+          { t: 'Quarter and eighth mix', d: 'Count each beat out loud.', play: '3/0:1 3/0:0.5 3/0:0.5 3/0:1 3/0:0.5 3/0:0.5', bpm: 60 },
+          { t: 'Scale in eighths', d: 'C major, alternate picked.', play: run(CMAJ), bpm: 60 },
+          { t: 'Pentatonic in eighths', d: 'Keep the pulse even across string changes.', play: run(PENT), bpm: 60 }
+        ],
+        check: ['I alternate picking without thinking about it', 'I can count eighth notes aloud while playing', 'I play rests without rushing'],
+        links: { theory: 'rhythm', ear: 'echo' }
+      },
+      {
+        id: 'g4.4', title: 'Strumming patterns', mins: 25,
+        goals: ['Strum steady quarter notes', 'Add eighth-note strums', 'Play a four-chord loop with a pattern'],
+        warm: 'Mute the strings with your left hand and strum quarter notes with a loose wrist. Count four.',
+        why: 'Strumming is rhythm made audible. A simple pattern with good timing makes a four-chord loop sound like a real song.',
+        chunks: [
+          { t: 'Quarter-note strums', d: 'Start with one strum per beat: a down-stroke on 1, 2, 3 and 4. Let your wrist swing freely and keep the movement going even when you do not hit the strings.', eg: 'Four strums of Em.', play: sx('Em', 1) + ' ' + sx('Em', 1) + ' ' + sx('Em', 1) + ' ' + sx('Em', 1) },
+          { t: 'Add the ups', d: 'The common pattern is down, down-up, up-down-up: your hand moves down and up at a steady eighth-note rate, and you leave out the strums on some of the ups. The hand never stops moving.', eg: 'Em with a pattern: long, long, short, short, long.', play: sx('Em', 1) + ' ' + sx('Em', 1) + ' ' + sx('Em', 0.5) + ' ' + sx('Em', 0.5) + ' ' + sx('Em', 1) },
+          { t: 'A bar of rest between chords', d: 'When changing chords, land the first beat on the new chord and keep the hand moving. If you cannot make the change in time, drop the pattern to quarter notes first.', eg: 'Em for a bar, then Am for a bar.', play: sx('Em', 4) + ' ' + sx('Am', 4) },
+          { t: 'A full loop', d: 'Put a pattern on a four-chord loop of Em, C, G and D. One bar per chord. Start slowly. Aim for steady time rather than neat chords.', eg: 'Em, C, G, D.', play: sx('Em', 1) + ' ' + sx('Em', 1) + ' ' + sx('Em', 0.5) + ' ' + sx('Em', 0.5) + ' ' + sx('Em', 1) + ' ' + sx('C', 1) + ' ' + sx('C', 1) + ' ' + sx('C', 0.5) + ' ' + sx('C', 0.5) + ' ' + sx('C', 1) }
+        ],
+        more: {
+          deeper: 'The strumming hand is a pendulum. The down-strokes are the beats and the up-strokes are the gaps between them. Keeping the swing going while sometimes missing the strings is the secret to flowing rhythm.',
+          works: 'The pattern is a sequence of strums on certain subdivisions of the bar. Leaving out some of them produces syncopation, which gives a pattern its feel.',
+          example: 'Try the same pattern with Am, F, C and G. Keep the strum hand identical and change only the left.',
+          mistakes: ['Stopping the hand on the rests. Fix: keep it moving and miss the strings.', 'Strumming all six strings every time. Fix: aim lower for the root, higher on the ups.', 'Looking at the left hand and losing the beat. Fix: tap your foot.'],
+          jazz: 'Jazz rhythm guitar uses short, light strums on beats two and four, the "Freddie Green" style.'
+        },
+        ex: [
+          { t: 'Quarter strums', d: 'Four strums of Em per bar, even.', play: sx('Em', 1) + ' ' + sx('Em', 1) + ' ' + sx('Em', 1) + ' ' + sx('Em', 1), bpm: 60 },
+          { t: 'Pattern on Em', d: 'Long, long, short, short, long.', play: sx('Em', 1) + ' ' + sx('Em', 1) + ' ' + sx('Em', 0.5) + ' ' + sx('Em', 0.5) + ' ' + sx('Em', 1), bpm: 60 },
+          { t: 'Em to Am', d: 'Change on the first beat of the bar.', play: sx('Em', 4) + ' ' + sx('Am', 4), bpm: 60 },
+          { t: 'G, D, Em, C', d: 'One chord per bar, steady quarter strums.', play: sx('G', 4) + ' ' + sx('D', 4) + ' ' + sx('Em', 4) + ' ' + sx('C', 4), bpm: 60 }
+        ],
+        check: ['I keep my strumming hand moving', 'I can play a four-chord loop in time', 'I can leave out ups without losing the beat'],
+        links: { theory: 'accompaniment', ear: 'rhythm' }
+      }
+    ]
+  });
+})();
