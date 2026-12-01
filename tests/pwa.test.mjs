@@ -16,10 +16,11 @@ test('every script, stylesheet and icon the page uses is precached', () => {
   for (const r of refs) assert.ok(files.includes(r), r + ' missing from sw.js FILES');
 });
 
-test('every root app file and icon is precached, and each listed file exists', () => {
+test('every root app file, icon and font is precached, and each listed file exists', () => {
   const app = fs.readdirSync(root).filter((f) => /\.(js|css|html|webmanifest)$/.test(f) && f !== 'sw.js');
   for (const f of app) assert.ok(files.includes(f), f + ' missing from sw.js FILES');
   for (const f of fs.readdirSync(path.join(root, 'icons'))) assert.ok(files.includes('icons/' + f), f);
+  for (const f of fs.readdirSync(path.join(root, 'fonts'))) assert.ok(files.includes('fonts/' + f), f);
   for (const f of files) if (f !== './') assert.ok(fs.existsSync(path.join(root, f)), f + ' does not exist');
 });
 
@@ -35,4 +36,13 @@ test('manifest matches the spec', () => {
   assert.equal(m.start_url, './index.html');
   assert.equal(m.scope, './');
   assert.ok(m.icons.some((i) => i.purpose === 'maskable' && i.sizes === '512x512'));
+});
+
+test('fonts are self-hosted: no Google Fonts requests, every @font-face file exists', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
+  assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(html + css));
+  const urls = [...css.matchAll(/url\((fonts\/[^)]+)\)/g)].map((m) => m[1]);
+  assert.equal(urls.length, 4);
+  for (const u of urls) assert.ok(fs.existsSync(path.join(root, u)) && files.includes(u), u);
 });

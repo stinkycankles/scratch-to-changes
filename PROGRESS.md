@@ -61,7 +61,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
 - [ ] 11 PWA
   - [x] 11a manifest.webmanifest + icons 192/512/maskable 512 (PNG generated locally)
   - [x] 11b sw.js versioned precache, cache-first, update prompt, relative URLs
-  - [ ] 11c Self-hosted Latin woff2 fonts in fonts/ with system fallback (waiting on the user: download permission, or system fonts only)
+  - [x] 11c Self-hosted Latin woff2 fonts in fonts/ with system fallback
   - [x] 11d iOS/Android meta, safe areas, install hint, audio-tap + silent-switch note
   - [x] 11e storage.persist() after first log/lesson + "Saved on this device"
   - [x] 11f Offline indicator
@@ -80,9 +80,10 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 11c (fonts), waiting on the user's answer. Everything else in step 11 is done.
+Step 11 is done. Next: step 12.
 
 ## Last completed
+Step 11c: the user chose to download the fonts. 4 Latin woff2 files from fonts.gstatic.com (152 KB; Bricolage Grotesque and IBM Plex Sans are variable, one file each; Plex Mono 400 and 500) in fonts/, with @font-face at the top of style.css and the same unicode-range Google uses. Google Fonts links removed from index.html. sw.js VERSION v2 with the fonts precached; tests/pwa.test.mjs checks fonts/ is precached and no Google Fonts URL remains. Headless Chrome: 18 routes at 390px, no errors, 32 files cached, fonts load offline, zero Google requests.
 Step 11 (except 11c): manifest.webmanifest and icons/ (192, 512, maskable 512, apple-touch 180, drawn by a local Node PNG encoder); sw.js (cache stc-v1, every app file precached, cache-first, old caches deleted on activate, waits for the user before skipWaiting); pwa.js (PP.pwa: registers on https/localhost, "Update available" prompt with Reload/Later, offline notice, one-time install hint for iOS and Chromium, storage.persist() after the first completed lesson or logged practice); iOS/Android meta tags and safe-area padding; Home and Settings show "Saved on this device" when persisted, Settings reminds to Export and adds phone tips (tap for sound, iPhone ringer switch). tests/pwa.test.mjs checks the precache list against index.html and the folder and keeps PROGRESS.md out. Headless Chrome check: 18 routes at 390px, no JS errors, no overflow, 28 files cached, reload while offline works. Until 11c, offline falls back to the system fonts in the CSS stacks (the SW skips cross-origin font requests).
 Step 10b: kept the sync-code backend (user's option 1). Fixed a race in sync.js pull(): an edit made while the GET was in flight was overwritten by the server copy; now it merges when editTick changed and replaces only when nothing was edited. Sync panel opens when sync is on. README points to Settings. Browser-tested on the dev server (port 8788): create, join with merge, auto upload after edit (~4 s), 409 conflict merge, pull of a remote un-mark, edit during a slow GET kept, offline message and recovery, Delete server copy (two clicks, local progress kept), Turn off (server copy kept), every route at 390px with no errors.
 Step 10a: backup.js (PP.backup): versioned export file (app, format 1, exportedAt, data), read() with format migration (format 0 = raw store), clean() drops unknown keys and bad types, import merges with PP.sync.merge (from 'backup' labels notes) and keeps the pre-import state for one-step undo (localStorage scratchToChanges.preImport). New #settings page (nav: Settings): Back up panel with summary, last-backup date and a reminder, Import panel with preview before merge, sync panel moved here, Start over. Home shows a 'saved in this browser only' line linking to Settings. tests/backup.test.mjs. Browser check done: every route at 390px, no errors, import/undo flow, dark theme.
@@ -106,23 +107,22 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 - Mic answers use the steadied `fr.stable` note (not raw `midi`); play-along uses `PP.mic.Follower` and highlights staff notes as they are matched.
 - Notation: keep extending our own SVG engraver (no VexFlow), since the user prefers that and round 1 already has notation.js.
 - PROGRESS.md is not an app file and must never go in a service worker precache list.
-- Hosting: Cloudflare Pages, direct upload by the user (no git remote). Upload only the app files (root .html/.css/.js, manifest.webmanifest, icons/), never the whole repo, which would publish .git, notes and sync-server/.wrangler. The sync Worker allows any origin, so the hosted site syncs with no Worker change.
+- Hosting: Cloudflare Pages, direct upload by the user (no git remote). Upload only the app files (root .html/.css/.js, manifest.webmanifest, icons/, fonts/), never the whole repo, which would publish .git, notes and sync-server/.wrangler. The sync Worker allows any origin, so the hosted site syncs with no Worker change.
 
 ## Open questions for me
 - None.
 
 ## Known issues / not working
-- Google Fonts are still loaded from the network (11c pending); offline uses the system font fallback.
 - When adding an app file, add it to FILES in sw.js and bump VERSION; tests/pwa.test.mjs fails otherwise.
 - Untracked `.ignore` in the repo root is the user's; never commit it.
 
 ## Files added or changed
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
-- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); sync.js, views.js, sync-server/README.md (step 10b); `.trail/` (trail index and learnings); manifest.webmanifest, icons/, sw.js, pwa.js, tests/pwa.test.mjs (new), index.html, style.css, views.js (step 11).
+- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); sync.js, views.js, sync-server/README.md (step 10b); `.trail/` (trail index and learnings); manifest.webmanifest, icons/, sw.js, pwa.js, tests/pwa.test.mjs (new), index.html, style.css, views.js (step 11); fonts/ (new), style.css, index.html, sw.js, tests/pwa.test.mjs (step 11c).
 
 ## Next actions
-Step 11c: either download Latin woff2 files into fonts/ (with permission) and add them to sw.js FILES with a VERSION bump, or drop the Google Fonts links. Then step 12. PROGRESS.md never goes in the precache list.
+Step 12. PROGRESS.md never goes in the precache list.
 To release an update: bump VERSION in sw.js, run the copy command below, then upload the stc-upload folder to the Cloudflare Pages project as a new deployment.
-Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d; Copy-Item icons $d -Recurse
+Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d; Copy-Item icons,fonts $d -Recurse
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
