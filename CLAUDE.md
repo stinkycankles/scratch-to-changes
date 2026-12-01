@@ -24,7 +24,8 @@ Audio needs a user click before it plays (browser rule).
 - Respect light and dark themes and `prefers-reduced-motion`.
 - Spell notes correctly (Bb not A#) via `PP.music.spell`.
 - Test music logic in Node by loading `music.js` with `global.window = global`.
-- Run all tests with `node --test tests/*.test.mjs`. `tests/content.test.mjs` checks every theory answer key against the music engine.
+- Run all tests with `node --test tests/*.test.mjs`. `tests/content.test.mjs` checks every theory answer key against the music engine; `node tests/content-check.js` reruns the Phase 1 content fixes.
+- Chord scales (`PP.music.scaleFor(sym, next, key)`): dim7 gets whole-half, 7♭9/7♯9 half-whole; maj7 is Ionian on the tonic and Lydian elsewhere when the key is known (Ionian with no key); ♭II7 resolving to I gets Lydian dominant; sus gets Mixolydian.
 - Every app file is in `FILES` in `sw.js`; bump `VERSION` when one changes.
 - Check the UI in headless Chrome over CDP (the in-app browser refuses localhost): every route at 390x844, 820x1180, 1180x820 and 1440x900, light and dark, no JS errors, no sideways scroll, 44px tap targets. Screenshots go in `ui-check/`.
 

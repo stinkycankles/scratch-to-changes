@@ -24,12 +24,12 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 - [x] 6 Verify: headless sweep of every route at 390x844, 820x1180, 1180x820 and 1440x900, light and dark: no JS errors, no sideways scroll. Tap targets under 44px fixed (screens.css sweep block; seg buttons keep the reference's 36px with a 44px hit area). ui-check/ screenshots, README and CLAUDE.md updated. sw v12
 
 ### Phase 1: content fixes
-- [~] In progress
+- [x] Done (2026-12-01, sw v15)
   - [x] a/i/j scaleFor: whole-half diminished scale for dim7 (half-whole kept for 7b9/7#9); maj7 Ionian on the tonic, Lydian elsewhere when a key is known (no key: Ionian); bII7 to I gets Lydian dominant; sus gets Mixolydian. Callers (analysis, jazz, ear) pass key context.
   - [x] Lessons b, c, d, g, h, l, m: 1.1 black keys have two names; 2.4 Ode to Joy LH C C C G; 4.3 legato pedal lift on the new chord; 4.4 ballad arpeggio text matches play; 4.5 Petzold; 6.2 Charleston 1.5 + 0.5; 7.1 scale clashes, land on chord tones
   - [x] Theory e, f, k, n and lesson 8.3: Intervals augmented/diminished wording and major-scale method example; Substitution related ii (Em7 A7), ii7 to iiø7 mode mixture, backdoor ♭VII7; rhythm changes bridge III7 VI7 II7 V7
   - [x] tests/content-check.js (17 checks, also run by tests/content-check.test.mjs)
-  - [ ] Sweep, sw bump, docs
+  - [x] Sweep (237 routes at 390px: 0 JS errors, no sideways scroll), sw v15, docs
 
 ### Phase 2: drills and lessons
 - [ ] Not started
@@ -47,10 +47,10 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 - [ ] Not started
 
 ## Current step
-Phase 1, sweep, sw bump and docs next.
+Phase 1 done. Phase 2 not started.
 
 ## Last completed
-Phase 0, all 6 steps (UI redesign, instruments, practice session timing, sweep). Deployed 2026-12-01 as sw v12 (see Log).
+Phase 1, content fixes a to n with tests/content-check.js, sw v15 (2026-12-01, committed, not deployed).
 
 ## Decisions made
 - Phase 0: the piano Drills tab shows the "Coming soon" page the prompt asks for, with a link to the existing 84-drill library kept at #drills-all; #drill-<id> routes, lesson Practice links and drill stats keep working. Phase 2 replaces this.
@@ -84,11 +84,11 @@ Phase 0, all 6 steps (UI redesign, instruments, practice session timing, sweep).
 - Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
 
 ## Next actions
-sw v14 (self-hosted Inter, new type tokens) is deployed (2026-12-01, version 0efe9a20) and pushed. Then start Phase 1 (content fixes) when its prompt arrives. Phase 0 is done; the two Open questions above still need answers.
+Start Phase 2. (sw v15 is committed but not deployed or pushed; ask before doing either.) The two Open questions above still need answers.
 Release notes (deploy only with the user's yes):
 To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
 Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d -Exclude ui_rework_all_devices_side_by_side_fixed.html; Copy-Item icons,fonts $d -Recurse
-Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
+Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; rerun the Phase 1 content fixes with `node tests/content-check.js`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
 
 ## History: Rounds 1 and 2 checklist (all done)
 

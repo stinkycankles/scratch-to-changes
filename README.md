@@ -36,7 +36,7 @@ Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000.
 Scripts share one global namespace, `PP`, and load in the order listed in `index.html`.
 
 ## Tests
-`node --test tests/*.test.mjs` runs the music engine, content (lessons, drills, theory answer keys, standards), analysis, backup, sync, save migration, practice session timing, mic, recorder and PWA precache tests.
+`node --test tests/*.test.mjs` runs the music engine, content (lessons, drills, theory answer keys, standards), analysis, backup, sync, save migration, practice session timing, mic, recorder and PWA precache tests. `node tests/content-check.js` reruns the Phase 1 content fixes (chord-scale choices, lesson and theory corrections) against the music engine and exits 1 on a failure.
 
 ## Releasing
 Bump `VERSION` in `sw.js` whenever an app file changes, and list any new app file in `FILES`. Deploy only the app files: the root html/css/js, the manifest, `icons/` and `fonts/`. `PROGRESS.md` has the copy command.
