@@ -65,7 +65,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 11d iOS/Android meta, safe areas, install hint, audio-tap + silent-switch note
   - [x] 11e storage.persist() after first log/lesson + "Saved on this device"
   - [x] 11f Offline indicator
-  - [x] 11g Hosting recommendation (no deploy without asking): Cloudflare Pages recommended, given in the step 11 report
+  - [x] 11g Hosting recommendation (no deploy without asking): the user deployed it to Cloudflare Pages by direct upload
 - [ ] 12 Final verification: routes, errors, 390px overflow, play strings, answer keys, logging, migration, SW, offline, installability; then README + CLAUDE.md + report
 
 Per-step check (every step): headless browser, visit every route, no JS errors, no horizontal overflow at 390px.
@@ -106,6 +106,7 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 - Mic answers use the steadied `fr.stable` note (not raw `midi`); play-along uses `PP.mic.Follower` and highlights staff notes as they are matched.
 - Notation: keep extending our own SVG engraver (no VexFlow), since the user prefers that and round 1 already has notation.js.
 - PROGRESS.md is not an app file and must never go in a service worker precache list.
+- Hosting: Cloudflare Pages, direct upload by the user (no git remote). Upload only the app files (root .html/.css/.js, manifest.webmanifest, icons/), never the whole repo, which would publish .git, notes and sync-server/.wrangler. The sync Worker allows any origin, so the hosted site syncs with no Worker change.
 
 ## Open questions for me
 - None.
@@ -122,4 +123,6 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 
 ## Next actions
 Step 11c: either download Latin woff2 files into fonts/ (with permission) and add them to sw.js FILES with a VERSION bump, or drop the Google Fonts links. Then step 12. PROGRESS.md never goes in the precache list.
+To release an update: bump VERSION in sw.js, run the copy command below, then upload the stc-upload folder to the Cloudflare Pages project as a new deployment.
+Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d; Copy-Item icons $d -Recurse
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
