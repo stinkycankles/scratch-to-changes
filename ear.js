@@ -5,7 +5,7 @@ window.PP = window.PP || {};
   const rnd = function (n) { return Math.floor(Math.random() * n); };
   const pick = function (a) { return a[rnd(a.length)]; };
   const DEG = ['1', '♭2', '2', '♭3', '3', '4', '♯4', '5', '♭6', '6', '♭7', '7'];
-  const SC_LABEL = { major: 'Major', minor: 'Natural minor', harmonic: 'Harmonic minor', melodic: 'Melodic minor', dorian: 'Dorian', mixolydian: 'Mixolydian', lydian: 'Lydian', phrygian: 'Phrygian', locrian: 'Locrian', altered: 'Altered', wholetone: 'Whole tone', blues: 'Blues scale', halfwhole: 'Half-whole diminished', lydiandom: 'Lydian dominant' };
+  const SC_LABEL = { major: 'Major', minor: 'Natural minor', harmonic: 'Harmonic minor', melodic: 'Melodic minor', dorian: 'Dorian', mixolydian: 'Mixolydian', lydian: 'Lydian', phrygian: 'Phrygian', locrian: 'Locrian', altered: 'Altered', wholetone: 'Whole tone', blues: 'Blues scale', halfwhole: 'Half-whole diminished', wholehalf: 'Whole-half diminished', lydiandom: 'Lydian dominant' };
 
   function closeVoicing(prev, notes) {
     const n = notes.length;

@@ -319,24 +319,29 @@
 
   // ---------- chord-scale choices ----------
   const WHY = {
-    lydian: 'a major 7 chord sounds best with the ♯4 (Lydian) so no note clashes with the 3rd',
-    major: 'the major scale fits a tonic major chord', dorian: 'a minor 7 chord, especially a ii, takes Dorian (natural 6)',
-    locrian: 'a half-diminished chord takes Locrian (♭2, ♭5)', halfwhole: 'the half-whole diminished scale holds ♭9, ♯9, ♯11 and 13 over a dominant, and its notes match a diminished 7',
+    lydian: 'a major 7 chord that is not the tonic (a IV, say) takes Lydian: the ♯4 keeps clear of the 3rd',
+    major: 'a tonic major chord takes the major scale (Ionian); treat the 4th as a passing note', dorian: 'a minor 7 chord, especially a ii, takes Dorian (natural 6)',
+    locrian: 'a half-diminished chord takes Locrian (♭2, ♭5)', halfwhole: 'a 7♭9 or 7♯9 dominant takes half-whole diminished, which holds ♭9, ♯9, ♯11 and 13',
+    wholehalf: 'a diminished 7 chord takes whole-half diminished: its four chord tones plus a note a whole step above each',
     melodic: 'a minor-major 7 chord takes melodic minor', altered: 'a dominant resolving to a minor chord (or any 7alt) takes the altered scale, with ♭9, ♯9, ♭5 and ♯5',
-    mixolydian: 'a dominant resolving to a major chord (or standing alone) takes Mixolydian', lydiandom: 'a 7♯11 chord takes Lydian dominant'
+    mixolydian: 'a dominant resolving to a major chord (or standing alone, or a sus chord) takes Mixolydian', lydiandom: 'a 7♯11 chord, or a tritone sub falling a half step, takes Lydian dominant'
   };
   function qChordScale(opts, rnd) {
     const kp = pick(MAJOR_KEYS, rnd), sh = M.useSharps(kp), sh0 = noteInfo(kp).pc;
-    const prog = pick([
-      ['Dm7', 'G7', 'Cmaj7'], ['Dm7b5', 'G7', 'Cm7'], ['Dm7b5', 'G7alt', 'CmMaj7'], ['Cmaj7', 'A7b9', 'Dm7'],
-      ['Fmaj7', 'Bb7#11', 'Cmaj7'], ['Cmaj7', 'C#dim7', 'Dm7'], ['Am7', 'D7', 'Gmaj7'], ['Em7b5', 'A7', 'Dm7']
-    ], rnd).map(function (c) { return M.transposeSym(c, sh0, sh); });
+    // Each progression carries its tonic (in C) so a maj7 can tell I (Ionian) from IV (Lydian).
+    const pp = pick([
+      [0, 'Dm7', 'G7', 'Cmaj7'], [0, 'Dm7b5', 'G7', 'Cm7'], [0, 'Dm7b5', 'G7alt', 'CmMaj7'], [0, 'Cmaj7', 'A7b9', 'Dm7'],
+      [0, 'Fmaj7', 'Bb7#11', 'Cmaj7'], [0, 'Cmaj7', 'C#dim7', 'Dm7'], [7, 'Am7', 'D7', 'Gmaj7'], [2, 'Em7b5', 'A7', 'Dm7'],
+      [0, 'Dm7', 'Db7', 'Cmaj7'], [0, 'Fmaj7', 'G7sus', 'Cmaj7']
+    ], rnd);
+    const tonic = (pp[0] + sh0) % 12;
+    const prog = pp.slice(1).map(function (c) { return M.transposeSym(c, sh0, sh); });
     const i = Math.floor((rnd || Math.random)() * prog.length);
     const sym = prog[i], next = prog[i + 1] || null;
-    const key = M.scaleFor(sym, next);
+    const key = M.scaleFor(sym, next, tonic);
     const c = M.parseChord(sym);
     const answer = M.SCALES[key].name;
-    const pool = ['dorian', 'mixolydian', 'lydian', 'locrian', 'altered', 'halfwhole', 'melodic', 'lydiandom', 'major'].map(function (k) { return M.SCALES[k].name; });
+    const pool = ['dorian', 'mixolydian', 'lydian', 'locrian', 'altered', 'halfwhole', 'wholehalf', 'melodic', 'lydiandom', 'major'].map(function (k) { return M.SCALES[k].name; });
     const explain = 'Over ' + P(sym) + (next ? ' (going to ' + P(next) + ')' : '') + ': ' + WHY[key] + '. ' + pn(c.root) + ' ' + answer.toLowerCase() + ': ' + listNames(M.scaleNames(c.root, key)) + '.';
     return { kind: 'chordscale', type: 'choice', prompt: 'In ' + prog.map(P).join(' → ') + ', which scale fits ' + P(sym) + '?',
       choices: withDistractors(answer, pool, 4, rnd), answer: answer, explain: explain };

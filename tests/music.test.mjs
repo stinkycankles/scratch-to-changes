@@ -72,6 +72,7 @@ test('scale formulas: semitones from the root', () => {
     altered: [0, 1, 3, 4, 6, 8, 10],
     wholetone: [0, 2, 4, 6, 8, 10],
     halfwhole: [0, 1, 3, 4, 6, 7, 9, 10],
+    wholehalf: [0, 2, 3, 5, 6, 8, 9, 11],
     majpent: [0, 2, 4, 7, 9],
     minpent: [0, 3, 5, 7, 10],
     blues: [0, 3, 5, 6, 7, 10],
@@ -184,10 +185,13 @@ test('transposeSym keeps flats unless sharps are asked for', () => {
 });
 
 test('scaleFor picks a scale from the chord and what follows', () => {
-  assert.equal(M.scaleFor('Cmaj7'), 'lydian');
+  assert.equal(M.scaleFor('Cmaj7'), 'major');             // no key: treat it as I
+  assert.equal(M.scaleFor('Cmaj7', null, 'C'), 'major');  // I takes Ionian
+  assert.equal(M.scaleFor('Fmaj7', null, 'C'), 'lydian'); // IV takes Lydian
+  assert.equal(M.scaleFor('Fmaj7', 'G7', 0), 'lydian');   // key as a pitch class
   assert.equal(M.scaleFor('Dm7'), 'dorian');
   assert.equal(M.scaleFor('Bm7b5'), 'locrian');
-  assert.equal(M.scaleFor('Cdim7'), 'halfwhole');
+  assert.equal(M.scaleFor('Cdim7'), 'wholehalf');
   assert.equal(M.scaleFor('G7#11'), 'lydiandom');
   assert.equal(M.scaleFor('G7', 'Cmaj7'), 'mixolydian');
   assert.equal(M.scaleFor('G7', 'Cm7'), 'altered');    // V7 to a minor i

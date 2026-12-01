@@ -418,7 +418,7 @@ PP.THEORY = [
       {
         h: 'Which scale for which chord', table: {
           head: ['Chord', 'First choice', 'Also try'],
-          rows: [['maj7', 'Ionian or Lydian', 'Major pentatonic'], ['m7', 'Dorian', 'Minor pentatonic, Aeolian'], ['7', 'Mixolydian', 'Lydian dominant, bebop dominant, blues'], ['7 (to a minor chord)', 'Altered', 'Half-whole diminished, harmonic minor from the 5th'], ['m7♭5', 'Locrian', 'Locrian ♮2'], ['dim7', 'Whole-half diminished', ''], ['m(maj7)', 'Melodic minor', 'Harmonic minor']]
+          rows: [['maj7', 'Ionian on I, Lydian on IV', 'Major pentatonic'], ['7 (tritone sub, ♭II7 to I)', 'Lydian dominant', 'Mixolydian'], ['m7', 'Dorian', 'Minor pentatonic, Aeolian'], ['7', 'Mixolydian', 'Lydian dominant, bebop dominant, blues'], ['7 (to a minor chord)', 'Altered', 'Half-whole diminished, harmonic minor from the 5th'], ['m7♭5', 'Locrian', 'Locrian ♮2'], ['dim7', 'Whole-half diminished', ''], ['m(maj7)', 'Melodic minor', 'Harmonic minor']]
         }
       },
       { h: 'Worked example: ii–V–I in C', html: '<p>Over Dm7 – G7 – Cmaj7 the chord-scale choices are D Dorian, G Mixolydian and C Ionian. Notice that all three contain exactly the same seven notes: the white keys. That is the good news and the trap. The good news is that one scale covers the whole progression. The trap is that if you just run C major up and down, nothing tells the listener the chords are changing. What makes the changes audible is which notes you <b>land on</b>: aim for F or C on Dm7, B or F on G7, and E or B on Cmaj7. Those are the 3rds and 7ths, the guide tones.</p>' },

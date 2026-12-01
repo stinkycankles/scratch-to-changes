@@ -63,6 +63,7 @@ window.PP = window.PP || {};
     altered: { name: 'Altered', iv: ['R', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7'] },
     wholetone: { name: 'Whole tone', iv: ['R', '2', '3', '#4', '#5', 'b7'] },
     halfwhole: { name: 'Half-whole diminished', iv: ['R', 'b2', '#2', '3', '#4', '5', '6', 'b7'] },
+    wholehalf: { name: 'Whole-half diminished', iv: ['R', '2', 'b3', '4', 'b5', 'b6', '6', '7'] },
     majpent: { name: 'Major pentatonic', iv: ['R', '2', '3', '5', '6'] },
     minpent: { name: 'Minor pentatonic', iv: ['R', 'b3', '4', '5', 'b7'] },
     blues: { name: 'Blues scale', iv: ['R', 'b3', '4', 'b5', '5', 'b7'] },
@@ -218,27 +219,40 @@ window.PP = window.PP || {};
   }
 
   // Which scale suits a chord, given what follows it.
-  function scaleFor(sym, nextSym) {
+  // Pick a scale for a chord. nextSym (the chord after it) and key (the tonic,
+  // a name like 'C' or 'Dm', or a pitch class) are optional context.
+  function scaleFor(sym, nextSym, key) {
     const c = parseChord(sym);
     if (!c) return 'major';
     const n = nextSym ? parseChord(nextSym) : null;
+    let tonic = null;
+    if (typeof key === 'number') tonic = ((key % 12) + 12) % 12;
+    else if (key) { const k = /^([A-G][b#]?)/.exec(String(key)); if (k) tonic = parseName(k[1]).pc; }
+    const down = n ? (c.pc - n.pc + 12) % 12 : null;   // how far the next root sits below
     switch (c.q) {
-      case 'maj7': case 'maj': case 'maj9': case '6': return 'lydian';
+      case 'maj7': case 'maj': case 'maj9': case '6': {
+        // Ionian on the tonic, Lydian elsewhere (IV and borrowed major chords). With no key, assume I.
+        if (tonic === null || c.pc === tonic) return 'major';
+        return 'lydian';
+      }
       case 'm7': case 'min': case 'm9': case 'm6': return 'dorian';
       case 'm7b5': return 'locrian';
-      case 'dim7': return 'halfwhole';
+      case 'dim7': return 'wholehalf';
       case 'mMaj7': return 'melodic';
       case 'alt': return 'altered';
       case '7b9': case '7#9': return 'halfwhole';
       case '7#11': return 'lydiandom';
-      case '7': case '9': case '13': case '7sus': case 'sus4': {
-        if (n && isMinorQ(n.q) === true && ((n.pc - c.pc + 12) % 12) === 5) return 'altered';
+      case '7sus': case 'sus4': return 'mixolydian';   // the 4th is a chord tone; altered would clash
+      case '7': case '9': case '13': {
+        if (down === 1) return 'lydiandom';             // tritone sub (bII7 to I)
+        if (n && isMinorQ(n.q) === true && down === 7) return 'altered';
         if (n && n.q === 'm7b5') return 'altered';
         return 'mixolydian';
       }
       default: return 'major';
     }
   }
+
 
   // Interval names for ear training and the explorer.
   const INTERVALS = [

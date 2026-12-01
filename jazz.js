@@ -77,7 +77,7 @@ window.PP = window.PP || {};
       last = key;
       const c = M.parseChord(e.sym);
       if (!c) return;
-      const scaleKey = M.scaleFor(e.sym, nextSym);
+      const scaleKey = M.scaleFor(e.sym, nextSym, J.key);
       const sNames = M.scaleNames(c.root, scaleKey);
       const ivs = M.CHORDS[c.q].iv;
       const cNames = M.spell(c.root, ivs);

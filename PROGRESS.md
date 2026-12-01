@@ -24,7 +24,12 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 - [x] 6 Verify: headless sweep of every route at 390x844, 820x1180, 1180x820 and 1440x900, light and dark: no JS errors, no sideways scroll. Tap targets under 44px fixed (screens.css sweep block; seg buttons keep the reference's 36px with a 44px hit area). ui-check/ screenshots, README and CLAUDE.md updated. sw v12
 
 ### Phase 1: content fixes
-- [ ] Not started (prompt to come)
+- [~] In progress
+  - [x] a/i/j scaleFor: whole-half diminished scale for dim7 (half-whole kept for 7b9/7#9); maj7 Ionian on the tonic, Lydian elsewhere when a key is known (no key: Ionian); bII7 to I gets Lydian dominant; sus gets Mixolydian. Callers (analysis, jazz, ear) pass key context.
+  - [ ] Lessons b, c, d, g, h, l, m
+  - [ ] Theory e, f, k, n and lesson 8.3
+  - [ ] tests/content-check.js
+  - [ ] Sweep, sw bump, docs
 
 ### Phase 2: drills and lessons
 - [ ] Not started
@@ -42,7 +47,7 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 - [ ] Not started
 
 ## Current step
-Phase 1 (not started; waiting for its prompt).
+Phase 1, lesson fixes (b, c, d, g, h, l, m) next.
 
 ## Last completed
 Phase 0, all 6 steps (UI redesign, instruments, practice session timing, sweep). Deployed 2026-12-01 as sw v12 (see Log).
