@@ -440,11 +440,17 @@ PP.STAGES = [
         id: '5.1', title: 'The four chords of jazz', mins: 35,
         goals: ['Build maj7, 7, m7 and m7♭5 on any root', 'Hear the difference between them', 'Play them in the right hand with a root in the left'],
         warm: 'Triad inversions in C, F and G. Then the C major scale hands together.',
-        learn: [
-          'Add another third on top of a triad and you get a seventh chord. Four types cover most of jazz. Cmaj7 (C E G B) is smooth and open. C7 (C E G B♭) is the dominant: it wants to move. Cm7 (C E♭ G B♭) is mellow. Cm7♭5 (C E♭ G♭ B♭) is darker and also called half-diminished.',
-          'Compare them by changing one note. Lower the 7th of maj7 and you have 7. Lower the 3rd of 7 and you have m7. Lower the 5th of m7 and you have m7♭5.',
-          'Play each type from the same root, then from different roots, until you can name the sound.'
+        why: 'Jazz harmony is built on seventh chords. Four types cover almost every chord in a standard, so learning them opens up the whole style.',
+        chunks: [
+          { t: 'Add one more third', d: 'Stack another third on top of a triad and you get a seventh chord: root, 3rd, 5th and 7th.', eg: 'C major triad C E G, plus B, gives Cmaj7 (C E G B).' },
+          { t: 'The four types', d: 'maj7 is smooth and open. 7 (dominant) is restless and wants to move. m7 is mellow. m7♭5 (half-diminished) is darker.', eg: 'Cmaj7 = C E G B. C7 = C E G B♭. Cm7 = C E♭ G B♭. Cm7♭5 = C E♭ G♭ B♭.' },
+          { t: 'One note at a time', d: 'Each type is one note away from the next. Lower the 7th of maj7 to get 7, lower the 3rd to get m7, lower the 5th to get m7♭5.', eg: 'Cmaj7 → C7: B becomes B♭. C7 → Cm7: E becomes E♭.' },
+          { t: 'Train the ear', d: 'Play all four from one root, then from new roots, until you can name each sound without looking.', eg: 'Play the four on F, then ask yourself which one sounds restless.' }
         ],
+        more: {
+          deeper: 'A fifth type, the diminished seventh (C E♭ G♭ B♭♭, played as A), stacks only minor thirds. It appears as a passing chord in Stage 5 blues and later.',
+          mistakes: ['Writing C7 when you mean Cmaj7. Fix: a plain "7" always means the flat seventh; only "maj7" gives the major seventh.']
+        },
         ex: [
           { t: 'Four qualities on C', d: 'maj7, 7, m7, m7♭5. Change only one note at a time.', play: 'C4+E4+G4+B4:3 C4+E4+G4+Bb4:3 C4+Eb4+G4+Bb4:3 C4+Eb4+Gb4+Bb4:3', bpm: 80 },
           { t: 'Same qualities on F', d: 'Check you can find them without the chart.', play: 'F3+A3+C4+E4:3 F3+A3+C4+Eb4:3 F3+Ab3+C4+Eb4:3 F3+Ab3+B3+Eb4:3', bpm: 80 }
@@ -457,11 +463,17 @@ PP.STAGES = [
         id: '5.2', title: 'The chords of the major scale', mins: 35,
         goals: ['Stack sevenths on every degree', 'Learn Imaj7 ii7 iii7 IVmaj7 V7 vi7 viiø7', 'Hear tonic, subdominant and dominant roles'],
         warm: 'The four qualities on C, then F.',
-        learn: [
-          'Stack thirds on each note of a major scale using only notes of the scale and you get these seventh chords: Imaj7, ii7, iii7, IVmaj7, V7, vi7 and viiø7. In C they are Cmaj7, Dm7, Em7, Fmaj7, G7, Am7 and Bm7♭5.',
-          'Chords fall into three jobs. Tonic chords (I, iii, vi) feel at rest. Subdominant chords (ii, IV) move away from home. Dominant chords (V, viiø) pull strongly back to I.',
-          'Learn this table in C, F and G first, then add the rest. This is the vocabulary of every jazz standard.'
+        why: 'Every jazz standard is built mostly from the seven chords of its key. Knowing them, and the job each one does, lets you read a tune as a story instead of a list of symbols.',
+        chunks: [
+          { t: 'Sevenths on each degree', d: 'Stack thirds on every note of the major scale, using only scale notes. The qualities fall in a fixed order.', eg: 'In C: Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, Bm7♭5.' },
+          { t: 'The pattern of qualities', d: 'I and IV are maj7. ii, iii and vi are m7. V is the only dominant 7. vii is half-diminished. The order is the same in every key.', eg: 'In F: Fmaj7, Gm7, Am7, B♭maj7, C7, Dm7, Em7♭5.' },
+          { t: 'Three jobs', d: 'Tonic chords (I, iii, vi) feel at rest. Subdominant chords (ii, IV) move away. Dominant chords (V, vii) pull back home.', eg: 'Dm7 → G7 → Cmaj7: away, tension, home.' },
+          { t: 'Three keys first', d: 'Learn the table in C, F and G, then add the others one at a time.', eg: 'Say the seven chords in G aloud: Gmaj7, Am7, Bm7, Cmaj7, D7, Em7, F♯m7♭5.' }
         ],
+        more: {
+          works: 'Chords that share notes can stand in for each other. Em7 and Am7 share most of their notes with Cmaj7, which is why they also feel restful.',
+          mistakes: ['Expecting every chord to be a dominant 7. Fix: only V gets the plain 7 in a major key.']
+        },
         ex: [
           { t: 'Every diatonic seventh in C', d: 'Listen to the pattern of qualities.', play: 'C4+E4+G4+B4:2 D4+F4+A4+C5:2 E4+G4+B4+D5:2 F4+A4+C5+E5:2 G4+B4+D5+F5:2 A4+C5+E5+G5:2 B4+D5+F5+A5:2 C5+E5+G5+B5:4', bpm: 90 }
         ],
@@ -473,11 +485,18 @@ PP.STAGES = [
         id: '5.3', title: 'ii–V–I and guide tones', mins: 40,
         goals: ['Play ii–V–I in C, F and G', 'Find the 3rd and 7th (guide tones) in each chord', 'Hear how the 7th falls to the next 3rd'],
         warm: 'Diatonic sevenths in C. Then the three chords Dm7, G7 and Cmaj7 in close position.',
-        learn: [
-          'ii–V–I is the most common progression in jazz. In C: Dm7–G7–Cmaj7. Each chord leads naturally to the next, and most standards are chains of them.',
-          'The 3rd and 7th of a chord define its quality, so they are called guide tones. In a ii–V–I the 7th of each chord falls by a half step to the 3rd of the next: C (7th of Dm7) falls to B (3rd of G7), and F (7th of G7) falls to E (3rd of Cmaj7). Learn to hear these two lines.',
-          'Play with a shell voicing in the left hand: root plus 7th (or root plus 3rd), with the right hand adding other notes.'
+        why: 'ii–V–I is the most common progression in jazz, and most standards are chains of it. Its guide tones show you how the chords connect.',
+        chunks: [
+          { t: 'The progression', d: 'ii–V–I uses the chords on degrees 2, 5 and 1 of a key. Each one leads naturally into the next.', eg: 'In C: Dm7–G7–Cmaj7. In F: Gm7–C7–Fmaj7.' },
+          { t: 'Guide tones', d: 'The 3rd and 7th decide whether a chord is major, minor or dominant, so they are called guide tones.', eg: 'In G7 the guide tones are B (3rd) and F (7th).' },
+          { t: 'The 7th falls to the 3rd', d: 'In a ii–V–I the 7th of each chord falls a half step to the 3rd of the next. Follow those notes and you hear two smooth lines.', eg: 'C (7th of Dm7) falls to B (3rd of G7). F (7th of G7) falls to E (3rd of Cmaj7).' },
+          { t: 'Shell voicings', d: 'A shell is just the root plus the 3rd or 7th in the left hand. Alternate the two shapes so the hand barely moves.', eg: 'D+C, G+B, C+B (root and 7th, then 3rd, then 7th).' }
         ],
+        more: {
+          works: 'A half step is the smallest move in the scale, so the falling guide tones sound like the chords are sliding into place rather than jumping.',
+          jazz: 'Players often outline the 3rd and 7th of each chord when improvising; it makes the changes clear even with no piano behind the soloist.',
+          mistakes: ['Thinking of shells as root position only. Fix: the alternate shapes keep the hand still and the lines smooth.']
+        },
         ex: [
           { t: 'Guide-tone lines', d: 'Line 1 (3rds and 7ths): F, F, E. Line 2: C, B, B. Hear both.', play: 'F4 F4 E4:2 C4 B3 B3:2', bpm: 90 },
           { t: 'Shell voicings, version 1', d: 'Root and 7th, then root and 3rd, then root and 7th.', play: 'D2+C3:3 G2+B2:3 C2+B2:4', bpm: 80 },
@@ -491,11 +510,17 @@ PP.STAGES = [
         id: '5.4', title: 'The 12-bar blues', mins: 35,
         goals: ['Know the 12-bar blues form', 'Play it with shell voicings in two keys', 'Add one jazz substitution'],
         warm: 'ii–V–I in C and F with shell voicings.',
-        learn: [
-          'The basic 12-bar blues: four bars of I7, two bars of IV7, two bars of I7, then V7, IV7, I7, V7 (or I7). In C: C7 C7 C7 C7 | F7 F7 C7 C7 | G7 F7 C7 G7.',
-          'Jazz blues adds movement: a ii–V into bar 5 (Gm7 C7), a diminished passing chord in bar 6 (F♯ dim7), and a ii–V–I turnaround at the end. The Jazz Lab has this progression ready to play with a band.',
-          'Play the form with just roots and sevenths in the left hand, then add the right hand. Listen to where you are in the 12 bars.'
+        why: 'The blues is the most played form in jazz. Its twelve bars are short enough to memorise in a day and give you a frame to improvise over for years.',
+        chunks: [
+          { t: 'The basic form', d: 'Four bars of I7, two of IV7, two of I7, then V7, IV7, I7 and V7 (or I7).', eg: 'In C: C7 C7 C7 C7 | F7 F7 C7 C7 | G7 F7 C7 G7.' },
+          { t: 'All dominant', d: 'In the blues every chord is a dominant 7, even the I chord. That gives the blues its gritty colour.', eg: 'C7 (C E G B♭) is the home chord, not Cmaj7.' },
+          { t: 'Jazz blues', d: 'Jazz adds movement: a ii–V into bar 5, a diminished passing chord in bar 6 and a ii–V–I turnaround at the end.', eg: 'Bar 4: Gm7 C7 into F7. Bar 6: F♯dim7 back to C7.' },
+          { t: 'Keep your place', d: 'Play the form with just root and 7th in the left hand and count the bars as you go.', eg: 'Say "one, two, three, four, four-chord" as bars 1–5 go by.' }
         ],
+        more: {
+          example: 'The Jazz Lab has a jazz blues ready to play with a band, so you can practise the form at tempo.',
+          mistakes: ['Losing count in bars 9–12. Fix: listen for the V7 in bar 9; it is the most tense chord in the form.']
+        },
         ex: [
           { t: 'Blues in C: bars 1–4', d: 'Left hand shells: root and 7th.', play: 'C3+Bb3:4 C3+Bb3:4 C3+Bb3:4 C3+Bb3:4', bpm: 100 },
           { t: 'Blues in C: bars 5–8', d: 'Move to IV7, then back to I7.', play: 'F3+Eb4:4 F3+Eb4:4 C3+Bb3:4 C3+Bb3:4', bpm: 100 },
@@ -508,11 +533,17 @@ PP.STAGES = [
         id: '5.5', title: 'Swing feel', mins: 30,
         goals: ['Play swung eighth notes', 'Accent beats 2 and 4', 'Keep time with the ride rhythm'],
         warm: 'Rhythm lab: straight eighths, then swung.',
-        learn: [
-          'Swing turns each pair of eighth notes into a long-short pattern, roughly two thirds and one third of the beat, like triplets with the middle note missing. It is a feel, not a precise ratio, and it relaxes at faster tempos.',
-          'Feel beats 2 and 4 as the strong beats (the hi-hat closes there). Tap your foot or snap on 2 and 4 while you play.',
-          'Practise a scale in swung eighths: it should sound loose and bouncy. Slight accents on the offbeats ("and") sound natural.'
+        why: 'Swing is the rhythmic heart of jazz. Without it the right notes still sound stiff; with it even a simple scale sounds like jazz.',
+        chunks: [
+          { t: 'Long-short', d: 'Swing turns each pair of eighth notes into long-short, roughly two thirds and one third of the beat.', eg: 'Think of a triplet with the middle note left out: "doo-ba doo-ba".' },
+          { t: 'A feel, not a ratio', d: 'The exact split varies. At fast tempos the eighths become almost even, but the feel stays relaxed.', eg: 'At 200 bpm the swing is lighter than at 120 bpm.' },
+          { t: 'Beats 2 and 4', d: 'In jazz the strong beats are 2 and 4, where the hi-hat closes. Tap or snap on them as you play.', eg: 'Count "1 2 3 4" and snap only on 2 and 4.' },
+          { t: 'Accent the offbeats', d: 'A slight accent on the "and" makes swung lines sound loose and bouncy.', eg: 'C major scale in swung eighths, leaning on D, F, A and C.' }
         ],
+        more: {
+          works: 'Accenting the offbeats and the backbeat pulls against the strong beats 1 and 3. That small tension is what makes swing feel like it moves forward.',
+          mistakes: ['Playing a stiff dotted-eighth-and-sixteenth rhythm. Fix: think triplets; the short note is longer than a sixteenth.']
+        },
         ex: [
           { t: 'Straight eighths', d: 'Even. Compare with the next.', play: 'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 B4:0.5 C5:0.5', bpm: 100 },
           { t: 'Swung eighths', d: 'Long-short, long-short.', play: 'C4:0.667 D4:0.333 E4:0.667 F4:0.333 G4:0.667 A4:0.333 B4:0.667 C5:0.333', bpm: 100 }
