@@ -6,4 +6,4 @@ compatibility_date = "2026-11-01"
 # then paste the id it prints here.
 [[kv_namespaces]]
 binding = "SYNC"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "260a3a0061874c7b991a51c168889d84"

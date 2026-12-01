@@ -57,7 +57,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
 - [x] 9 Analysis drills (skill: analysis), checked by the engine with explanations (fretboard part skipped: piano-only app)
 - [x] 10 Sync, export, import
   - [x] 10a Settings: versioned JSON export/import with safe merge
-  - [x] 10b Cross-device sync: user chose option 1 (keep the sync-code backend, automatic sync). Tested end to end on the local dev server. Worker NOT deployed: needs the user's yes and their own Cloudflare login
+  - [x] 10b Cross-device sync: user chose option 1 (keep the sync-code backend, automatic sync). Tested end to end on the local dev server. Worker deployed 2026-12-01 with the user's yes to https://scratch-to-changes-sync.jacewong12.workers.dev (KV namespace SYNC, id in sync-server/wrangler.toml). Live test from the app: create, auto-upload, delete server copy all passed
 - [ ] 11 PWA
   - [ ] 11a manifest.webmanifest + icons 192/512/maskable 512 (PNG generated locally)
   - [ ] 11b sw.js versioned precache, cache-first, update prompt, relative URLs
@@ -80,7 +80,7 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 11 (PWA), starting at 11a. Waiting on the user only for whether to deploy the sync Worker (not blocking).
+Step 11 (PWA), starting at 11a.
 
 ## Last completed
 Step 10b: kept the sync-code backend (user's option 1). Fixed a race in sync.js pull(): an edit made while the GET was in flight was overwritten by the server copy; now it merges when editTick changed and replaces only when nothing was edited. Sync panel opens when sync is on. README points to Settings. Browser-tested on the dev server (port 8788): create, join with merge, auto upload after edit (~4 s), 409 conflict merge, pull of a remote un-mark, edit during a slow GET kept, offline message and recovery, Delete server copy (two clicks, local progress kept), Turn off (server copy kept), every route at 390px with no errors.
@@ -107,7 +107,7 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 - PROGRESS.md is not an app file and must never go in a service worker precache list.
 
 ## Open questions for me
-- Deploy the sync Worker to Cloudflare? Needs the user's explicit yes; they log in to their own account. Until then sync works only with a server the user runs.
+- None.
 
 ## Known issues / not working
 - No service worker exists yet, so the precache rule has nothing to apply to until one is added.
