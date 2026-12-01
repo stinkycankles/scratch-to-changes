@@ -10,15 +10,17 @@
 
   // ---------- pure merge (tested in Node) ----------
   function isObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
-  function mergeNotes(a, b) {
+  function mergeNotes(a, b, sep) {
     a = a || ''; b = b || '';
     if (a === b || !b) return a;
     if (!a) return b;
     if (a.indexOf(b) !== -1) return a;
     if (b.indexOf(a) !== -1) return b;
-    return a + SEP + b;
+    return a + (sep || SEP) + b;
   }
-  function merge(local, remote) {
+  // opts.from labels notes that came from the other side ('another device' by default, 'backup' for imports).
+  function merge(local, remote, opts) {
+    const sep = opts && opts.from ? '\n\n[From ' + opts.from + ']\n' : SEP;
     local = isObj(local) ? local : {}; remote = isObj(remote) ? remote : {};
     const out = Object.assign({}, remote, local); // unknown keys: local wins
     const L = function (k) { return isObj(local[k]) ? local[k] : {}; };
@@ -38,7 +40,7 @@
     out.notes = {};
     const ln = L('notes'), rn = R('notes');
     Object.keys(Object.assign({}, rn, ln)).forEach(function (id) {
-      const v = mergeNotes(ln[id], rn[id]);
+      const v = mergeNotes(ln[id], rn[id], sep);
       if (v) out.notes[id] = v;
     });
 
@@ -123,7 +125,7 @@
   function refreshView() {
     // Re-render only pages that summarise progress, so a background sync never stops audio mid-exercise.
     const v = (location.hash.replace('#', '') || 'home').split('-')[0];
-    if ((v === 'home' || v === 'path') && !editing() && PP.render) PP.render();
+    if ((v === 'home' || v === 'path' || v === 'settings') && !editing() && PP.render) PP.render();
   }
 
   async function req(method, body) {

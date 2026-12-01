@@ -104,8 +104,52 @@ window.PP = window.PP || {};
     }
     el.appendChild(h('div', { class: 'two' }, stageCard, earCard));
     el.appendChild(plan);
-    el.appendChild(h('p', { class: 'small muted' }, 'Progress is saved in this browser. ', h('button', { class: 'linkbtn', type: 'button', onclick: function () { if (confirmReset()) { PP.store.reset(); PP.render(); } }, text: 'Reset all progress' })));
+    el.appendChild(h('p', { class: 'small muted' }, 'Progress is saved in this browser only. ', h('a', { href: '#settings', text: 'Back it up in Settings' }), '.'));
+  }
+
+  // ---------- Settings: backup, import, sync, reset ----------
+  function settingsView(el) {
+    const B = PP.backup;
+    el.appendChild(h('header', { class: 'page-head' }, h('p', { class: 'eyebrow', text: 'Settings' }), h('h1', { text: 'Your progress' }),
+      h('p', { class: 'lead', text: 'Everything you do here is saved in this browser, with no account. Clearing site data, or switching browser or device, loses it unless you keep a backup.' })));
+
+    const last = S().pref && S().pref.lastBackup;
+    const exp = h('section', { class: 'panel backup' }, h('h2', { text: 'Back up' }),
+      h('p', { text: 'Save a file with all your progress: ' + B.describe(B.summary(S())) + '. Recordings are not included; save the ones you want to keep from ', }, h('a', { href: '#recordings', text: 'Your recordings' }), '.'),
+      h('p', { class: 'small ' + (last ? 'muted' : 'warn'), text: last ? 'Last backup: ' + new Date(last).toLocaleString() + '.' : 'You have not made a backup yet. Make one now and again every week or two.' }),
+      h('div', { class: 'controls' }, h('button', { class: 'btn primary', type: 'button', text: 'Export backup file', onclick: function () { B.download(); PP.render(); } })));
+
+    const msg = h('p', { class: 'small sync-msg', role: 'status' });
+    function say(t, bad) { msg.textContent = t || ''; msg.classList.toggle('bad', !!bad); }
+    const preview = h('div', { class: 'import-preview' });
+    const file = h('input', { type: 'file', id: 'import-file', accept: '.json,application/json' });
+    file.addEventListener('change', function () {
+      preview.textContent = ''; say('');
+      B.readFile(file.files[0]).then(function (r) {
+        if (!r.ok) { say(r.error, true); return; }
+        const when = r.exportedAt ? new Date(r.exportedAt).toLocaleString() : 'an unknown date';
+        preview.appendChild(h('p', {}, h('b', { text: 'This backup is from ' + when + '. ' }), 'It has ' + B.describe(B.summary(r.data)) + '.'));
+        preview.appendChild(h('div', { class: 'controls' },
+          h('button', { class: 'btn primary', type: 'button', text: 'Merge into this device', onclick: function () {
+            B.apply(r.data); PP.render();
+          } }),
+          h('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: function () { file.value = ''; preview.textContent = ''; } })));
+      });
+    });
+    const undo = B.undoInfo();
+    const imp = h('section', { class: 'panel backup' }, h('h2', { text: 'Import a backup' }),
+      h('p', { text: 'Merging never removes anything already here. Lessons done and ticked boxes are combined, practice minutes and best scores keep the higher number, and if a practice note differs both versions are kept. Your settings on this device stay as they are.' }),
+      h('div', { class: 'field' }, h('label', { for: 'import-file', text: 'Backup file' }), file),
+      preview, msg,
+      undo ? h('p', { class: 'small' }, 'Last import: ' + new Date(undo.at).toLocaleString() + '. ',
+        h('button', { class: 'linkbtn', type: 'button', text: 'Undo it', onclick: function () { if (B.undo()) PP.render(); } }),
+        h('span', { class: 'muted', text: ' (restores progress as it was just before that import)' })) : null);
+
+    el.appendChild(h('div', { class: 'two' }, exp, imp));
     el.appendChild(syncPanel());
+    const resetBtn = h('button', { class: 'linkbtn reset', type: 'button', onclick: function () { if (confirmReset(resetBtn)) { PP.store.reset(); PP.render(); } }, text: 'Reset all progress' });
+    el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Start over' }),
+      h('p', { class: 'small muted' }, 'Clears all progress in this browser. Export a backup first if you might want it back. ', resetBtn)));
   }
 
   // ---------- optional sync across devices ----------
@@ -171,11 +215,11 @@ window.PP = window.PP || {};
     return box;
   }
   let resetArmed = false;
-  function confirmReset() {
+  function confirmReset(b) {
     // alert/confirm are blocked in the viewer, so use a double-click pattern
     if (resetArmed) { resetArmed = false; return true; }
-    resetArmed = true; setTimeout(function () { resetArmed = false; }, 4000);
-    const b = document.querySelector('.linkbtn'); if (b) b.textContent = 'Click again to confirm. This clears everything.';
+    resetArmed = true; setTimeout(function () { resetArmed = false; if (b) b.textContent = 'Reset all progress'; }, 4000);
+    if (b) b.textContent = 'Click again to confirm. This clears everything.';
     return false;
   }
 
@@ -430,7 +474,7 @@ window.PP = window.PP || {};
   }
 
   // ---------- router ----------
-  const NAV = [['home', 'Today'], ['path', 'Course'], ['drills', 'Drills'], ['theory', 'Theory'], ['ear', 'Ear training'], ['jazz', 'Jazz Lab'], ['keys', 'Keyboard']];
+  const NAV = [['home', 'Today'], ['path', 'Course'], ['drills', 'Drills'], ['theory', 'Theory'], ['ear', 'Ear training'], ['jazz', 'Jazz Lab'], ['keys', 'Keyboard'], ['settings', 'Settings']];
   function parse() {
     const raw = (location.hash || '#home').slice(1);
     if (raw.indexOf('lesson-') === 0) return { v: 'lesson', id: raw.slice(7).replace('-', '.') };
@@ -458,6 +502,7 @@ window.PP = window.PP || {};
     else if (v === 'recordings') PP.rec.page(el, cleanup);
     else if (v === 'read') PP.reading.view(el, r.id, cleanup);
     else if (v === 'keys') keysView(el);
+    else if (v === 'settings') settingsView(el);
     else homeView(el);
     const active = ['path', 'lesson'].indexOf(v) >= 0 ? 'path' : v === 'read' ? 'drills' : NAV.some(function (n) { return n[0] === v; }) ? v : 'home';
     Array.prototype.forEach.call(document.querySelectorAll('.rail nav a'), function (a) {

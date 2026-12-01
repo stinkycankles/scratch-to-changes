@@ -55,8 +55,8 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 7c Checked written exercises + links to lessons, drills, tunes
 - [x] 8 Jazz standards: 18 tunes (6 easy, 6 medium, 6 hard), chord progressions only, analysis + improv + voicing exercise each; Standards tab, band and lead-sheet loading, theory Related links
 - [x] 9 Analysis drills (skill: analysis), checked by the engine with explanations (fretboard part skipped: piano-only app)
-- [ ] 10 Sync, export, import
-  - [ ] 10a Settings: versioned JSON export/import with safe merge
+- [~] 10 Sync, export, import
+  - [x] 10a Settings: versioned JSON export/import with safe merge
   - [ ] 10b Cross-device sync: present options and WAIT for the user's choice (round 1 already built a sync-code backend; ask whether to keep it)
 - [ ] 11 PWA
   - [ ] 11a manifest.webmanifest + icons 192/512/maskable 512 (PNG generated locally)
@@ -80,9 +80,10 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 10a: settings export/import.
+Step 10b: waiting for the user's sync choice (keep the sync-code backend or not). Build nothing until they answer.
 
 ## Last completed
+Step 10a: backup.js (PP.backup): versioned export file (app, format 1, exportedAt, data), read() with format migration (format 0 = raw store), clean() drops unknown keys and bad types, import merges with PP.sync.merge (from 'backup' labels notes) and keeps the pre-import state for one-step undo (localStorage scratchToChanges.preImport). New #settings page (nav: Settings): Back up panel with summary, last-backup date and a reminder, Import panel with preview before merge, sync panel moved here, Start over. Home shows a 'saved in this browser only' line linking to Settings. tests/backup.test.mjs. Browser check done: every route at 390px, no errors, import/undo flow, dark theme.
 Step 9: analysis.js (PP.analysis) generates questions the engine answers and explains: roman, iiv (ii-V-I spotting in PP.STANDARDS charts, unresolved ii-Vs excluded), transpose (typed, spelling checked), spell (typed, wrong letters rejected with a spelling note), staff, ear, mode, chordscale, form. drills.js shows a quiz panel for any drill with a `quiz` field. 8 new analysis drills (Batch 10) plus quizzes on the 2 existing ones. tests/analysis.test.mjs (300 questions per kind). Browser check not done this step (the preview pane refused localhost); engine and syntax checked in Node.
 Step 8: data-standards.js (PP.STANDARDS, 18 tunes, chords only, each with form, key, sections, analysis, improv, voicing, tip, theory links). Jazz Lab Standards tab (#jazz-standards, #jazz-std-<id>) with chart and Roman numerals (minor tunes read from the relative major); standards load into the band in their own key and into the lead sheet with title and tempo; chartFor now transposes from each progression's own key. Theory Related panels list the tunes. Fixed long select names overflowing at 390px. tests/standards.test.mjs.
 Step 7c: 3 checked written exercises per theory topic (normAnswer: case, flat/sharp words and symbols, spacing ignored) plus a Related box linking lessons and drills; tune links wait for step 8.
@@ -114,9 +115,8 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 ## Files added or changed
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
-- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); `.trail/` (trail index and learnings).
+- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); `.trail/` (trail index and learnings).
 
 ## Next actions
-Do a browser check of a step 9 quiz drill first (#drill-analysis-mixed: answer a choice and a typed question, 390px, dark theme).
-Step 10a: versioned JSON export/import of PP.store with safe merge. Then 10b: ask the user about sync before building anything.
+Step 10b: get the user's sync answer, then build only what they choose. Then step 11 (PWA); remember backup.js goes in the precache list.
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.

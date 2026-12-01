@@ -451,3 +451,11 @@ input[type="number"] { width: 84px; }
 .std-analysis dt { font-weight: 600; color: var(--accent); margin-top: 12px; }
 .std-analysis dd { margin: 4px 0 0; }
 p.back { margin: 0 0 10px; }
+
+/* Settings: backup and import */
+.backup .warn { color: var(--bad); font-weight: 600; }
+.backup input[type="file"] { max-width: 100%; font: inherit; }
+.import-preview:empty { display: none; }
+.import-preview { margin-top: 12px; padding: 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; }
+.import-preview .controls { margin: 10px 0 0; }
+.linkbtn.reset { color: var(--bad); }
