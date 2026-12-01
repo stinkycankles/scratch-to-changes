@@ -562,11 +562,17 @@ PP.STAGES = [
         id: '6.1', title: 'Rootless voicings, Type A and Type B', mins: 40,
         goals: ['Play Type A and B rootless voicings', 'Move between them with minimal motion', 'Voice a ii–V–I in C'],
         warm: 'ii–V–I with shell voicings in C, F and G.',
-        learn: [
-          'When a bass player is present you do not need to play the root. Rootless voicings leave it out and put four notes in your left hand. Type A: 3 5 7 9 (or 3 13 7 9 on a dominant). Type B: 7 9 3 5 (or 7 9 3 13 on a dominant).',
-          'The two types fit together by only one or two small steps. In C: Dm7 (Type A: F A C E) → G7 (Type B: F A B E) → Cmaj7 (Type A: E G B D). Only C falls to B, then the rest move by half or whole steps. You can also start on Type B.',
-          'Practise each ii–V–I slowly until the motion is automatic. The Voicing Lab computes both orders in all twelve keys.'
+        why: 'Rootless voicings are the standard left-hand sound in modern jazz piano. They leave the root to the bass and give you rich, compact chords that move with tiny steps.',
+        chunks: [
+          { t: 'Drop the root', d: 'With a bass player covering the root, the left hand plays four colour notes instead: 3rd, 5th or 13th, 7th and 9th.', eg: 'Dm7 without D: F A C E.' },
+          { t: 'Type A and Type B', d: 'Type A starts on the 3rd: 3 5 7 9 (3 13 7 9 on a dominant). Type B starts on the 7th: 7 9 3 5 (7 9 3 13 on a dominant).', eg: 'Dm7 Type A: F A C E. Dm7 Type B: C E F A.' },
+          { t: 'They alternate', d: 'In a ii–V–I the types swap each chord, so only one or two notes move, each by a small step.', eg: 'Dm7 (F A C E) → G7 (F A B E) → Cmaj7 (E G B D). Only C falls to B, then the rest step down.' },
+          { t: 'Make it automatic', d: 'Play each ii–V–I slowly, starting on Type A and then on Type B, until your hand finds the shapes without thinking.', eg: 'The Voicing Lab shows both orders in all twelve keys.' }
         ],
+        more: {
+          works: 'The 3rd and 7th sit in every shape, so the quality of each chord is always clear. The 9th and 13th add colour without needing extra fingers.',
+          mistakes: ['Playing rootless voicings too low, where they sound muddy. Fix: keep them roughly between the C below middle C and the C above it.']
+        },
         ex: [
           { t: 'Start on Type A', d: 'F A C E, F A B E, E G B D.', play: 'F3+A3+C4+E4:3 F3+A3+B3+E4:3 E3+G3+B3+D4:4', bpm: 80 },
           { t: 'Start on Type B', d: 'C E F A, B E F A, B D E G.', play: 'C4+E4+F4+A4:3 B3+E4+F4+A4:3 B3+D4+E4+G4:4', bpm: 80 }
@@ -579,11 +585,17 @@ PP.STAGES = [
         id: '6.2', title: 'Comping rhythms', mins: 35,
         goals: ['Play the Charleston rhythm', 'Anticipate chord changes', 'Leave space for a soloist'],
         warm: 'Rhythm lab: Charleston pattern.',
-        learn: [
-          'Comping is accompanying a soloist. The classic rhythm is the Charleston: a chord on beat 1 held for one and a half beats, then a short chord on the "and" of 2. Learn to play it in every ii–V–I.',
-          'Other tools: play a chord an eighth note early (anticipation) before a change; sit out for a bar; play quarter-note stabs for a driving feel. The best comping is sparse and varied.',
-          'Listen to the band and react to the soloist, not to a pattern in your head.'
+        why: 'Comping, short for accompanying, is most of what a jazz pianist does in a band. Good rhythm matters more here than fancy voicings.',
+        chunks: [
+          { t: 'The Charleston', d: 'The classic comping rhythm: a chord on beat 1 held for one and a half beats, then a short chord on the "and" of 2.', eg: 'Count "1 (2) and", playing on 1 and on the "and".' },
+          { t: 'Anticipation', d: 'Play the next chord an eighth note early, on the "and" of 4 before the change. It pushes the music forward.', eg: 'Play the G7 of a ii–V on the "and" of 4 in the Dm7 bar.' },
+          { t: 'Space and stabs', d: 'Sitting out for a bar is a choice, not a mistake. Short quarter-note stabs give a driving feel when the music needs energy.', eg: 'Two bars of Charleston, one bar of silence, then quarter-note stabs.' },
+          { t: 'Listen first', d: 'React to the soloist and the band rather than repeating a pattern in your head. The best comping is sparse and varied.', eg: 'When the soloist plays a busy line, play less.' }
         ],
+        more: {
+          jazz: 'Horn players often answer the rhythm a pianist plays, so comping is a conversation. Leaving gaps gives the soloist room to speak.',
+          mistakes: ['Comping on every beat. Fix: try one chord per bar, then add only what the music asks for.']
+        },
         ex: [
           { t: 'Charleston on Cmaj7', d: 'A chord on beat 1 held for one and a half beats, then a short chord on the "and" of 2. Two bars.', play: 'E3+G3+B3+D4:1.5 E3+G3+B3+D4:0.5 _:2 E3+G3+B3+D4:1.5 E3+G3+B3+D4:0.5 _:2', bpm: 100 }
         ],
@@ -595,11 +607,17 @@ PP.STAGES = [
         id: '6.3', title: 'ii–V–I in all twelve keys', mins: 40,
         goals: ['Play the major ii–V–I in any key', 'Learn the cycle of fourths', 'Add a key per week'],
         warm: 'ii–V–I in C, F and B♭ with Type A or B.',
-        learn: [
-          'Moving each ii–V–I up a fourth (C, F, B♭, E♭, A♭, D♭, G♭, B, E, A, D, G) visits every key. This cycle is the backbone of jazz harmony.',
-          'Plan: one new key each week with Types A and B, then the full cycle slowly with a metronome at 60 bpm.',
-          'Say the chord names aloud as you play. If you cannot name it, you do not know it yet.'
+        why: 'Standards move through many keys, often within a few bars. Being able to play ii–V–I in all twelve keys means no tune can catch you out.',
+        chunks: [
+          { t: 'The cycle of fourths', d: 'Move each ii–V–I up a fourth and you visit every key before you return home.', eg: 'C, F, B♭, E♭, A♭, D♭, G♭, B, E, A, D, G.' },
+          { t: 'One key a week', d: 'Add one new key each week, with both Type A and Type B voicings.', eg: 'Week 1: F (Gm7–C7–Fmaj7). Week 2: B♭ (Cm7–F7–B♭maj7).' },
+          { t: 'Slow and steady', d: 'Play the whole cycle at 60 bpm with the metronome, one chord per bar, without stopping.', eg: 'Twelve keys × three bars = thirty-six bars at 60 bpm, about two and a half minutes.' },
+          { t: 'Say it aloud', d: 'Name each chord as you play it. If you cannot name it, you do not know it yet.', eg: '"E♭m7, A♭7, D♭maj7."' }
         ],
+        more: {
+          works: 'Each new key is one step round the circle of fifths, so it differs from the last by only one note. Your hand changes one note at a time instead of jumping to an unrelated key.',
+          mistakes: ['Only practising the easy keys. Fix: start each session in the key you know least.']
+        },
         ex: [{ t: 'Use the Voicing Lab', d: 'Press Next key (up a 4th) and play along.', play: 'F3+A3+C4+E4:3 F3+A3+B3+E4:3 E3+G3+B3+D4:4', bpm: 80 }],
         check: ['I can play ii–V–I in six keys', 'I can name the chords in all twelve', 'I play the cycle at 60 bpm'],
         links: { theory: 'ii-v-i', jazz: 'voicings' },
@@ -609,11 +627,17 @@ PP.STAGES = [
         id: '6.4', title: 'Minor ii–V–i and altered dominants', mins: 40,
         goals: ['Play iim7♭5–V7♭9–im7', 'Hear the darker sound of the altered dominant', 'Play it in C, F and G minor'],
         warm: 'Major ii–V–I in all keys you know.',
-        learn: [
-          'In a minor key the ii chord is half-diminished (Dm7♭5 in C minor), the V chord is dominant and tends to be altered (G7♭9 or G7alt), and the tonic is m7 (or m6).',
-          'An altered dominant adds tension tones: ♭9, ♯9, ♭5 (♯11) and ♭13. They all resolve into the tonic chord. Start with just ♭9.',
-          'Compare major and minor ii–V–I side by side: only the ii and the I change quality, but the mood changes completely.'
+        why: 'Minor keys bring their own ii–V–i with darker colours. Many standards switch between major and minor ii–V–I, so you need both.',
+        chunks: [
+          { t: 'Minor ii–V–i', d: 'The ii chord is half-diminished, the V is a dominant (often altered) and the tonic is m7 or m6.', eg: 'In C minor: Dm7♭5 → G7♭9 → Cm7.' },
+          { t: 'Altered dominants', d: 'An altered dominant adds tension notes: ♭9, ♯9, ♭5 (♯11) and ♭13. They all resolve into the tonic chord.', eg: 'G7♭9 = G B D F A♭. The A♭ falls to G of Cm7.' },
+          { t: 'Start with ♭9', d: 'Learn one alteration at a time. The ♭9 is the most common and the easiest to hear.', eg: 'Play G7, then G7♭9, and listen to the extra pull towards C minor.' },
+          { t: 'Major against minor', d: 'Play major and minor ii–V–I side by side. Only the ii and the I change quality, but the mood changes completely.', eg: 'Dm7–G7–Cmaj7, then Dm7♭5–G7♭9–Cm7.' }
         ],
+        more: {
+          deeper: 'The notes of a minor ii–V–i come from harmonic minor. Its raised seventh (B in C minor) makes the V chord dominant, and its ♭6 (A♭) gives both the ♭5 of the ii and the ♭9 of the V.',
+          mistakes: ['Resolving a minor ii–V to a major chord by habit. Fix: check the key first and land on m7 or m6.']
+        },
         ex: [
           { t: 'Minor ii–V–i in C minor (Dm7♭5, G7♭9, Cm7)', d: 'Switch to the minor option in the Voicing Lab and play along.', play: 'F3+Ab3+C4+E4:3 F3+Ab3+B3+E4:3 Eb3+G3+Bb3+D4:4', bpm: 80 }
         ],
@@ -625,11 +649,18 @@ PP.STAGES = [
         id: '6.5', title: 'Extensions, alterations and the tritone substitution', mins: 40,
         goals: ['Add 9ths and 13ths', 'Know the common alterations', 'Use the tritone substitution'],
         warm: 'ii–V–I in your two strongest keys.',
-        learn: [
-          'Extensions are chord tones above the seventh: 9, 11, 13. They are natural colours, not new chords. Dominant chords also accept alterations (♭9, ♯9, ♯11, ♭13) for tension.',
-          'Tritone substitution: replace a dominant seventh chord with the dominant chord a tritone away. D♭7 can replace G7 because they share the same 3rd and 7th (B and F vs C♭ and F). The bass line then moves by half steps: Dm7, D♭7, Cmaj7.',
-          'Start by using one extension in each chord. Do not add more notes than you can hear.'
+        why: 'Extensions and substitutions are where jazz harmony gets its colour. A few simple ideas give you many new sounds from chords you already know.',
+        chunks: [
+          { t: 'Extensions', d: 'Keep stacking thirds above the 7th and you reach the 9th, 11th and 13th. They add colour without changing what the chord does.', eg: 'Cmaj9 = C E G B D. G13 = G B F A E (the 5th and 11th are often left out).' },
+          { t: 'Alterations', d: 'Dominant chords also take altered tones for extra tension: ♭9, ♯9, ♯11 and ♭13.', eg: 'G7♯9 = G B D F A♯ (played as B♭).' },
+          { t: 'Tritone substitution', d: 'Swap a dominant 7 for the dominant a tritone away. Both chords share the same 3rd and 7th, so they do the same job.', eg: 'D♭7 can replace G7: B and F in G7, C♭ (B) and F in D♭7.' },
+          { t: 'Smooth bass', d: 'With the tritone sub in a ii–V–I, the bass falls by half steps.', eg: 'Dm7 → D♭7 → Cmaj7: D, D♭, C.' },
+          { t: 'One at a time', d: 'Add one extension per chord at first. Do not add more notes than you can hear.', eg: 'Add a 9 to Dm7, a 13 to G7 and a 9 to Cmaj7, then listen.' }
         ],
+        more: {
+          works: 'The 3rd and 7th of a dominant chord form a tritone, and a tritone splits the octave exactly in half. Moving the root by a tritone therefore keeps the same pair of guide tones, just swapped.',
+          mistakes: ['Using the 11th on a major or dominant chord, where it clashes with the 3rd. Fix: raise it to ♯11, or leave it out.']
+        },
         ex: [
           { t: 'Tritone substitution', d: 'Dm7, D♭7, Cmaj7: the bass descends by half steps.', play: 'D3+F3+A3+C4:3 Db3+F3+Ab3+B3:3 C3+E3+G3+B3:4', bpm: 80 }
         ],
