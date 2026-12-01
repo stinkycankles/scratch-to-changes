@@ -12,18 +12,18 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] 3 Drills tab: real library on piano (pills, search, rows, random, group by skill); guitar stays Coming soon, sw v18
   - [x] 4 Rewrite 39 lessons short-on-top, one stage per commit: [x]1 [x]2 [x]3 [x]4 [x]5 [x]6 [x]7 [x]8
   - [x] 5 Finish: sweep 1857 routes x 4 sizes x 2 themes, 0 JS errors; drill logging in all 3 modes checked; docs updated
-- [~] Phase 3: notation, tab and guitar
+- [~] Phase 3: notation, tab and guitar (Part A done; Part B steps 6-9 pending)
   - [x] A1 notation + tab renderer (tab.js, PP.score; Notation/Tab/Both per instrument in pref.score; guitar staff 8va; play strings take S/F, NAME@S, h/p/s/b/bh/r/v, !pm !lr !st !ar)
   - [x] A2 reading practice (reading.js + reading-gtr.js: note/interval/chord/rhythm readers, guitar fretboard-notes and read-tab, PP.Fretboard, weak notes weighted, per-instrument stats, drills skill reading; sw v28)
   - [x] A3 guitar engine + plucked voice
   - [x] A4 fretboard tool (fretboard.js: explore scales/chords, CAGED/boxes/positions, find a note, quiz, lefty; sw v30)
-  - [ ] A5 verify, commit
+  - [x] A5 verify, commit
 - [ ] Phase 4: microphone and recording
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 3 Part A step 5: final check, mark Part A done, commit. Then Part B of phase3.md.
+Phase 3 Part A is done. Start Part B of phase3.md (steps 6-9).
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.
