@@ -678,11 +678,18 @@ PP.STAGES = [
         id: '7.1', title: 'First solos: pentatonic and blues scales', mins: 35,
         goals: ['Play the C blues scale', 'Solo over a C blues with three notes', 'Use rhythm before pitch'],
         warm: 'Comp the blues in C with shells.',
-        learn: [
-          'The blues scale (R ♭3 4 ♭5 5 ♭7) is the classic sound over a blues in C. Start with the minor pentatonic (C E♭ F G B♭), its five-note core. These scales are not clash-free: E♭ rubs against the E in C7, and over G7 the C and E♭ fight the chord’s B and D. That rub is part of the blues sound when you pass through it, but it sounds like a mistake if you stop on it. The fix is to land on chord tones: end a phrase on C, E or G over C7, on A or E♭ over F7, and on B, D or F over G7.',
-          'Limit yourself: use only three notes and make interesting rhythms. Phrase in short ideas with rests in between, like a conversation.',
-          'Start the Jazz Lab band on the blues preset and solo with your right hand.'
+        why: 'The minor pentatonic and blues scales are the easiest way to start soloing. Five or six notes give you a real jazz sound over a whole blues.',
+        chunks: [
+          { t: 'Minor pentatonic', d: 'Five notes from the root: 1 ♭3 4 5 ♭7. It is the core of the blues sound.', eg: 'C minor pentatonic: C E♭ F G B♭.' },
+          { t: 'Blues scale', d: 'Add the ♭5 between 4 and 5. This "blue note" is a passing colour, not a place to rest.', eg: 'C blues: C E♭ F G♭ G B♭.' },
+          { t: 'Rubs and clashes', d: 'These scales are not clash-free. E♭ rubs against the E of C7, and over G7 the C and E♭ clash with the chord’s B and D. Passing through a rub sounds bluesy; stopping on it sounds wrong.', eg: 'Slide E♭ up to E over C7 instead of holding the E♭.' },
+          { t: 'Land on chord tones', d: 'End each phrase on chord tones of the current chord.', eg: 'C, E or G over C7. A or E♭ over F7. B, D or F over G7.' },
+          { t: 'Three notes, short phrases', d: 'Limit yourself to three notes and make the rhythm interesting. Leave rests between ideas, like a conversation.', eg: 'E♭ F G, then rest, then the same notes in a new rhythm.' }
         ],
+        more: {
+          works: 'The ♭3 against a major 3rd in the chord is the tension at the heart of the blues. Bending or sliding from ♭3 to 3 imitates what singers and guitarists do with their voices and strings.',
+          mistakes: ['Running the scale up and down without stopping. Fix: play short phrases and land each one on a chord tone.']
+        },
         ex: [
           { t: 'C blues scale', d: 'Listen to the ♭5, the "blue note".', play: 'C4 Eb4 F4 Gb4 G4 Bb4 C5 Bb4 G4 Gb4 F4 Eb4 C4:2', bpm: 120 },
           { t: 'A three-note idea', d: 'Repeat, change the rhythm, rest.', play: 'Eb4:0.5 F4:0.5 G4 _ Eb4:0.5 F4:0.5 G4:0.5 Bb4:1.5 _:2', bpm: 100 }
@@ -695,11 +702,17 @@ PP.STAGES = [
         id: '7.2', title: 'Chord tones and guide-tone lines', mins: 40,
         goals: ['Solo with only chord tones', 'Land on a 3rd on beat 1 of each new chord', 'Connect chords by half steps'],
         warm: 'ii–V–I Type A and B with the band at 100 bpm.',
-        learn: [
-          'Chord tones (1 3 5 7) are the safest notes. Start every phrase on a chord tone, and land on one at each chord change, ideally the 3rd or 7th. This makes the harmony audible in your melody.',
-          'Example line over Dm7, G7, Cmaj7: D F A C, B G F D, then E. Each bar uses only chord tones, and the last note is the 3rd of Cmaj7.',
-          'Practise: play the line, then change the starting note and the direction. Then use the same shape in another key.'
+        why: 'Chord tones make the harmony audible in your melody. A line built from them sounds right over the changes even with no band behind you.',
+        chunks: [
+          { t: 'The safest notes', d: 'The root, 3rd, 5th and 7th of each chord always fit. Start phrases on them.', eg: 'Over Dm7: D F A C.' },
+          { t: 'Land on the change', d: 'When the chord changes, arrive on one of its chord tones, ideally the 3rd or 7th.', eg: 'Moving from G7 to Cmaj7, land on E (the 3rd of C).' },
+          { t: 'A sample line', d: 'Over Dm7, G7 and Cmaj7, use only chord tones in each bar and end on the 3rd of the last chord.', eg: 'D F A C | B G F D | E.' },
+          { t: 'Guide-tone lines', d: 'Join the 3rds and 7ths of each chord with the smallest step. That gives a slow inner melody to decorate.', eg: 'C (7th of Dm7) → B (3rd of G7) → B (7th of Cmaj7).' }
         ],
+        more: {
+          works: 'The 3rd and 7th carry the quality of each chord. When your line lands on them at the change, the listener hears the new chord before the piano plays it.',
+          mistakes: ['Repeating one shape in every key. Fix: change the starting note and direction, then move the idea to a new key.']
+        },
         ex: [
           { t: 'Chord-tone line', d: 'Dm7: D F A C. G7: B G F D. Cmaj7: E.', play: 'D4 F4 A4 C5 B4 G4 F4 D4 E4:4', bpm: 110 }
         ],
@@ -710,11 +723,17 @@ PP.STAGES = [
         id: '7.3', title: 'Modes and chord-scale thinking', mins: 40,
         goals: ['Match a scale to each chord type', 'Play D Dorian, G Mixolydian and C Lydian', 'Hear the character of each mode'],
         warm: 'Chord-tone lines over ii–V–I.',
-        learn: [
-          'A mode is a scale that starts on a different note of the same set. C major starting on D is D Dorian: D E F G A B C. Each chord type has a natural scale: m7 → Dorian, 7 → Mixolydian, maj7 → Lydian or Ionian, m7♭5 → Locrian.',
-          'In a ii–V–I in C every chord can use C major notes. The scale for G7 can also be altered if it goes to a minor chord. The Jazz Lab band shows the suggested scale and the guide tones for each chord as you play.',
-          'Choose notes by function, not just by scale. Stress the 3rd and 7th, and use the other scale tones to connect them.'
+        why: 'Modes give each chord its own scale. Thinking in chord scales tells you which notes fit, and which to stress, as the harmony moves.',
+        chunks: [
+          { t: 'What a mode is', d: 'A mode is a scale played from a different note of the same set.', eg: 'C major from D: D E F G A B C, which is D Dorian.' },
+          { t: 'A scale for each chord', d: 'Each chord type has a natural scale to go with it.', eg: 'm7 → Dorian. 7 → Mixolydian. maj7 → Ionian or Lydian. m7♭5 → Locrian.' },
+          { t: 'One key, many modes', d: 'In a ii–V–I every chord can use the notes of the key. The modes only change which note feels like home.', eg: 'Dm7, G7 and Cmaj7 in C all use the white keys.' },
+          { t: 'Function first', d: 'Stress the 3rd and 7th; use the other scale notes to connect them.', eg: 'Over G7, aim for B and F and pass through A, C and E.' }
         ],
+        more: {
+          deeper: 'When G7 resolves to a minor chord, its scale is often altered with ♭9 or ♭13 to match the minor key. The Jazz Lab band shows the suggested scale and guide tones for each chord.',
+          mistakes: ['Playing modes as up-and-down scales. Fix: pick two or three notes from the scale and make a phrase.']
+        },
         ex: [
           { t: 'Scale for each chord', d: 'D Dorian over Dm7, G Mixolydian over G7, C Lydian over Cmaj7.', play: 'D4 E4 F4 G4 A4 B4 C5 D5 G4 A4 B4 C5 D5 E5 F5 G5 C5 D5 E5 F#5 G5 A5 B5 C6', bpm: 180 }
         ],
@@ -726,11 +745,17 @@ PP.STAGES = [
         id: '7.4', title: 'Bebop language: approach notes and enclosures', mins: 40,
         goals: ['Use chromatic approach notes', 'Play an enclosure', 'Use the bebop dominant scale'],
         warm: 'Mode scales over ii–V–I.',
-        learn: [
-          'An approach note is a note one half step above or below a target chord tone, played just before it. An enclosure surrounds the target: one note above it (often diatonic), one below (chromatic), then the target. To E: F, D♯, E.',
-          'The bebop dominant scale adds a passing tone between the ♭7 and the root (G A B C D E F F♯). Played down from the root, the chord tones fall on the beats: G, F, D, B land on beats 1 to 4 when you play eight notes.',
-          'Learn each device in one key, then use it over ii–V–I. Do not overuse; two or three devices in a phrase is plenty.'
+        why: 'Approach notes and enclosures are the vocabulary of bebop. They add chromatic colour while still landing clearly on chord tones.',
+        chunks: [
+          { t: 'Approach notes', d: 'Play a note one half step above or below a chord tone just before it.', eg: 'D♯ to E, or F to E.' },
+          { t: 'Enclosures', d: 'Surround the target: one note above (often from the scale), one below (often chromatic), then the target.', eg: 'To E: F, D♯, E.' },
+          { t: 'Bebop dominant scale', d: 'Add a passing note between the ♭7 and the root. Played down from the root in eighths, chord tones fall on the beats.', eg: 'G F♯ F E D C B A: G, F, D and B land on beats 1 to 4.' },
+          { t: 'Use them sparingly', d: 'Learn each device in one key, then try it over ii–V–I. Two or three in a phrase is plenty.', eg: 'One enclosure into the 3rd of Cmaj7 at the end of a line.' }
         ],
+        more: {
+          works: 'The extra passing note makes the scale eight notes long, so it fits evenly into a bar of eighth notes and keeps the chord tones on the strong beats.',
+          mistakes: ['Landing the chromatic note on the beat. Fix: start the device so the target falls on the beat.']
+        },
         ex: [
           { t: 'Enclosure to E', d: 'F above, D♯ below, then E.', play: 'F4:0.5 D#4:0.5 E4:2', bpm: 100 },
           { t: 'G bebop dominant, descending', d: 'Chord tones G F D B land on the beats.', play: 'G4:0.5 F#4:0.5 F4:0.5 E4:0.5 D4:0.5 C4:0.5 B3:0.5 A3:0.5 G3:2', bpm: 130 }
@@ -742,11 +767,17 @@ PP.STAGES = [
         id: '7.5', title: 'Motifs, space and form', mins: 40,
         goals: ['Develop a short idea in five ways', 'Play fewer notes with more meaning', 'Know where you are in the form'],
         warm: 'Improvise on the blues for two choruses.',
-        learn: [
-          'Develop a motif: repeat it, move it up or down (sequence), change the rhythm, invert it, or cut it short. A solo built from one idea sounds composed.',
-          'Space is half of the music. Aim to rest for at least a beat or two between phrases. Start a phrase on different beats, including the "and".',
-          'Keep track of the form. Sing the chord changes inside your head. If you lose the form, return to the root or the 3rd.'
+        why: 'A good solo tells a story. Developing one idea, leaving space and keeping the form in your head make that story clear.',
+        chunks: [
+          { t: 'Develop a motif', d: 'Repeat a short idea, then change it: move it up or down, change the rhythm, turn it upside down or cut it short.', eg: 'E G A, then F A B (moved up), then E G A with a new rhythm.' },
+          { t: 'Space', d: 'Rests are half the music. Leave at least a beat or two between phrases.', eg: 'Two bars of playing, then one bar of rest.' },
+          { t: 'Vary the start', d: 'Begin phrases on different beats, including the "and".', eg: 'Start one phrase on beat 1, the next on the "and" of 2.' },
+          { t: 'Keep the form', d: 'Hear the chord changes in your head as you play. If you get lost, play the root or 3rd until you find your place.', eg: 'In a blues, listen for the IV7 in bar 5.' }
         ],
+        more: {
+          works: 'Listeners remember repeated ideas. When a motif returns changed, they hear the link, so the solo sounds composed rather than random.',
+          mistakes: ['Playing without stopping. Fix: sing your phrases; you have to breathe, so rests appear naturally.']
+        },
         ex: [],
         check: ['I can develop a motif five ways', 'I played a chorus with rests', 'I never lost the form'],
         links: { jazz: 'compose' }
@@ -755,11 +786,17 @@ PP.STAGES = [
         id: '7.6', title: 'Learning from records: transcription', mins: 40,
         goals: ['Transcribe a two-bar phrase by ear', 'Write it as notes or degrees', 'Play it in three keys'],
         warm: 'Interval ear training: five minutes.',
-        learn: [
-          'Transcribing is the fastest way to build vocabulary. Choose a short phrase (two bars) from a recording you love. Slow it down in playback software, sing it, then find the first note and work out the rest by ear.',
-          'Write it as scale degrees so you can move it to any key. Play it in C, F and B♭. Then change a note, the rhythm or the ending until it becomes yours.',
-          'Use the notes box on this page to log what you transcribe and what you learned.'
+        why: 'Transcribing is the fastest way to build vocabulary. Copying a phrase from a record teaches you the notes, the rhythm and the feel at once.',
+        chunks: [
+          { t: 'Pick a short phrase', d: 'Choose two bars from a recording you love.', eg: 'A two-bar ending from a solo you can already hum.' },
+          { t: 'Slow, sing, find', d: 'Slow it down in playback software, sing it, find the first note, then work out the rest by ear.', eg: 'Loop the phrase at half speed until you can sing it in tune.' },
+          { t: 'Write it as degrees', d: 'Write the notes as scale degrees so you can move the phrase to any key.', eg: '3 5 ♭7 9 over a dominant chord.' },
+          { t: 'Make it yours', d: 'Play it in C, F and B♭. Then change a note, the rhythm or the ending.', eg: 'Keep the rhythm, change the last note to the root.' }
         ],
+        more: {
+          example: 'Use the notes box on this page to log each phrase you transcribe, the record it came from and what you learned.',
+          mistakes: ['Choosing a phrase that is too long or fast. Fix: two bars, slowed down, is enough.']
+        },
         ex: [],
         check: ['I transcribed a phrase', 'I can play it in three keys', 'I used one idea in my own solo'],
         links: { ear: 'echo' }
