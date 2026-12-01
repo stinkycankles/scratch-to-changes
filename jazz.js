@@ -227,7 +227,7 @@ window.PP = window.PP || {};
       staffBox.innerHTML = '';
       staff = null;
       if (!chart.length) return;
-      staff = PP.notation.render(PP.notation.chordEvents(chart), { label: 'Chord tones for each bar of ' + (t.title || 'the lead sheet') });
+      staff = PP.score(PP.notation.chordEvents(chart), { label: 'Chord tones for each bar of ' + (t.title || 'the lead sheet') });
       staffBox.appendChild(staff.el);
     }
     function updateRn(i, cell) {

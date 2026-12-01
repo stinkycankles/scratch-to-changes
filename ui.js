@@ -575,7 +575,7 @@ window.PP = window.PP || {};
         const b = bassMidi(c.sym);
         return { names: [withOct(M.parseChord(c.sym).root, b)].concat(c.v.names.map(function (n, j) { return withOct(n, c.v.midis[j]); })), beats: 4, label: M.prettySym(c.sym) };
       });
-      staff = PP.notation.render(evs, { clef: 'grand', key: kind === 'minor' ? key + 'm' : key, label: 'Notation: ' + data.map(function (c) { return c.sym; }).join(', ') + ', bass root plus voicing' });
+      staff = PP.score(evs, { clef: 'grand', key: kind === 'minor' ? key + 'm' : key, label: 'Notation: ' + data.map(function (c) { return c.sym; }).join(', ') + ', bass root plus voicing' });
       staffBox.innerHTML = '';
       staffBox.appendChild(staff.el);
     }

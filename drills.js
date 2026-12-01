@@ -154,7 +154,7 @@
       const staves = [];
       el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Hear and see it' }),
         h('div', { class: 'exlist' }, d.play.map(function (p, i) {
-          const staff = PP.notation.render(p.seq, { meter: p.meter, label: 'Notation: ' + p.label });
+          const staff = PP.score(p.seq, { meter: p.meter, label: 'Notation: ' + p.label });
           staves.push(staff);
           return h('div', { class: 'ex has-staff' },
             h('div', { class: 'ex-head' }, h('h3', { text: p.label }),

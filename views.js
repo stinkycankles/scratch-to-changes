@@ -348,7 +348,7 @@ window.PP = window.PP || {};
       h('div', { class: 'controls' }, mBtn, h('div', { class: 'field' }, h('label', { for: 'lesson-bpm', text: 'Metronome' }), bIn), bLab),
       l.ex.length ? h('div', { class: 'exlist' }, l.ex.map(function (ex, i) {
         // staves collects every exercise's staff so a new "Hear it" clears the old highlight.
-        const staff = ex.play ? PP.notation.render(ex.play, { meter: ex.meter, label: 'Notation for exercise ' + (i + 1) + ', ' + ex.t }) : null;
+        const staff = ex.play ? PP.score(ex.play, { meter: ex.meter, label: 'Notation for exercise ' + (i + 1) + ', ' + ex.t }) : null;
         if (staff) staves.push(staff);
         return h('div', { class: 'ex' + (staff ? ' has-staff' : '') },
           h('div', { class: 'ex-head' },

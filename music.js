@@ -279,3 +279,83 @@ window.PP = window.PP || {};
     voicing: voicing, bestVoicing: bestVoicing, scaleFor: scaleFor
   };
 })(window.PP);
+
+// ---------- guitar: standard tuning, positions, and the guitar parts of the play string ----------
+// Strings are numbered like guitar players do: 1 = high E (E4), 6 = low E (E2).
+// Play-string additions (piano strings are unchanged):
+//   "C4@5"  C4 on string 5          "5/3"  string 5, fret 3 (the note is worked out)
+//   a technique letter after a note: h hammer-on, p pull-off, s slide (into the next note),
+//   b bend (full), bh half bend, r release, v vibrato.   "5/5h+4/7" is fine in chords.
+//   Event flags after the notes: "!pm" palm mute, "!lr" let ring, "!st" strum, "!ar" arpeggio.
+//   e.g. "6/0!pm:0.5 5/2h:0.5 5/4:1~ 3/2b!lr:2"
+(function (PP) {
+  const M = PP.music;
+  const TUNING = [64, 59, 55, 50, 45, 40];          // open strings 1..6 as MIDI
+  const FRETS = 22;
+  const TECH = /^(bh|[hpsbrv])$/;
+  function openOf(s) { return TUNING[s - 1]; }
+  function at(s, f) { return openOf(s) + f; }
+  // One note of a guitar-aware token. Returns {name, midi, string, fret, tech} or null.
+  function part(str) {
+    const m = /^(?:([A-G](?:#{1,2}|b{1,2})?-?\d)(?:@([1-6]))?|([1-6])\/(\d{1,2}))(bh|[hpsbrv])?$/.exec(str);
+    if (!m) return null;
+    let midi, name, s = null, f = null;
+    if (m[1]) {
+      const p = M.parseName(m[1]);
+      if (!p) return null;
+      midi = p.midi; name = m[1];
+      if (m[2]) { s = +m[2]; f = midi - openOf(s); if (f < 0 || f > 24) return null; }
+    } else {
+      s = +m[3]; f = +m[4];
+      if (f > 24) return null;
+      midi = at(s, f); name = M.midiName(midi);
+    }
+    return { name: name, midi: midi, string: s, fret: f, tech: m[5] || '' };
+  }
+  // A whole token: "5/3+4/2!pm:2~" -> {parts, flags, beats, tie, rest}
+  function token(tok) {
+    const tie = tok.indexOf('~') >= 0;
+    const bits = tok.replace(/~/g, '').split(':');
+    const beats = bits[1] ? parseFloat(bits[1]) : 1;
+    const head = bits[0].split('!');
+    const flags = head.slice(1).filter(Boolean);
+    if (head[0] === '_') return { parts: [], flags: flags, beats: beats, tie: tie, rest: true };
+    return { parts: head[0].split('+').map(part).filter(Boolean), flags: flags, beats: beats, tie: tie, rest: false };
+  }
+  // All the places a pitch can be played, lowest fret first.
+  function positions(midi, maxFret) {
+    const out = [];
+    for (let s = 1; s <= 6; s++) { const f = midi - openOf(s); if (f >= 0 && f <= (maxFret || FRETS)) out.push({ string: s, fret: f }); }
+    return out.sort(function (a, b) { return a.fret - b.fret; });
+  }
+  // Give every note without a string a string and fret near the hand position (hand = fret).
+  // Notes keep any string already chosen. Notes that cannot be played stay without a string.
+  function place(parts, hand) {
+    hand = hand === undefined ? 0 : hand;
+    const used = {};
+    parts.forEach(function (p) { if (p.string) used[p.string] = true; });
+    parts.slice().sort(function (a, b) { return b.midi - a.midi; }).forEach(function (p) {
+      if (p.string) return;
+      let best = null, cost = Infinity;
+      positions(p.midi).forEach(function (q) {
+        if (used[q.string]) return;
+        const c = q.fret === 0 ? Math.max(0, hand - 3) * 0.5 : Math.abs(q.fret - (hand || q.fret)) + (q.fret > 12 ? 2 : 0);
+        if (c < cost) { cost = c; best = q; }
+      });
+      if (best) { p.string = best.string; p.fret = best.fret; used[best.string] = true; }
+    });
+    return parts;
+  }
+  // A full sequence placed for tab: [{parts, flags, beats, tie, rest}], hand position follows the notes.
+  function tabEvents(seq) {
+    let hand = 0;
+    return String(seq).trim().split(/\s+/).filter(Boolean).map(function (tok) {
+      const e = token(tok);
+      place(e.parts, hand);
+      const fr = e.parts.filter(function (p) { return p.fret > 0; }).map(function (p) { return p.fret; });
+      if (fr.length) hand = Math.round(fr.reduce(function (a, b) { return a + b; }, 0) / fr.length);
+      return e;
+    });
+  }
+  M.gtr = { TUNING: TUNING, FRETS: FRETS, TECH: TECH, at: at, openOf: openOf, part: part, token: token, positions: positions, place: place, tabEvents: tabEvents };
+})(window.PP);

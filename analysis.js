@@ -417,7 +417,7 @@
         })));
       }
       if (cur.seq) {
-        const staff = PP.notation.render(cur.seq, { label: 'Notation: the chord to name' });
+        const staff = PP.score(cur.seq, { label: 'Notation: the chord to name' });
         area.appendChild(staff.el);
       }
       if (cur.midis) {

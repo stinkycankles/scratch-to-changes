@@ -129,11 +129,16 @@ window.PP = window.PP || {};
       const tie = tok.indexOf('~') >= 0;
       const parts = tok.replace(/~/g, '').split(':');
       const beats = parts[1] ? parseFloat(parts[1]) : 1;
-      const midis = parts[0] === '_' ? [] : parts[0].split('+').map(function (n) {
+      const head = parts[0].split('!');
+      const midis = head[0] === '_' ? [] : head[0].split('+').map(function (n) {
         const p = M.parseName(n);
-        return p ? p.midi : null;
+        if (p) return p.midi;
+        const g = M.gtr && M.gtr.part(n);   // guitar "5/3", "C4@5", "5/5h"
+        return g ? g.midi : null;
       }).filter(function (x) { return x !== null; });
-      return { midis: midis, beats: beats, tie: tie };
+      const out = { midis: midis, beats: beats, tie: tie };
+      if (head.length > 1) out.flags = head.slice(1).filter(Boolean);
+      return out;
     });
   }
 

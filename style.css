@@ -242,6 +242,25 @@ input[type="number"] { width: 84px; }
 .notation .ev.on .stem, .notation .ev.on .flag, .notation .ev.on .led { stroke: var(--accent); }
 .notation .beam, .notation .tie { fill: var(--ink); stroke: none; }
 .notation .ev.on .beam, .notation .ev.on .tie { fill: var(--accent); }
+.notation .oct8 { fill: var(--ink); font: 600 10px var(--body); }
+/* ---- guitar tab (tab.js) ---- */
+.tab { display: block; max-width: 100%; height: auto; }
+.tab .tl { stroke: var(--muted); stroke-width: 1; }
+.tab .tb { stroke: var(--ink); stroke-width: 1; }
+.tab .tb.end { stroke-width: 3; }
+.tab .tabsign { fill: var(--ink); font: 700 13px var(--body); }
+.tab .fr { fill: var(--ink); font: 600 12px var(--body); stroke: var(--paper); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+.tab .tt { fill: var(--muted); font: 500 10px var(--body); }
+.tab .lab { fill: var(--brass); font: 500 13px var(--body); }
+.tab .arc { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.tab .head { fill: var(--ink); }
+.tab .dash { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.tab .tk { stroke: var(--muted); stroke-width: 1; }
+.tab .ev.on .fr, .tab .ev.on .lab { fill: var(--accent); }
+.tab .ev.on .arc { stroke: var(--accent); }
+.score-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 8px; }
+.score-note { margin: 0; color: var(--muted); font-size: 13px; }
+.score > .notation-wrap + .notation-wrap { margin-top: 10px; }
 .sheet-staff { margin: 14px 0 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
 .sheet-staff:empty { display: none; }
 

@@ -43,13 +43,21 @@
       const tie = tok.indexOf('~') >= 0;
       const parts = tok.replace(/~/g, '').split(':');
       const beats = parts[1] ? parseFloat(parts[1]) : 1;
-      return { names: parts[0] === '_' ? [] : parts[0].split('+'), beats: beats, tie: tie };
+      const head = parts[0].split('!')[0];
+      // Guitar parts ("5/3", "C4@5", "5/5h") become plain note names here; tab.js draws the rest.
+      return { names: head === '_' ? [] : head.split('+').map(function (n) {
+        if (M.parseName(n)) return n;
+        const g = M.gtr && M.gtr.part(n);
+        return g ? g.name : n;
+      }), beats: beats, tie: tie };
     });
   }
-  function noteOf(name) {
+  // shift: octaves to write the note above its sound (1 for guitar).
+  function noteOf(name, shift) {
     const p = M.parseName(name);
     if (!p || p.oct === null) return null;
-    return { li: p.li, acc: p.acc, oct: p.oct, d: p.oct * 7 + p.li, midi: p.midi, key: p.letter + p.oct };
+    const o = p.oct + (shift || 0);
+    return { li: p.li, acc: p.acc, oct: o, d: o * 7 + p.li, midi: p.midi + 12 * (shift || 0), key: p.letter + o };
   }
   function keyCount(k) {
     if (typeof k === 'number') return Math.max(-7, Math.min(7, Math.round(k)));
@@ -108,7 +116,7 @@
     const ksW = ks ? Math.abs(ks) * 9 + 6 : 0;
 
     const evs = (typeof input === 'string' ? fromSeq(input) : input).map(function (e) {
-      return { notes: e.names.map(noteOf).filter(Boolean), beats: e.beats || 1, label: e.label || '', tie: !!e.tie };
+      return { notes: e.names.map(function (n) { return noteOf(n, opts.octave); }).filter(Boolean), beats: e.beats || 1, label: e.label || '', tie: !!e.tie };
     });
     // Swung eighths (2/3 + 1/3 of a beat) are written as plain eighths under a "Swing" marking,
     // the way lead sheets show them, instead of a "3" over every note.
@@ -269,6 +277,8 @@
         for (let k = 0; k < 5; k++) g0.appendChild(el('line', { x1: 4, y1: top + k * 2 * STEP, x2: right, y2: top + k * 2 * STEP, class: 'sl' }));
         const bottom = top + STAFF_H;
         g0.appendChild(el('text', { x: 8, y: c === 'treble' ? bottom + 3.5 : top + 28.5, class: 'clef' }, c === 'treble' ? '𝄞' : '𝄢'));
+        // Guitar: a small 8 under the clef says it sounds an octave lower than written.
+        if (c === 'treble' && opts.octave === 1) g0.appendChild(el('text', { x: 18, y: bottom + 17, class: 'oct8', 'text-anchor': 'middle' }, '8'));
         if (si === 0 && s === 0 && swing) g0.appendChild(el('text', { x: 6, y: top - 12, class: 'trip swing' }, 'Swing'));
         // Key signature, on every system.
         const shift = c === 'treble' ? 0 : -14, b = bottomOf(s);
