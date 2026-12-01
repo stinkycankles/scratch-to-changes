@@ -83,6 +83,7 @@ Total: 84 drills, tests in tests/drills.test.mjs pass.
 Step 11 is done. Next: step 12.
 
 ## Last completed
+Step 11c deployed 2026-12-01 at the user's request with wrangler: 32 files, version 358e00d9; the live sw.js is v2 and the fonts are served.
 Step 11c: the user chose to download the fonts. 4 Latin woff2 files from fonts.gstatic.com (152 KB; Bricolage Grotesque and IBM Plex Sans are variable, one file each; Plex Mono 400 and 500) in fonts/, with @font-face at the top of style.css and the same unicode-range Google uses. Google Fonts links removed from index.html. sw.js VERSION v2 with the fonts precached; tests/pwa.test.mjs checks fonts/ is precached and no Google Fonts URL remains. Headless Chrome: 18 routes at 390px, no errors, 32 files cached, fonts load offline, zero Google requests.
 Step 11 (except 11c): manifest.webmanifest and icons/ (192, 512, maskable 512, apple-touch 180, drawn by a local Node PNG encoder); sw.js (cache stc-v1, every app file precached, cache-first, old caches deleted on activate, waits for the user before skipWaiting); pwa.js (PP.pwa: registers on https/localhost, "Update available" prompt with Reload/Later, offline notice, one-time install hint for iOS and Chromium, storage.persist() after the first completed lesson or logged practice); iOS/Android meta tags and safe-area padding; Home and Settings show "Saved on this device" when persisted, Settings reminds to Export and adds phone tips (tap for sound, iPhone ringer switch). tests/pwa.test.mjs checks the precache list against index.html and the folder and keeps PROGRESS.md out. Headless Chrome check: 18 routes at 390px, no JS errors, no overflow, 28 files cached, reload while offline works. Until 11c, offline falls back to the system fonts in the CSS stacks (the SW skips cross-origin font requests).
 Step 10b: kept the sync-code backend (user's option 1). Fixed a race in sync.js pull(): an edit made while the GET was in flight was overwritten by the server copy; now it merges when editTick changed and replaces only when nothing was edited. Sync panel opens when sync is on. README points to Settings. Browser-tested on the dev server (port 8788): create, join with merge, auto upload after edit (~4 s), 409 conflict merge, pull of a remote un-mark, edit during a slow GET kept, offline message and recovery, Delete server copy (two clicks, local progress kept), Turn off (server copy kept), every route at 390px with no errors.
@@ -107,7 +108,7 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 - Mic answers use the steadied `fr.stable` note (not raw `midi`); play-along uses `PP.mic.Follower` and highlights staff notes as they are matched.
 - Notation: keep extending our own SVG engraver (no VexFlow), since the user prefers that and round 1 already has notation.js.
 - PROGRESS.md is not an app file and must never go in a service worker precache list.
-- Hosting: Cloudflare Pages, direct upload by the user (no git remote). Upload only the app files (root .html/.css/.js, manifest.webmanifest, icons/, fonts/), never the whole repo, which would publish .git, notes and sync-server/.wrangler. The sync Worker allows any origin, so the hosted site syncs with no Worker change.
+- Hosting: an assets-only Cloudflare Worker named scratches-to-changes at https://scratches-to-changes.jacewong12.workers.dev (first uploaded by the user from the dashboard; no git remote). Upload only the app files (root .html/.css/.js, manifest.webmanifest, icons/, fonts/), never the whole repo, which would publish .git, notes and sync-server/.wrangler. The sync Worker allows any origin, so the hosted site syncs with no Worker change.
 
 ## Open questions for me
 - None.
@@ -123,6 +124,6 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 
 ## Next actions
 Step 12. PROGRESS.md never goes in the precache list.
-To release an update: bump VERSION in sw.js, run the copy command below, then upload the stc-upload folder to the Cloudflare Pages project as a new deployment.
+To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
 Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d; Copy-Item icons,fonts $d -Recurse
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
