@@ -157,3 +157,11 @@ dialog.sheet::backdrop { background: rgba(0, 0, 0, .4); }
 .fb-num.dot { color: var(--text-primary); font-weight: 600; }
 .fb-prompt { font-size: 1.25rem; font-weight: 600; margin: var(--s3) 0 0; }
 @media (prefers-reduced-motion: no-preference) { .fb-mark { transition: background-color 0.12s ease; } }
+
+/* Mic panel */
+.mic-panel { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: 480px; }
+.mic-panel .mic-why { margin: 0; color: var(--text-muted); }
+.mic-live { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.mic-meter { max-width: 320px; }
+.mic-device-row { display: flex; align-items: center; gap: 8px; }
+.mic-device { min-height: 44px; }

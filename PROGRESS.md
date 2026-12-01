@@ -20,12 +20,14 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] A5 verify, commit
   - [x] B6 guitar course in data-guitar-lessons.js (PP.GSTAGES, ids g<stage>.<n>), one stage per commit: [x]1 fretboard map + tab + notation [x]2 open chords [x]3 barre [x]4 scales+rhythm [x]5 CAGED+positions [x]6 triads/arpeggios/7ths [x]7 drop2/3, ii-V-I, comping [x]8 improv, chord-melody, own tune
   - [x] B7 guitar drills (65 in data-guitar-drills*.js, runner uses fretboard)  [x] B8 guitar jazz lab (jazz-gtr.js, jazzKb adapter, sw v41)  [x] B9 theory fretboard examples (widgetKb in ui.js, sw v42)  [x] finish: sweep, docs
-- [ ] Phase 4: microphone and recording
+- [~] Phase 4: microphone and recording (prompt: phase4.md; mic.js, recorder.js already existed from Round 2, so each step is a gap-fill)
+  - [x] 1 mic.js: remembered permission/device (pref.mic), device choice + fallback, mic-panel.js (PP.micPanel), sw v43
+  - [ ] 2 pitch.js  [ ] 3 use in app  [ ] 4 recorder audit  [ ] 5 help page  [ ] finish sweep + docs
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 4: microphone and recording (guitar side included). Phase 3 is done.
+Phase 4 step 2: pitch.js (per-instrument range, guitar written note, chroma chords, Node tests, accuracy notes).
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.
@@ -41,5 +43,5 @@ Phase 4: microphone and recording (guitar side included). Phase 3 is done.
 
 ## Known issues
 - Adding an app file: add to FILES in sw.js and bump VERSION (tests/pwa.test.mjs enforces).
-- Never commit the user's untracked files: .ignore, final-prompt.md, phase1.md, phase2.md, phase3.md, "ui redesign prompt.md", ui-reference/, ui-reference.zip, ui_rework_*.html, ui-check/type/.
+- Never commit the user's untracked files: .ignore, final-prompt.md, phase1.md, phase2.md, phase3.md, phase4.md, "ui redesign prompt.md", ui-reference/, ui-reference.zip, ui_rework_*.html, ui-check/type/.
 - Run tests with `node --test tests/*.test.mjs` (glob form).

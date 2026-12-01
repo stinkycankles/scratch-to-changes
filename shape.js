@@ -21,6 +21,7 @@
       d = { v: 2, pref: d.pref, inst: { piano: piano } };
     }
     if (!isObj(d.pref)) d.pref = {};
+    if ('mic' in d.pref && !isObj(d.pref.mic)) d.pref.mic = {};
     if ('score' in d.pref && !isObj(d.pref.score)) d.pref.score = {};
     INSTRUMENTS.forEach(function (i) { d.inst[i] = blank(d.inst[i]); });
     d.v = 2;

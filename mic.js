@@ -282,6 +282,26 @@
   const subs = [], watchers = [];
   function set(s, msg) { state = s; error = msg || ''; watchers.forEach(function (f) { try { f(state, error); } catch (e) {} }); }
 
+  // What the app remembers about the mic: whether it was allowed or blocked, and the chosen input. Lives in pref.mic.
+  function memory() { const p = PP.store && PP.store.s && PP.store.s.pref; return (p && p.mic && typeof p.mic === 'object') ? p.mic : {}; }
+  function remember(patch) {
+    try {
+      const p = PP.store.s.pref;
+      if (!p.mic || typeof p.mic !== 'object') p.mic = {};
+      let changed = false;
+      Object.keys(patch).forEach(function (k) { if (p.mic[k] !== patch[k]) { p.mic[k] = patch[k]; changed = true; } });
+      if (changed) PP.store.save();
+    } catch (e) {}
+  }
+  // Inputs the browser lists. Names appear only after the mic has been allowed once.
+  function devices() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return Promise.resolve([]);
+    return navigator.mediaDevices.enumerateDevices().then(function (l) {
+      return l.filter(function (d) { return d.kind === 'audioinput'; }).map(function (d, i) { return { id: d.deviceId, label: d.label || 'Microphone ' + (i + 1) }; });
+    }).catch(function () { return []; });
+  }
+  let lastLevel = 0;
+
   function loop() {
     raf = requestAnimationFrame(loop);
     const ctx = PP.audio.ensure();
@@ -296,6 +316,7 @@
     const stable = muted ? (steady.reset(), null) : steady.feed(n ? n.midi : null);
     let ch = null;
     if (chromaUsers > 0 && !muted && level > 0.01) { an.getFloatFrequencyData(fbuf); ch = chroma(fbuf, ctx.sampleRate, an.fftSize); }
+    lastLevel = level;
     const frame = { t: t, level: level, freq: p ? p.freq : null, clarity: p ? p.clarity : 0, midi: n ? n.midi : null, cents: n ? n.cents : 0, stable: stable, chroma: ch, muted: muted };
     subs.slice().forEach(function (f) { try { f(frame); } catch (e) { console.error(e); } });
   }
@@ -315,7 +336,17 @@
     const ctx = PP.audio.ensure();
     if (ctx && ctx.state === 'suspended') ctx.resume();
     set('asking');
-    starting = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+    const dev = memory().device;
+    function ask(exact) {
+      const audio = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+      if (exact) audio.deviceId = { exact: exact };
+      return navigator.mediaDevices.getUserMedia({ audio: audio });
+    }
+    starting = (dev ? ask(dev).catch(function (e) {
+      // The remembered input is unplugged: fall back to the default one.
+      if (e && (e.name === 'OverconstrainedError' || e.name === 'NotFoundError')) { remember({ device: '' }); return ask(); }
+      throw e;
+    }) : ask())
       .then(function (s) {
         stream = s;
         src = ctx.createMediaStreamSource(s);
@@ -323,11 +354,13 @@
         buf = new Float32Array(an.fftSize); fbuf = new Float32Array(an.frequencyBinCount);
         steady.reset();
         src.connect(an); // not connected to the speakers, and never to a recorder
+        remember({ perm: 'granted' });
         set('on'); loop();
         return true;
       })
       .catch(function (e) {
         const denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+        if (denied) remember({ perm: 'denied' });
         set('error', denied ? 'Microphone access was blocked. You can keep using the keyboard, or allow the mic in your browser settings and try again.'
           : e && e.name === 'NotFoundError' ? 'No microphone found. You can keep using the keyboard.' : 'Could not start the microphone. You can keep using the keyboard.');
         return false;
@@ -340,7 +373,14 @@
     if (src) { try { src.disconnect(); } catch (e) {} }
     if (stream) stream.getTracks().forEach(function (tr) { tr.stop(); });
     stream = src = an = buf = fbuf = null; steady.reset();
+    lastLevel = 0;
     if (state !== 'off') set('off');
+  }
+  // Choose another input. If the mic is on it restarts on the new one.
+  function setDevice(id) {
+    remember({ device: id || '' });
+    if (state !== 'on') return Promise.resolve(true);
+    stop(); return start();
   }
 
   // A small "Listen to me" toggle with a listening indicator. onFrame gets every analysed frame.
@@ -439,6 +479,8 @@
     // Ignore the mic for a while, so the app's own sound is not taken for the player's.
     mute: function (seconds) { const ctx = PP.audio.ensure(); if (ctx) muteUntil = Math.max(muteUntil, ctx.currentTime + seconds); },
     get state() { return state; },
+    get level() { return lastLevel; },
+    memory: memory, devices: devices, setDevice: setDevice, subscribe: function (f) { subs.push(f); return function () { const i = subs.indexOf(f); if (i >= 0) subs.splice(i, 1); if (!subs.length) stop(); }; },
     ACCURACY: ACCURACY,
     PRIVACY: 'The mic is analysed live in this browser and thrown away. Nothing is recorded, stored or uploaded.'
   });
