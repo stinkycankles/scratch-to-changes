@@ -95,7 +95,8 @@
   function runner(el, d, cleanup) {
     const t = d.targets || {};
     let bpm = t.start || 70;
-    const kb = PP.Keyboard({ lo: 36, hi: 84 });
+    const isG = PP.shell && PP.shell.instrument() === 'guitar' && PP.fretKb;
+    const kb = isG ? PP.fretKb() : PP.Keyboard({ lo: 36, hi: 84 });
 
     el.appendChild(h('header', { class: 'page-head' },
       h('a', { class: 'crumb', href: '#drills', text: 'Drills' }),

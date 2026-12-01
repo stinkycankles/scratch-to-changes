@@ -84,8 +84,7 @@ window.PP = window.PP || {};
     // Drills for today: one or two from the skills practised least (PP.drills.forToday).
     const picks = !PP.drills ? [] : PP.drills.forToday(2);
     el.appendChild(h('section', { class: 'card today-drills' }, h('p', { class: 'card-cap', text: 'Drills for today' }),
-      guitar && !(PP.drills && PP.drills.forToday(1).length) ? h('p', { class: 'caption', text: 'Guitar drills are coming soon.' })
-        : picks.length ? [h('p', { class: 'caption', text: 'From the skills you have practised least.' }),
+      picks.length ? [h('p', { class: 'caption', text: 'From the skills you have practised least.' }),
           h('div', { class: 'cards' }, picks.map(PP.drills.card)),
           h('div', { class: 'controls' }, h('a', { class: 'btn', href: '#drills', text: 'All drills' }))]
           : h('p', { class: 'caption' }, 'Pick any drill from ', h('a', { href: '#drills', text: 'the drill library' }), '.')));
@@ -304,6 +303,8 @@ window.PP = window.PP || {};
         fb.setMarks(marks); clearTimeout(t); t = setTimeout(fb.clear, ms);
       } };
   }
+
+  PP.fretKb = fretKb;
 
   function lessonView(el, id) {
     const l = lessonById(id);
