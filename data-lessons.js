@@ -12,7 +12,7 @@ PP.STAGES = [
         learn: [
           'The keyboard repeats seven letter names: A B C D E F G. Black keys come in groups of two and three. C is the white key just left of every group of two black keys. F is just left of every group of three.',
           'Right is higher, left is lower. The C nearest the centre of the keyboard is middle C, written C4. The next C up is C5, and the same letter again is always one octave away.',
-          'Each black key is named from its white neighbour. Sharp (♯) means the black key to the right, flat (♭) the black key to the left. One black key has two names, such as C♯ and D♭. That is called an enharmonic pair.'
+          'Each black key is named from its white neighbour. Sharp (♯) means the black key to the right, flat (♭) the black key to the left. So every black key has two names: the key between C and D is both C♯ and D♭. Two names for the same key are called an enharmonic pair.'
         ],
         ex: [
           { t: 'Find every C', d: 'Press each C from the lowest to the highest on your instrument and say its name. Count how many octaves you have.', play: 'C3 C4 C5', bpm: 70 },
@@ -139,11 +139,11 @@ PP.STAGES = [
         learn: [
           'The melody of Ode to Joy (Beethoven, public domain) fits C position almost entirely. It is a perfect first piece.',
           'Method: split into two-bar chunks, practise each hand alone, then hands together at half speed. Loop any bar that fails. Join the chunks last.',
-          'Add the left hand on beat 1 of each bar: a C chord for the first two bars, G for the next, then back to C. Stay quiet in the left hand so the melody sings.'
+          'Add the left hand on beat 1 of each bar: a C chord under the first three bars (bar 3 is C C D E, all C-chord notes or steps between them), then G under bar 4 (E D D), where the phrase pauses on D. Stay quiet in the left hand so the melody sings.'
         ],
         ex: [
           { t: 'Melody (right hand)', d: 'First phrase, then the second. Watch the dotted rhythm near the end.', play: 'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:0.5 D4:2', bpm: 100 },
-          { t: 'Left-hand chords', d: 'Hold each chord for a bar of four beats.', play: 'C3+E3+G3:4 C3+E3+G3:4 B2+D3+G3:4 C3+E3+G3:4', bpm: 100 }
+          { t: 'Left-hand chords', d: 'Hold each chord for a bar of four beats: C, C, C, then G under the last bar.', play: 'C3+E3+G3:4 C3+E3+G3:4 C3+E3+G3:4 B2+D3+G3:4', bpm: 100 }
         ],
         check: ['I can play the melody without stopping', 'I can add the left-hand chords', 'Both hands together at half tempo'],
         links: { theory: 'rhythm' }
@@ -283,7 +283,7 @@ PP.STAGES = [
         learn: [
           'Dynamics are the weight of the arm, not a faster finger. Practise a C major scale getting louder going up and softer coming down.',
           'Legato means connected, staccato means short. Play a scale legato, then staccato, then one hand of each.',
-          'For legato pedal, press the pedal just after you play the chord, then lift and press again exactly when the chord changes. The pedal should never blur two chords together.'
+          'For legato pedal, lift the pedal at the same moment you play the new chord, then press it down again just after the chord sounds. Lifting clears the old chord; pressing a fraction late catches the new one, so the sound joins up without two chords blurring together.'
         ],
         ex: [
           { t: 'Crescendo and diminuendo', d: 'Listen: soft to loud on the way up.', play: 'C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4', bpm: 140 },
@@ -298,11 +298,11 @@ PP.STAGES = [
         warm: 'I–IV–V–I in C, G and F.',
         learn: [
           'A lead sheet gives you the melody and chord symbols but not the left hand. You decide how to play the chords. Letters name the root; "m" means minor; "7" adds a flat seventh; "maj7" adds a major seventh.',
-          'Four patterns to learn: block chords, broken chords, Alberti and the ballad arpeggio (root, fifth, root, third, fifth, third). Choose by tempo and mood.',
+          'Four patterns to learn: block chords, broken chords, Alberti and the ballad arpeggio (root, 5th, octave, 3rd, 5th, 3rd, octave, 5th: up through the chord and back down). Choose by tempo and mood.',
           'Chord symbols are the bridge to jazz. In Stage 5 they get a fourth note.'
         ],
         ex: [
-          { t: 'Ballad arpeggio', d: 'Root, fifth, octave, third, fifth, third.', play: 'C3 G3 C4 E4 G4 E4 C4 G3', bpm: 110 },
+          { t: 'Ballad arpeggio', d: 'Root, 5th, octave, 3rd, 5th, 3rd, octave, 5th: eight even notes, up and back down.', play: 'C3 G3 C4 E4 G4 E4 C4 G3', bpm: 110 },
           { t: 'Pop pattern', d: 'Hold the root, play chords on the off-beats.', play: 'C3 _:0.5 E3+G3:0.5 _ E3+G3 C3 _:0.5 E3+G3:0.5 _ E3+G3', bpm: 100 }
         ],
         check: ['I can read letter chord symbols', 'I can play four accompaniment patterns', 'I can play a chord chart in time'],
@@ -315,7 +315,7 @@ PP.STAGES = [
         learn: [
           'The practice method: listen to the piece, mark the sections, then work two bars at a time. Hands alone first. Slow tempo with the metronome. Loop only the hard bars. Raise the tempo in small steps (about 4 bpm) and only after three clean repetitions.',
           'Record yourself once a week. The recording hears what you cannot hear while playing. It also shows progress.',
-          'Repertoire ideas that are in the public domain: Bach’s Minuet in G (from the Notebook for Anna Magdalena Bach), Satie’s Gymnopédie No. 1 and simplified Chopin preludes. Choose pieces where you can play 80% at tempo.'
+          'Repertoire ideas that are in the public domain: the Minuet in G by Christian Petzold (long credited to Bach because it appears in the Notebook for Anna Magdalena Bach), Satie’s Gymnopédie No. 1 and simplified Chopin preludes. Choose pieces where you can play 80% at tempo.'
         ],
         ex: [],
         check: ['I have a piece I am learning with this method', 'I recorded myself this week', 'I know my slowest bar and how I will fix it'],
@@ -441,12 +441,12 @@ PP.STAGES = [
         goals: ['Play the Charleston rhythm', 'Anticipate chord changes', 'Leave space for a soloist'],
         warm: 'Rhythm lab: Charleston pattern.',
         learn: [
-          'Comping is accompanying a soloist. The classic rhythm is the Charleston: a long chord on beat 1 and a short chord on the "and" of 2. Learn to play it in every ii–V–I.',
+          'Comping is accompanying a soloist. The classic rhythm is the Charleston: a chord on beat 1 held for one and a half beats, then a short chord on the "and" of 2. Learn to play it in every ii–V–I.',
           'Other tools: play a chord an eighth note early (anticipation) before a change; sit out for a bar; play quarter-note stabs for a driving feel. The best comping is sparse and varied.',
           'Listen to the band and react to the soloist, not to a pattern in your head.'
         ],
         ex: [
-          { t: 'Charleston on Cmaj7', d: 'Chord on 1, then the "and" of 2.', play: 'E3+G3+B3+D4:1.5 _:0.5 E3+G3+B3+D4:0.5 _:1.5', bpm: 100 }
+          { t: 'Charleston on Cmaj7', d: 'A chord on beat 1 held for one and a half beats, then a short chord on the "and" of 2. Two bars.', play: 'E3+G3+B3+D4:1.5 E3+G3+B3+D4:0.5 _:2 E3+G3+B3+D4:1.5 E3+G3+B3+D4:0.5 _:2', bpm: 100 }
         ],
         check: ['I can comp the Charleston without losing the beat', 'I can vary the rhythm every few bars', 'I leave space'],
         links: { theory: 'rhythm', jazz: 'band', preset: 'ii-v-i' },
@@ -509,7 +509,7 @@ PP.STAGES = [
         goals: ['Play the C blues scale', 'Solo over a C blues with three notes', 'Use rhythm before pitch'],
         warm: 'Comp the blues in C with shells.',
         learn: [
-          'The blues scale (R ♭3 4 ♭5 5 ♭7) works over the whole blues in C. Start with the minor pentatonic (C E♭ F G B♭), which has no wrong notes.',
+          'The blues scale (R ♭3 4 ♭5 5 ♭7) is the classic sound over a blues in C. Start with the minor pentatonic (C E♭ F G B♭), its five-note core. These scales are not clash-free: E♭ rubs against the E in C7, and over G7 the C and E♭ fight the chord’s B and D. That rub is part of the blues sound when you pass through it, but it sounds like a mistake if you stop on it. The fix is to land on chord tones: end a phrase on C, E or G over C7, on A or E♭ over F7, and on B, D or F over G7.',
           'Limit yourself: use only three notes and make interesting rhythms. Phrase in short ideas with rests in between, like a conversation.',
           'Start the Jazz Lab band on the blues preset and solo with your right hand.'
         ],
@@ -631,8 +631,8 @@ PP.STAGES = [
         goals: ['Use secondary dominants', 'Use the tritone substitution and related ii chords', 'Borrow chords from the parallel minor'],
         warm: 'Play a standard progression, then change one chord.',
         learn: [
-          'A secondary dominant is the V7 of a chord other than I. In C, A7 leads to Dm7 (V7/ii). Insert it before the target: Cmaj7 A7 Dm7 G7. Put a related ii before any dominant: Am7 D7 Dm7 G7 for the ii–V of the next chord.',
-          'The tritone substitution swaps V7 for ♭II7 (D♭7 for G7). Modal interchange borrows chords from the parallel minor, such as ♭VII7 (B♭7) and iv (Fm7).',
+          'A secondary dominant is the V7 of a chord other than I. In C, A7 leads to Dm7 (V7/ii). Insert it before the target: Cmaj7 A7 Dm7 G7. You can also put a related ii in front of any dominant: the m7 chord a fifth above that dominant’s root. A7’s related ii is Em7, so Cmaj7 Em7 A7 Dm7 G7 turns the secondary dominant into its own little ii–V.',
+          'The tritone substitution swaps V7 for ♭II7 (D♭7 for G7). Modal interchange borrows chords from the parallel minor, such as iv (Fm7) and Dm7♭5 in place of Dm7. ♭VII7 (B♭7) is best heard as the backdoor dominant: Fm7 B♭7 Cmaj7 (iv7 ♭VII7 I) resolves to I like a V7 does.',
           'Change one chord per phrase and listen. Keep the changes that you can hear as improvements.'
         ],
         ex: [
