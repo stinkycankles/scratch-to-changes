@@ -1271,6 +1271,40 @@
       link: { href: '#theory-tune-analysis', text: 'Read: analysing a tune' },
       lessonIds: ['8.4', '7.6'],
       quiz: ['roman', 'iiv', 'transpose', 'spell', 'staff', 'ear', 'mode', 'chordscale', 'form']
+    },
+    // ---------- Guitar reading trainers (phase 3 step 2) ----------
+    {
+      id: 'gtr-note-reader', title: 'Staff to fretboard: two minutes a day', level: 'beginner', skill: 'reading', minutes: 3, instrument: 'guitar',
+      instructions: [
+        'Open the note reader. A note appears on the treble staff; guitar music sounds an octave lower than written.',
+        'Tap the fret on the neck, name it with the letter keys, or play it and let the mic hear it.',
+        'Start in open position on the top three strings. Notes you miss come back more often.',
+        'Move up a level when a set is nearly all right: all six strings, then up to fret 5 with sharps and flats, then up to fret 12.'
+      ],
+      check: 'Eighteen of twenty right at your level, each within about three seconds.',
+      link: { href: '#read-notes', text: 'Open the note reader' }
+    },
+    {
+      id: 'gtr-fretboard-notes', title: 'Learn the neck one string at a time', level: 'beginner', skill: 'reading', minutes: 4, instrument: 'guitar',
+      instructions: [
+        'Open the fretboard trainer. It names a note and a string; tap the fret.',
+        'Use landmarks: the open string, the 5th fret (same note as the next open string up, except G to B at the 4th), and the 12th fret.',
+        'Say each note out loud as you play it on your own guitar.',
+        'Level up from frets 0 to 3, to fret 5, to the whole neck up to fret 12, then sharps and flats.'
+      ],
+      check: 'You find any natural note in the first five frets in under two seconds.',
+      link: { href: '#read-fret', text: 'Open the fretboard trainer' }
+    },
+    {
+      id: 'gtr-read-tab', title: 'Read tab and name the notes', level: 'beginner', skill: 'reading', minutes: 3, instrument: 'guitar',
+      instructions: [
+        'Open the tab reader. A fret number on a string appears; name the note.',
+        'Top line is the high E string. Count up from the open string name.',
+        'Play it on your guitar before answering, so the sound and the spot go together.',
+        'Later levels go higher up the neck, then show three-note phrases: name every note in order.'
+      ],
+      check: 'You name single tab notes up to fret 7 at a glance.',
+      link: { href: '#read-tab', text: 'Open the tab reader' }
     }
     // END DRILLS
   ];

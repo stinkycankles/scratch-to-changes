@@ -476,6 +476,7 @@ window.PP = window.PP || {};
       else if (id === 'rhythm') rhythmView(root, cleanup);
       else indexView(root);
     },
+    _lib: { Session: Session, head: head, stats: stats, accText: accText, naturals: naturals, withAccidentals: withAccidentals, rnd: rnd, pick: pick, shuffle: shuffle, LETTERS: LETTERS, indexView: indexView },
     _test: { naturals: naturals, upperOf: upperOf, intervalQuestion: intervalQuestion, chordQuestion: chordQuestion, patternInfo: patternInfo, RH: RH, noteQuestion: noteQuestion }
   };
 })(window.PP);

@@ -284,7 +284,9 @@
         }, 'primary'), count)));
     el.appendChild(h('a', { class: 'card link read-entry', href: '#read' },
       h('h3', { text: 'Reading trainers' }),
-      h('p', { text: 'Name notes on the staff, read intervals and chords, and tap rhythms back. Answers on the keyboard, computer keys or the mic.' })));
+      h('p', { text: PP.shell && PP.shell.instrument && PP.shell.instrument() === 'guitar'
+        ? 'Name notes on the staff and the fretboard, read tab, intervals and chords, and tap rhythms back. Answers on the fretboard, computer keys or the mic.'
+        : 'Name notes on the staff, read intervals and chords, and tap rhythms back. Answers on the keyboard, computer keys or the mic.' })));
     el.appendChild(list);
     paint();
   }
