@@ -16,11 +16,11 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
 - [x] Lesson 1.1 "Back down" exercise, chromatic scale in flats (c1742fb)
 
 ### Round 2: the 12-step "Big update" plan
-- [ ] 1 Drill system
-  - [ ] 1a data-drills.js (PP.DRILLS) schema: id, title, level, skill, minutes, instructions, check, targets, play, band, lessonIds
-  - [ ] 1b drills.js runner: instructions, metronome, play example, timer, bpm stepper, "Log this drill"
-  - [ ] 1c Logging: practice log entry (date, minutes, bpm) + per-drill stats (times, last, best bpm); store migration
-  - [ ] 1d 80+ drills, all levels and skills, beginner technique strong in stages 1-2 (batches of 10, recorded below)
+- [x] 1 Drill system
+  - [x] 1a data-drills.js (PP.DRILLS) schema: id, title, level, skill, minutes, instructions, check, targets, play, band, lessonIds
+  - [x] 1b drills.js runner: instructions, metronome, play example, timer, bpm stepper, "Log this drill"
+  - [x] 1c Logging: practice log entry (date, minutes, bpm) + per-drill stats (times, last, best bpm); store migration
+  - [x] 1d 80+ drills, all levels and skills, beginner technique strong in stages 1-2 (batches of 10, recorded below)
 - [ ] 2 Drills attached to lessons
   - [ ] 2a "Practice" section at the bottom of every lesson
   - [ ] 2b Honest times: reading time and practice time shown separately; lesson 1.1 gets real practice
@@ -67,13 +67,18 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
 Per-step check (every step): headless browser, visit every route, no JS errors, no horizontal overflow at 390px.
 
 ### Drill batches written
-(none yet)
+- Batch 1-4: beginner/intermediate technique, scales, arpeggios, chords, reading, rhythm, intervals (stages 1-4)
+- Batch 5: ear training and touch (stages 2-5)
+- Batch 6: jazz chords, voicings, swing (stages 5-6)
+- Batch 7: improvisation (stage 7)
+- Batch 8: advanced voicings, composition, analysis (stages 6-8)
+Total: 80 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 1a: designing the drill schema and store migration.
+Step 2: Practice section on every lesson.
 
 ## Last completed
-Created PROGRESS.md and added the read-it-first and precache rules to CLAUDE.md.
+Step 1 drill system (80 drills, runner, logging, stats); verified in browser at 390px light and dark.
 
 ## Decisions made
 - Sync uses a sync code and a tiny backend (`sync-server/`), chosen by the user as the simplest option. Only `PP.store` state is synced.

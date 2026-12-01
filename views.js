@@ -346,13 +346,14 @@ window.PP = window.PP || {};
   }
 
   // ---------- router ----------
-  const NAV = [['home', 'Today'], ['path', 'Course'], ['theory', 'Theory'], ['ear', 'Ear training'], ['jazz', 'Jazz Lab'], ['keys', 'Keyboard']];
+  const NAV = [['home', 'Today'], ['path', 'Course'], ['drills', 'Drills'], ['theory', 'Theory'], ['ear', 'Ear training'], ['jazz', 'Jazz Lab'], ['keys', 'Keyboard']];
   function parse() {
     const raw = (location.hash || '#home').slice(1);
     if (raw.indexOf('lesson-') === 0) return { v: 'lesson', id: raw.slice(7).replace('-', '.') };
     if (raw.indexOf('theory-') === 0) return { v: 'theory', id: raw.slice(7) };
     if (raw.indexOf('ear-') === 0) return { v: 'ear', id: raw.slice(4) };
     if (raw.indexOf('jazz-') === 0) return { v: 'jazz', id: raw.slice(5) };
+    if (raw.indexOf('drill-') === 0) return { v: 'drills', id: raw.slice(6) };
     return { v: raw.split('-')[0] || 'home' };
   }
   PP.cleanup = cleanup;
@@ -368,6 +369,7 @@ window.PP = window.PP || {};
     else if (v === 'theory') (r.id ? theoryTopic(el, r.id) : theoryIndex(el));
     else if (v === 'ear') (r.id ? PP.ear.modeView(el, r.id, cleanup) : PP.ear.indexView(el));
     else if (v === 'jazz') PP.jazzLab.view(el, r.id, cleanup);
+    else if (v === 'drills') PP.drills.view(el, r.id, cleanup);
     else if (v === 'keys') keysView(el);
     else homeView(el);
     const active = ['path', 'lesson'].indexOf(v) >= 0 ? 'path' : NAV.some(function (n) { return n[0] === v; }) ? v : 'home';

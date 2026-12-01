@@ -50,6 +50,7 @@ window.PP = window.PP || {};
     function normalize() {
       s.done = s.done || {}; s.checks = s.checks || {}; s.notes = s.notes || {}; s.ear = s.ear || {}; s.log = s.log || {};
       s.tune = s.tune || null; s.pref = s.pref || {};
+      s.drills = s.drills || {}; s.reading = s.reading || {};
     }
     function load() {
       try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { s = {}; }

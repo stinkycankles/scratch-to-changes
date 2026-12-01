@@ -60,6 +60,31 @@
 
     out.tune = local.tune || remote.tune || null;
     out.pref = Object.assign({}, R('pref'), L('pref'));
+    // Per-item practice stats (drills, reading): counts and bests take the max, the latest date wins,
+    // history is the union of both sides (deduped, newest 20 kept).
+    function mergeStats(k) {
+      const res = {}, a0 = L(k), b0 = R(k);
+      Object.keys(Object.assign({}, b0, a0)).forEach(function (id) {
+        const a = isObj(a0[id]) ? a0[id] : null, b = isObj(b0[id]) ? b0[id] : null;
+        if (!a || !b) { res[id] = Object.assign({}, a || b); return; }
+        const m = Object.assign({}, b, a);
+        m.n = Math.max(a.n || 0, b.n || 0);
+        if ('best' in a || 'best' in b) m.best = Math.max(a.best || 0, b.best || 0);
+        m.last = (a.last || '') > (b.last || '') ? a.last : (b.last || a.last);
+        if (Array.isArray(a.hist) || Array.isArray(b.hist)) {
+          const seen = {}, hist = [];
+          (a.hist || []).concat(b.hist || []).forEach(function (e) {
+            const key = JSON.stringify(e); if (!seen[key]) { seen[key] = 1; hist.push(e); }
+          });
+          hist.sort(function (x, y) { return (x.d || '') < (y.d || '') ? -1 : (x.d || '') > (y.d || '') ? 1 : 0; });
+          m.hist = hist.slice(-20);
+        }
+        res[id] = m;
+      });
+      return res;
+    }
+    out.drills = mergeStats('drills');
+    out.reading = mergeStats('reading');
     return out;
   }
 

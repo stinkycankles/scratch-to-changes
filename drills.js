@@ -1,0 +1,267 @@
+/* Drill runner and library.
+   PP.drills.view(el, id, cleanup)  #drills (library) or #drill-<id> (runner)
+   PP.drills.log(id, minutes, bpm)  records a round: practice log minutes + per-drill stats
+   PP.drills.stats(id)              {n, last, best, hist} or null
+   PP.drills.card(d)                a library card (used by lessons and Today)
+   PP.drills.forToday(n)            a short, varied list for the Today page
+   Stats live in PP.store under drills[id] = {n, last, best, hist:[{d, min, bpm}]} (newest 20). */
+(function (PP) {
+  'use strict';
+  const h = PP.h;
+  function S() { return PP.store.s; }
+
+  const SKILL_NAMES = {
+    scales: 'Scales', arpeggios: 'Arpeggios', chords: 'Chords', intervals: 'Intervals', rhythm: 'Rhythm', reading: 'Reading',
+    ear: 'Ear', voicings: 'Voicings', improvisation: 'Improvisation', technique: 'Technique', theory: 'Theory', analysis: 'Analysis'
+  };
+  const LEVEL_NAMES = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
+
+  function stats(id) { return S().drills[id] || null; }
+
+  function log(id, minutes, bpm) {
+    const s = S(), d = PP.today();
+    minutes = Math.max(1, Math.round(minutes || 1));
+    const st = s.drills[id] = s.drills[id] || { n: 0, last: '', best: 0, hist: [] };
+    st.n = (st.n || 0) + 1;
+    st.last = d;
+    if (bpm) st.best = Math.max(st.best || 0, bpm);
+    st.hist = (st.hist || []).concat([{ d: d, min: minutes, bpm: bpm || 0 }]).slice(-20);
+    s.log[d] = (s.log[d] || 0) + minutes;
+    PP.store.save();
+    return st;
+  }
+
+  function ago(dateStr) {
+    if (!dateStr) return 'never';
+    if (dateStr === PP.today()) return 'today';
+    if (dateStr === PP.dayKey(1)) return 'yesterday';
+    const days = Math.round((new Date(PP.today()) - new Date(dateStr)) / 86400000);
+    return days > 0 && days < 60 ? days + ' days ago' : dateStr;
+  }
+
+  function doneLine(id) {
+    const st = stats(id);
+    if (!st || !st.n) return 'Not done yet';
+    return 'Done ' + st.n + (st.n === 1 ? ' time' : ' times') + ' · last ' + ago(st.last) + (st.best ? ' · best ' + st.best + ' bpm' : '');
+  }
+
+  function card(d) {
+    return h('a', { class: 'card link drill-card', href: '#drill-' + d.id },
+      h('div', { class: 'chips' },
+        h('span', { class: 'chip soft', text: LEVEL_NAMES[d.level] || d.level }),
+        h('span', { class: 'chip soft', text: SKILL_NAMES[d.skill] || d.skill }),
+        h('span', { class: 'chip soft', text: d.minutes + ' min' })),
+      h('h3', { text: d.title }),
+      h('p', { class: 'muted small', text: doneLine(d.id) }));
+  }
+
+  // Today's picks: drills from lessons you have finished or are on, least recently done first, one per skill.
+  function forToday(n) {
+    n = n || 3;
+    const s = S(), all = PP.allLessons ? PP.allLessons() : [];
+    let cur = all.filter(function (l) { return !s.done[l.id]; })[0];
+    const reach = {};
+    all.forEach(function (l) { if (s.done[l.id]) reach[l.id] = 1; });
+    if (cur) reach[cur.id] = 1;
+    let pool = PP.DRILLS.filter(function (d) { return (d.lessonIds || []).some(function (id) { return reach[id]; }); });
+    if (pool.length < n) pool = PP.DRILLS.filter(function (d) { return d.level === 'beginner'; });
+    pool = pool.slice().sort(function (a, b) {
+      const la = (stats(a.id) || {}).last || '', lb = (stats(b.id) || {}).last || '';
+      return la < lb ? -1 : la > lb ? 1 : 0;
+    });
+    const out = [], skills = {};
+    pool.forEach(function (d) { if (out.length < n && !skills[d.skill]) { skills[d.skill] = 1; out.push(d); } });
+    pool.forEach(function (d) { if (out.length < n && out.indexOf(d) < 0) out.push(d); });
+    return out;
+  }
+
+  // ---------- runner ----------
+  function runner(el, d, cleanup) {
+    const t = d.targets || {};
+    let bpm = t.start || 70;
+    const kb = PP.Keyboard({ lo: 36, hi: 84 });
+
+    el.appendChild(h('header', { class: 'page-head' },
+      h('a', { class: 'crumb', href: '#drills', text: 'Drills' }),
+      h('h1', { text: d.title }),
+      h('div', { class: 'chips' },
+        h('span', { class: 'chip soft', text: LEVEL_NAMES[d.level] }),
+        h('span', { class: 'chip soft', text: SKILL_NAMES[d.skill] }),
+        h('span', { class: 'chip soft', text: 'About ' + d.minutes + ' min' }))));
+
+    el.appendChild(h('section', { class: 'panel prose' },
+      h('h2', { text: 'How to do it' }),
+      h('ol', {}, d.instructions.map(function (s) { return h('li', { text: s }); })),
+      h('p', {}, h('b', { text: 'You have it when: ' }), d.check),
+      d.link ? h('p', {}, h('a', { class: 'btn', href: d.link.href, text: d.link.text })) : null,
+      t.goal ? h('p', { class: 'muted', text: 'Tempo: start at ' + (t.start || bpm) + ' bpm, aim for ' + t.goal + ' bpm. ' + (t.note || '') }) : (t.note ? h('p', { class: 'muted', text: t.note }) : null)));
+
+    // metronome + bpm stepper
+    const bLab = h('output', { class: 'mono bpm-out', text: bpm + ' bpm', 'aria-live': 'polite' });
+    function setBpm(b) {
+      bpm = Math.max(30, Math.min(240, b));
+      bLab.textContent = bpm + ' bpm';
+      PP.metro.setBpm(bpm);
+      if (PP.band.running) PP.band.setBpm(bpm);
+    }
+    const mBtn = PP.btn('Start metronome', function () {
+      const on = PP.metro.toggle(bpm, (d.play && d.play[0] && d.play[0].meter) || 4);
+      mBtn.textContent = on ? 'Stop metronome' : 'Start metronome';
+    }, 'primary');
+    PP.metro.onStop = function () { mBtn.textContent = 'Start metronome'; };
+    const tools = h('div', { class: 'controls' }, mBtn,
+      h('div', { class: 'stepper', role: 'group', 'aria-label': 'Tempo' },
+        PP.btn('−5', function () { setBpm(bpm - 5); }), bLab, PP.btn('+5', function () { setBpm(bpm + 5); })),
+      t.goal ? PP.btn('Goal tempo', function () { setBpm(t.goal); }) : null);
+
+    let bandBtn = null;
+    if (d.band) {
+      bandBtn = PP.btn('Play with the band', function () {
+        if (PP.band.running) { PP.band.stop(); return; }
+        PP.metro.stop();
+        PP.band.loop = true; PP.band.countIn = true; PP.band.bpm = bpm;
+        PP.band.onStop = function () { bandBtn.textContent = 'Play with the band'; };
+        PP.band.start(d.band.chart);
+        bandBtn.textContent = 'Stop the band';
+      });
+      tools.appendChild(bandBtn);
+      cleanup.push(function () { PP.band.stop(); PP.band.onStop = null; });
+    }
+    el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Tempo' }), tools,
+      d.band ? h('p', { class: 'muted small', text: 'Band chart: ' + d.band.chart.map(function (bar) { return bar.map(PP.music.prettySym).join(' '); }).join(' | ') }) : null));
+
+    // examples with notation
+    if (d.play && d.play.length) {
+      const staves = [];
+      el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Hear and see it' }),
+        h('div', { class: 'exlist' }, d.play.map(function (p, i) {
+          const staff = PP.notation.render(p.seq, { meter: p.meter, label: 'Notation: ' + p.label });
+          staves.push(staff);
+          return h('div', { class: 'ex has-staff' },
+            h('div', { class: 'ex-head' }, h('h3', { text: p.label }),
+              h('div', { class: 'controls' },
+                PP.btn('Hear it', function () {
+                  PP.audio.stopAll(); staves.forEach(function (s) { s.clear(); });
+                  PP.playOn(kb, p.seq, p.bpm || bpm, function () { staff.clear(); }, function (k) { staff.highlight(k); });
+                }),
+                PP.btn('At my tempo', function () {
+                  PP.audio.stopAll(); staves.forEach(function (s) { s.clear(); });
+                  PP.playOn(kb, p.seq, bpm, function () { staff.clear(); }, function (k) { staff.highlight(k); });
+                }))),
+            staff.el);
+        })), kb.el));
+      kb.scrollToMiddle();
+    }
+
+    // timer + log
+    let started = 0, acc = 0, tick = null;
+    const tLab = h('span', { class: 'mono timer', text: '0:00' });
+    function secs() { return acc + (started ? (Date.now() - started) / 1000 : 0); }
+    function paint() { const s = Math.floor(secs()); tLab.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+    const tBtn = PP.btn('Start timer', function () {
+      if (started) { acc = secs(); started = 0; clearInterval(tick); tick = null; tBtn.textContent = 'Resume timer'; }
+      else { started = Date.now(); tick = setInterval(paint, 500); tBtn.textContent = 'Pause timer'; }
+      paint();
+    });
+    cleanup.push(function () { if (tick) clearInterval(tick); });
+    const minIn = h('input', { type: 'number', id: 'drill-min', min: 1, max: 120, value: d.minutes, inputmode: 'numeric' });
+    const statLine = h('p', { class: 'muted', text: doneLine(d.id) });
+    const msg = h('p', { class: 'small', 'aria-live': 'polite' });
+    const logBtn = PP.btn('Log this drill', function () {
+      const timed = Math.round(secs() / 60);
+      const m = timed >= 1 ? timed : (+minIn.value || d.minutes);
+      const st = log(d.id, m, bpm);
+      msg.textContent = 'Logged ' + m + ' min at ' + bpm + ' bpm.' + (bpm >= st.best && bpm > 0 ? ' That is your best tempo so far.' : '');
+      statLine.textContent = doneLine(d.id);
+      acc = 0; started = 0; if (tick) { clearInterval(tick); tick = null; } tBtn.textContent = 'Start timer'; paint();
+      paintHist();
+    }, 'primary');
+    const histBox = h('div');
+    function paintHist() {
+      histBox.innerHTML = '';
+      const st = stats(d.id);
+      if (!st || !st.hist || !st.hist.length) return;
+      histBox.appendChild(h('h3', { text: 'Recent rounds' }));
+      histBox.appendChild(h('div', { class: 'chips' }, st.hist.slice(-8).reverse().map(function (e) {
+        return h('span', { class: 'chip soft', text: e.d.slice(5) + ' · ' + e.min + 'm' + (e.bpm ? ' · ' + e.bpm : '') });
+      })));
+    }
+    paintHist();
+    el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Log it' }),
+      h('div', { class: 'controls' }, tBtn, tLab,
+        h('div', { class: 'field' }, h('label', { for: 'drill-min', text: 'Minutes (if not timed)' }), minIn), logBtn),
+      msg, statLine, histBox,
+      h('p', { class: 'muted small', text: 'Logging adds the minutes to today\'s practice and records the tempo on the metronome above.' })));
+
+    if (PP.rec && PP.rec.panel) el.appendChild(PP.rec.panel('drill-' + d.id, cleanup));
+
+    // related lessons
+    const ls = (d.lessonIds || []).map(function (id) { return PP.allLessons().filter(function (l) { return l.id === id; })[0]; }).filter(Boolean);
+    if (ls.length) el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Used in' }),
+      h('div', { class: 'controls' }, ls.map(function (l) { return h('a', { class: 'btn', href: '#lesson-' + l.id.replace('.', '-'), text: l.id + ' ' + l.title }); }))));
+
+    const i = PP.DRILLS.indexOf(d);
+    el.appendChild(h('nav', { class: 'pager' },
+      i > 0 ? h('a', { href: '#drill-' + PP.DRILLS[i - 1].id, text: '← ' + PP.DRILLS[i - 1].title }) : h('span'),
+      i < PP.DRILLS.length - 1 ? h('a', { href: '#drill-' + PP.DRILLS[i + 1].id, text: PP.DRILLS[i + 1].title + ' →' }) : h('span')));
+  }
+
+  // ---------- library ----------
+  const filt = { level: 'all', skill: 'all', q: '' };
+  function library(el) {
+    el.appendChild(h('header', { class: 'page-head' }, h('p', { class: 'eyebrow', text: 'Practice' }), h('h1', { text: 'Drills' }),
+      h('p', { class: 'lead', text: 'Short, repeatable practice tasks. Pick one, set the metronome, play for a few minutes and log it. Every drill is open; start wherever you like.' })));
+    const list = h('div');
+    const search = h('input', { type: 'search', id: 'drill-q', placeholder: 'Search drills', value: filt.q, oninput: function (e) { filt.q = e.target.value; paint(); } });
+    const count = h('p', { class: 'muted small', 'aria-live': 'polite' });
+    function current() {
+      const q = filt.q.trim().toLowerCase();
+      return PP.DRILLS.filter(function (d) {
+        if (filt.level !== 'all' && d.level !== filt.level) return false;
+        if (filt.skill !== 'all' && d.skill !== filt.skill) return false;
+        if (q && (d.title + ' ' + d.skill + ' ' + d.instructions.join(' ')).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+    }
+    function paint() {
+      list.innerHTML = '';
+      const ds = current();
+      count.textContent = ds.length + (ds.length === 1 ? ' drill' : ' drills');
+      if (!ds.length) { list.appendChild(h('p', { class: 'muted', text: 'No drills match. Clear the search or a filter.' })); return; }
+      PP.DRILL_LEVELS.forEach(function (lv) {
+        const inLv = ds.filter(function (d) { return d.level === lv; });
+        if (!inLv.length) return;
+        list.appendChild(h('h2', { class: 'group', text: LEVEL_NAMES[lv] }));
+        PP.DRILL_SKILLS.forEach(function (sk) {
+          const g = inLv.filter(function (d) { return d.skill === sk; });
+          if (!g.length) return;
+          list.appendChild(h('h3', { class: 'subgroup', text: SKILL_NAMES[sk] }));
+          list.appendChild(h('div', { class: 'cards' }, g.map(card)));
+        });
+      });
+    }
+    const levelOpts = [['all', 'All levels']].concat(PP.DRILL_LEVELS.map(function (l) { return [l, LEVEL_NAMES[l]]; }));
+    const skillOpts = [['all', 'All skills']].concat(PP.DRILL_SKILLS.filter(function (s) { return PP.DRILLS.some(function (d) { return d.skill === s; }); }).map(function (s) { return [s, SKILL_NAMES[s]]; }));
+    el.appendChild(h('section', { class: 'panel' },
+      h('div', { class: 'controls' },
+        PP.select('Level', levelOpts, filt.level, function (v) { filt.level = v; paint(); }),
+        PP.select('Skill', skillOpts, filt.skill, function (v) { filt.skill = v; paint(); }),
+        h('div', { class: 'field' }, h('label', { for: 'drill-q', text: 'Search' }), search),
+        PP.btn('Random drill', function () {
+          const ds = current().length ? current() : PP.DRILLS;
+          location.hash = '#drill-' + ds[Math.floor(Math.random() * ds.length)].id;
+        }, 'primary')),
+      count));
+    el.appendChild(list);
+    paint();
+  }
+
+  function view(el, id, cleanup) {
+    if (!id) return library(el);
+    const d = PP.drillById(id);
+    if (!d) { el.appendChild(h('p', {}, 'That drill does not exist. ', h('a', { href: '#drills', text: 'Back to all drills' }))); return; }
+    runner(el, d, cleanup);
+  }
+
+  PP.drills = { view: view, log: log, stats: stats, card: card, forToday: forToday, doneLine: doneLine, SKILL_NAMES: SKILL_NAMES, LEVEL_NAMES: LEVEL_NAMES };
+})(window.PP);
