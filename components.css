@@ -151,6 +151,8 @@ dialog.sheet::backdrop { background: rgba(0, 0, 0, .4); }
 .fb-cell.on.good .fb-mark { background: var(--good); color: var(--accent-ink); }
 .fb-cell.on.wrong .fb-mark { background: var(--bad); color: var(--accent-ink); }
 .fb-cell.on.hint .fb-mark { background: transparent; color: var(--text-primary); border: 2px dashed var(--brass); }
+.fb-cell.on.guide .fb-mark { background: var(--brass); color: var(--accent-ink); }
+.fb-cell.on.soft .fb-mark { background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border-strong); opacity: .75; }
 .fb-num { text-align: center; font-size: 0.75rem; color: var(--text-muted); padding: var(--s1) 0 var(--s2); }
 .fb-num.dot { color: var(--text-primary); font-weight: 600; }
 .fb-prompt { font-size: 1.25rem; font-weight: 600; margin: var(--s3) 0 0; }

@@ -42,7 +42,7 @@
       });
     };
     api.clear = function () {
-      Object.keys(cells).forEach(function (k) { const c = cells[k]; c.className = c.className.replace(/\s(on|root|wrong|tone|good|hint)\b/g, ''); c.firstChild.textContent = ''; });
+      Object.keys(cells).forEach(function (k) { const c = cells[k]; c.className = c.className.replace(/\s(on|root|wrong|tone|good|hint|guide|soft)\b/g, ''); c.firstChild.textContent = ''; });
     };
     api.setLefty = function (on) { scroll.classList.toggle('lefty', !!on); };
     api.cell = function (s, f) { return cells[s + '-' + f]; };

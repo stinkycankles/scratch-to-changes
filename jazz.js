@@ -41,7 +41,7 @@ window.PP = window.PP || {};
 
   // ---------- band tab ----------
   function bandView(root, cleanup) {
-    const kb = PP.Keyboard({ lo: 48, hi: 84 });
+    const kb = newKb();
     const chartEl = h('div', { class: 'chart' });
     const now = h('div', { class: 'nowplaying' });
     const tip = h('p', { class: 'small muted' });
@@ -65,7 +65,7 @@ window.PP = window.PP || {};
     function setIdle() {
       playBtn.textContent = 'Play'; playBtn.classList.remove('stop');
       Array.prototype.forEach.call(chartEl.querySelectorAll('.on'), function (x) { x.classList.remove('on'); });
-      now.innerHTML = '<p class="muted">Press Play. A one-bar count-in leads into a swinging trio: piano comping, walking bass and ride cymbal. The panel shows the chord, the scale and the guide tones as you play.</p>';
+      now.innerHTML = '<p class="muted">Press Play. A one-bar count-in leads into a swinging trio: ' + (isGtr() ? 'guitar' : 'piano') + ' comping, walking bass and ride cymbal. The panel shows the chord, the scale and the guide tones as you play.</p>';
       kb.setMarks({}); last = '';
     }
     function showChord(e, nextSym) {
@@ -130,20 +130,28 @@ window.PP = window.PP || {};
     presetOptions().forEach(function (g) { presetIn.appendChild(g); });
     presetIn.value = p.id;
     const keySel = PP.select('Key', KEY_OPTS, J.key, function (v) { PP.band.stop(); J.key = v; chart = chartFor(p, J.key); drawChart(); setIdle(); });
-    const compSel = PP.select('Piano comping', [['charleston', 'Charleston'], ['sustained', 'Sustained'], ['quarters', 'Quarter-note stabs']], J.comp, function (v) { J.comp = v; PP.band.comp = v; });
+    const compSel = PP.select((isGtr() ? 'Guitar' : 'Piano') + ' comping', [['charleston', 'Charleston'], ['sustained', 'Sustained'], ['quarters', 'Quarter-note stabs']], J.comp, function (v) { J.comp = v; PP.band.comp = v; });
     root.appendChild(h('section', { class: 'panel' },
       h('div', { class: 'controls' }, presetSel, keySel, h('div', { class: 'field' }, h('label', { for: 'band-bpm', text: 'Tempo' }), bpmIn), bpmLab),
-      h('div', { class: 'controls' }, check('Piano', 'piano'), check('Bass', 'bass'), check('Drums', 'drums'),
+      h('div', { class: 'controls' }, check(isGtr() ? 'Guitar' : 'Piano', 'piano'), check('Bass', 'bass'), check('Drums', 'drums'),
         h('label', { class: 'check', for: 'ck-swing' }, h('input', { type: 'checkbox', id: 'ck-swing', checked: J.swing ? 'checked' : null, onchange: function (e) { J.swing = e.target.checked; PP.band.swing = J.swing; } }), h('span', { text: 'Swing' })), compSel),
       playBtn, tip, chartEl));
     root.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'What to play now' }), now,
-      h('p', { class: 'small muted', text: 'On the keyboard: red is the root, gold the guide tones (3rd and 7th), blue the other chord tones and pale blue the rest of the suggested scale. Play along on this keyboard or on your own piano.' }), kb.el));
+      h('p', { class: 'small muted', text: isGtr() ? 'On the fretboard: red is the root, gold the guide tones (3rd and 7th), blue the other chord tones and pale the rest of the suggested scale. Every spot of a note is shown, so pick the one under your hand and play along on your own guitar.' : 'On the keyboard: red is the root, gold the guide tones (3rd and 7th), blue the other chord tones and pale blue the rest of the suggested scale. Play along on this keyboard or on your own piano.' }), kb.el));
     drawChart(); setIdle(); kb.scrollToMiddle();
     cleanup.push(function () { PP.band.stop(); PP.band.onChord = null; PP.band.onStop = null; PP.band.onCount = null; });
   }
 
   // ---------- voicings tab ----------
+  function isGtr() { return PP.shell && PP.shell.instrument() === 'guitar'; }
+  function newKb() { return isGtr() && PP.jazzKb ? PP.jazzKb(40, 88) : PP.Keyboard({ lo: 48, hi: 84 }); }
   function voicingsView(root) {
+    if (isGtr() && PP.jazzGtr) {
+      root.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Jazz voicings on guitar' }),
+        h('p', { text: 'Drop 2 and drop 3 shapes sit on four strings and move up the neck as inversions. Shell voicings keep only the root, 7th and 3rd. Rootless voicings leave out the root and let the bass play it. Press Next key to walk around the cycle of fourths.' }),
+        PP.jazzGtr.voicingLab()));
+      return;
+    }
     root.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Rootless voicings in every key' }),
       h('p', { text: 'Type A starts on the 3rd (3 5 7 9). Type B starts on the 7th (7 9 3 5). On a dominant chord the 5th is replaced by the 13th. Alternating the two types makes the voices move by half steps or whole steps only. Press Next key to walk around the cycle of fourths.' }),
       PP.W.voicingLab()));
@@ -176,11 +184,12 @@ window.PP = window.PP || {};
     const card = h('div', { class: 'prompt' }, h('span', { class: 'cat', text: 'Prompt' }), h('p', { class: 'txt', text: 'Press the button for a constraint. Constraints make you more creative, not less.' }));
     let last = -1;
     function draw() {
-      let i; do { i = rnd(PROMPTS.length); } while (i === last);
+      const list = isGtr() && PP.jazzGtr ? PROMPTS.slice(0, 17).concat(PP.jazzGtr.touch) : PROMPTS;
+      let i; do { i = rnd(list.length); } while (i === last);
       last = i;
       card.innerHTML = '';
-      card.appendChild(h('span', { class: 'cat', text: PROMPTS[i][0] }));
-      card.appendChild(h('p', { class: 'txt', text: PROMPTS[i][1] }));
+      card.appendChild(h('span', { class: 'cat', text: list[i][0] }));
+      card.appendChild(h('p', { class: 'txt', text: list[i][1] }));
     }
     root.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Practice prompts' }),
       h('p', { text: 'Start the band, then draw a prompt. Play one chorus with the constraint before drawing again.' }), card,
@@ -308,7 +317,7 @@ window.PP = window.PP || {};
     const st = { key: 'C', scale: 'major', rows: [], bpm: 100 };
     const SC = [['major', 'Major'], ['minor', 'Natural minor'], ['dorian', 'Dorian'], ['mixolydian', 'Mixolydian'], ['blues', 'Blues'], ['minpent', 'Minor pentatonic'], ['majpent', 'Major pentatonic']];
     const rowsEl = h('div', { class: 'rows' });
-    const kb = PP.Keyboard({ lo: 48, hi: 84 });
+    const kb = newKb();
     const hint = h('p', { class: 'small muted', text: 'Press Generate for a first idea, then transform it. Every transformation adds a new row. Undo removes the last one.' });
     function semis() { return M.SCALES[st.scale].iv.map(function (iv) { return M.IV[iv][0]; }); }
     function midiOf(d) {

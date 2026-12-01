@@ -3,11 +3,7 @@
 window.PP = window.PP || {};
 (function (PP) {
   const h = PP.h;
-  const PLAN = {
-    guitar: {
-      jazz: ['Guitar Jazz lab', 'Shell voicings, drop 2 chords and improvising over changes, with a backing band.', 'music']
-    }
-  };
+  const PLAN = {};
   function page(inst, v) { return (PLAN[inst] && PLAN[inst][v]) || null; }
   function view(el, p) {
     const box = h('section', { class: 'card soon' });

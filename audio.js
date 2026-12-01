@@ -365,7 +365,8 @@ window.PP = window.PP || {};
       }
       // piano comping
       if (band.inst.piano && isChordStart) {
-        const v = M.bestVoicing(e.sym, band.prevVoicing);
+        const gv = isGuitar() && M.gtr && M.gtr.bandVoicing;
+        const v = (gv && M.gtr.bandVoicing(e.sym, band.prevVoicing)) || M.bestVoicing(e.sym, band.prevVoicing);
         if (v) {
           band.prevVoicing = v.midis;
           const play = function (when, beats, vel) {
