@@ -96,6 +96,9 @@
       d.link ? h('p', {}, h('a', { class: 'btn', href: d.link.href, text: d.link.text })) : null,
       t.goal ? h('p', { class: 'muted', text: 'Tempo: start at ' + (t.start || bpm) + ' bpm, aim for ' + t.goal + ' bpm. ' + (t.note || '') }) : (t.note ? h('p', { class: 'muted', text: t.note }) : null)));
 
+    // engine-checked analysis questions (analysis.js)
+    if (d.quiz && PP.analysis) el.appendChild(PP.analysis.panel(d.quiz, cleanup));
+
     // metronome + bpm stepper
     const bLab = h('output', { class: 'mono bpm-out', text: bpm + ' bpm', 'aria-live': 'polite' });
     function setBpm(b) {

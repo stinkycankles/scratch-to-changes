@@ -1096,7 +1096,8 @@
       targets: { start: 80, goal: 120, note: '' },
       band: { chart: [['Fmaj7'], ['Em7'], ['A7'], ['Dm7'], ['G7'], ['Cmaj7']], bpm: 100 },
       link: { href: '#theory-diatonic', text: 'Read: diatonic chords' },
-      lessonIds: ['5.2']
+      lessonIds: ['5.2'],
+      quiz: ['roman']
     },
     {
       id: 'hear-the-form', title: 'Hear the form: AABA in 32 bars', level: 'advanced', skill: 'analysis', minutes: 6,
@@ -1110,7 +1111,8 @@
       targets: { start: 100, goal: 160, note: '' },
       band: { chart: [['Cmaj7'], ['Am7'], ['Dm7'], ['G7'], ['Em7'], ['A7'], ['Dm7'], ['G7']], bpm: 120 },
       link: { href: '#theory-forms', text: 'Read: forms' },
-      lessonIds: ['8.4']
+      lessonIds: ['8.4'],
+      quiz: ['form']
     },
     // ---------- Batch 9: reading trainers (step 4e) ----------
     {
@@ -1160,6 +1162,114 @@
       check: 'Most bars pass at your level, and you never lose the beat during rests.',
       link: { href: '#read-rhythm', text: 'Open the rhythm reader' },
       lessonIds: ['1.3', '3.4']
+    },
+    // ---------- Batch 10: analysis drills, engine-checked (step 9) ----------
+    {
+      id: 'spot-ii-v-i', title: 'Spot every ii–V–I in a real chart', level: 'intermediate', skill: 'analysis', minutes: 5,
+      instructions: [
+        'Each question shows eight bars from one of the standards in the app.',
+        'Look for a minor 7th (or m7♭5) followed by a dominant 7th a 4th higher, then the chord a 4th higher again. That is a ii–V–I.',
+        'Say the key each one lands in. A ii–V that does not resolve does not count.',
+        'Read the explanation after every answer, even when you are right: it names each one by its bars.'
+      ],
+      check: 'You count the ii–V–Is in an eight-bar chart in under twenty seconds and name their keys.',
+      band: { chart: [['Cm7'], ['F7'], ['Bbmaj7'], ['Ebmaj7'], ['Am7b5'], ['D7'], ['Gm6'], ['Gm6']], bpm: 120 },
+      link: { href: '#theory-ii-v-i', text: 'Read: ii–V–I and guide tones' },
+      lessonIds: ['5.3', '6.4'],
+      quiz: ['iiv']
+    },
+    {
+      id: 'roman-numerals-any-key', title: 'Roman numerals in any key', level: 'intermediate', skill: 'analysis', minutes: 5,
+      instructions: [
+        'You get a key and a chord. Give its Roman numeral.',
+        'Count up from the key note to the root by letter, then check the quality: capital for major and dominant, small for minor.',
+        'Chords from outside the key get a flat or sharp in front (♭VII7, ♭VImaj7). Do not respell them to fit.',
+        'Then play the chord and the I chord of the key one after the other to hear the distance.'
+      ],
+      check: 'Nine in ten right, in keys with up to four flats or sharps.',
+      link: { href: '#theory-diatonic', text: 'Read: diatonic harmony and Roman numerals' },
+      lessonIds: ['5.2'],
+      quiz: ['roman']
+    },
+    {
+      id: 'spell-seventh-chords', title: 'Spell seventh chords with the right letters', level: 'intermediate', skill: 'analysis', minutes: 4,
+      instructions: [
+        'Type the notes of the chord, root first, separated by spaces: for Ebm7 type Eb Gb Bb Db.',
+        'Use every other letter: a seventh chord is always root, 3rd, 5th, 7th by letter. Right sounds with wrong letters (F# for Gb) do not count.',
+        'Typing b or ♭ and # or ♯ both work. The order of the notes does not matter.',
+        'Play the chord after each answer and say the notes as you press them.'
+      ],
+      check: 'You spell any maj7, 7, m7 or m7♭5 in under ten seconds with no wrong letters.',
+      link: { href: '#theory-seventh-chords', text: 'Read: seventh chords' },
+      lessonIds: ['5.1'],
+      quiz: ['spell']
+    },
+    {
+      id: 'name-chords-on-staff', title: 'Name chords on the staff and by ear', level: 'intermediate', skill: 'analysis', minutes: 5,
+      instructions: [
+        'Some questions show a chord on the staff; others only play it. Name it from the choices.',
+        'On the staff: find the root at the bottom, then read up the stack for the 3rd and 7th.',
+        'By ear: listen for the 3rd first (major or minor), then the 7th (bright major 7th, bluesy flat 7th).',
+        'Use the arpeggio button when a chord is hard to hear as a block.'
+      ],
+      check: 'You name the four main seventh chords by eye at a glance and by ear most of the time.',
+      link: { href: '#theory-seventh-chords', text: 'Read: seventh chords' },
+      lessonIds: ['5.1', '3.2'],
+      quiz: ['staff', 'ear']
+    },
+    {
+      id: 'transpose-progression', title: 'Transpose a progression to a new key', level: 'advanced', skill: 'analysis', minutes: 6,
+      instructions: [
+        'You get a short progression and a new key. Type the chords in the new key, separated by spaces.',
+        'Do it by Roman numeral, not by counting semitones: work out ii, V, I in the old key, then rebuild them in the new one.',
+        'Spell roots for the key: in Db say Ebm7, not D#m7. The checker wants the right letters.',
+        'Play the new version with the band to hear that it is the same tune, just higher or lower.'
+      ],
+      check: 'You transpose a four-chord progression into any key in under thirty seconds, spelled right.',
+      band: { chart: [['Dm7'], ['G7'], ['Cmaj7'], ['A7']], bpm: 110 },
+      link: { href: '#theory-ii-v-i', text: 'Read: ii–V–I and guide tones' },
+      lessonIds: ['6.3'],
+      quiz: ['transpose']
+    },
+    {
+      id: 'name-the-mode', title: 'Name the mode from its notes', level: 'advanced', skill: 'analysis', minutes: 5,
+      instructions: [
+        'You see a scale written out from its starting note. Name the mode.',
+        'Start with the 3rd: major 3rd means Ionian, Lydian or Mixolydian; minor 3rd means Dorian, Phrygian, Aeolian or Locrian.',
+        'Then look for the one note that sets it apart: ♯4 is Lydian, ♭7 with a major 3rd is Mixolydian, natural 6 with a minor 3rd is Dorian, ♭2 is Phrygian, ♭5 is Locrian.',
+        'Play the scale over its root held in the left hand to hear the colour.'
+      ],
+      check: 'You name all seven modes from their notes by finding the one note that sets each apart.',
+      link: { href: '#theory-modes', text: 'Read: modes and chord-scale theory' },
+      lessonIds: ['7.3'],
+      quiz: ['mode']
+    },
+    {
+      id: 'chord-scale-choice', title: 'Pick a scale for each chord', level: 'advanced', skill: 'analysis', minutes: 5,
+      instructions: [
+        'You get a chord, sometimes with the chord that follows. Pick the scale that fits it best.',
+        'm7 as ii: Dorian. maj7: Ionian, or Lydian when it is not I. 7 going to major: Mixolydian. 7 going to minor: altered or half-whole.',
+        'm7♭5: Locrian (or Locrian ♮2). The explanation shows which scale notes are chord tones and which are colour.',
+        'Improvise a few bars on each answer with the band before the next question.'
+      ],
+      check: 'You choose a fitting scale for any chord and say which notes to land on.',
+      band: { chart: [['Dm7'], ['G7'], ['Cmaj7'], ['Cmaj7']], bpm: 120 },
+      link: { href: '#theory-modes', text: 'Read: modes and chord-scale theory' },
+      lessonIds: ['7.3', '6.4'],
+      quiz: ['chordscale']
+    },
+    {
+      id: 'analysis-mixed', title: 'Mixed analysis workout', level: 'advanced', skill: 'analysis', minutes: 10,
+      instructions: [
+        'A random mix of every analysis question: Roman numerals, ii–V–Is, spelling, transposing, modes, chord scales, forms, and chords by ear and on the staff.',
+        'Aim for a steady pace rather than speed. Read every explanation.',
+        'Note which kinds you miss and go back to that drill for a day.',
+        'Then open one standard, play its chart with the band, and analyse it bar by bar out loud.'
+      ],
+      check: 'Eight of ten right across a mixed set of twenty.',
+      link: { href: '#theory-tune-analysis', text: 'Read: analysing a tune' },
+      lessonIds: ['8.4', '7.6'],
+      quiz: ['roman', 'iiv', 'transpose', 'spell', 'staff', 'ear', 'mode', 'chordscale', 'form']
     }
     // END DRILLS
   ];
