@@ -1,9 +1,89 @@
 # PROGRESS
 
-Read this and CLAUDE.md before doing anything. Resume from the first unfinished item; do not redo finished ones.
+Read this and CLAUDE.md before doing anything. Resume from "Next actions"; do not redo finished items.
 Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
+PROGRESS.md is not an app file and never goes in the service worker precache.
 
-## Checklist
+## Checklist: the 7 phases
+
+### Phase 0: UI redesign and instrument structure (prompt: "ui redesign prompt.md")
+- [~] Set-up: PROGRESS.md phases, CLAUDE.md rules, CONTENT-REVIEW.md
+- [ ] 1 Design system
+  - [ ] 1a Tokens (light/dark, accent, ink, line, line-strong, selected), type scale, spacing, radii
+  - [ ] 1b Shared components: app bar + switch, rail, bottom tabs, card, list row, pill, chip, buttons, segmented, dropdown + expand/collapse all, sheet, empty state
+  - [ ] 1c Inline SVG icon helper; focus rings, labels on icon buttons, safe areas
+- [ ] 2 Responsive layouts: phone tabs + More, slim rail 700-1100, labelled rail 1100+, no page scroll sideways 320-1600, new routes
+- [ ] 3 Restyle every screen
+  - [ ] 3a Today, Course, Theory, Keyboard, Settings, Recordings, Read
+  - [ ] 3b Lesson in the reference layout (chunks, Play/Start, dropdowns, checklist), ids and progress kept
+  - [ ] 3c Ear (8 modes), Jazz Lab (band, voicings, improv, motif, lead sheet, standards), widgets
+- [ ] 4 Home picker and instruments
+  - [ ] 4a Store: per-instrument namespaces, migration of the old save into piano, tested with an old-format copy
+  - [ ] 4b Picker, switch, per-instrument nav, Coming soon pages, Today contents
+- [ ] 5 Time tracking: PP.session, start sheet (stopwatch/timer/none), session screen, timestamp timing, log migration
+- [ ] 6 Verify: headless sweep (4 sizes, light/dark), ui-check/ screenshots, docs, report
+
+### Phase 1: content fixes
+- [ ] Not started (prompt to come)
+
+### Phase 2: drills and lessons
+- [ ] Not started
+
+### Phase 3: notation, tab and guitar
+- [ ] Not started
+
+### Phase 4: microphone and recording
+- [ ] Not started
+
+### Phase 5: theory expansion, jazz standards, analysis drills
+- [ ] Not started
+
+### Phase 6: export/import, PWA, final verification
+- [ ] Not started
+
+## Current step
+Phase 0, set-up.
+
+## Last completed
+Round 2 (12 steps) and the v3 deploy; see the history sections at the end.
+
+## Decisions made
+- Phase 0: the piano Drills tab shows the "Coming soon" page the prompt asks for, with a link to the existing 84-drill library kept at #drills-all; #drill-<id> routes, lesson Practice links and drill stats keep working. Phase 2 replaces this.
+- Phase 0: the existing sync-code backend stays as it is for now (the new rule says no sync in this version); see Open questions.
+- Sync uses a sync code and a tiny backend (`sync-server/`), chosen by the user as the simplest option and confirmed again in step 10b (option 1, automatic sync). Only `PP.store` state is synced.
+- Mic pitch detection: YIN. Rhythm check: onset by loudness (simplest). User's choices.
+- Augmented chords voice as dominant 7#5 (C+ = E G# Bb D), because a plain triad had no rootless voicing; user said "Yes, fix it".
+- Recordings stay on the device (IndexedDB) and are never uploaded or synced. Rule from the user: never store or upload audio without telling them.
+- Standing rules from the user: no dependencies without approval; keep light and dark themes working; spell notes correctly (Bb not A#); propose the simplest option first and ask before choosing; report what changed after each step; commit after each step.
+- Round 2 rules from the user: no tests/quizzes/gating, nothing locked; mic not MIDI; must work offline and install as a PWA; depth over breadth; no copyrighted melodies or lyrics; no deploy/publish/accounts without asking; every new file goes in the SW precache.
+- Mic answers use the steadied `fr.stable` note (not raw `midi`); play-along uses `PP.mic.Follower` and highlights staff notes as they are matched.
+- Notation: keep extending our own SVG engraver (no VexFlow), since the user prefers that and round 1 already has notation.js.
+- PROGRESS.md is not an app file and must never go in a service worker precache list.
+- Hosting: an assets-only Cloudflare Worker named scratches-to-changes at https://scratches-to-changes.jacewong12.workers.dev (first uploaded by the user from the dashboard; no git remote). Upload only the app files (root .html/.css/.js, manifest.webmanifest, icons/, fonts/), never the whole repo, which would publish .git, notes and sync-server/.wrangler. The sync Worker allows any origin, so the hosted site syncs with no Worker change.
+
+## Open questions for me
+- The new rule says "no accounts, backend or sync in this version", but sync (sync code + Cloudflare Worker) already shipped at your request in Round 2. I left it working and untouched. Remove it in Phase 6, or keep it?
+- The prompt asks for a "Coming soon" piano Drills tab while 84 drills already exist. I kept the library reachable from that page (see Decisions). Say if you want it hidden completely.
+
+## Known issues
+- When adding an app file, add it to FILES in sw.js and bump VERSION; tests/pwa.test.mjs fails otherwise.
+- Untracked `.ignore` in the repo root is the user's; never commit it.
+
+## Files added or changed
+- Phase 0 set-up: PROGRESS.md, CLAUDE.md, CONTENT-REVIEW.md (new).
+- Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
+- This setup: PROGRESS.md (new), CLAUDE.md (rules added).
+- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); sync.js, views.js, sync-server/README.md (step 10b); `.trail/` (trail index and learnings); manifest.webmanifest, icons/, sw.js, pwa.js, tests/pwa.test.mjs (new), index.html, style.css, views.js (step 11); fonts/ (new), style.css, index.html, sw.js, tests/pwa.test.mjs (step 11c).
+- Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
+
+## Next actions
+Phase 0 set-up, then Step 1 (design system).
+Release notes (deploy only with the user's yes):
+To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
+Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d -Exclude ui_rework_all_devices_side_by_side_fixed.html; Copy-Item icons,fonts $d -Recurse
+Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
+
+## History: Rounds 1 and 2 checklist (all done)
 
 ### Round 1: the original 6-step prompt (all done)
 - [x] 1 Setup (ad4eae1)
@@ -79,10 +159,7 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 - Batch 9: reading trainers (note, chord, interval, rhythm readers)
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
-## Current step
-Round 2 is done (steps 1-12). Nothing is pending.
-
-## Last completed
+## History: Rounds 1 and 2 step log
 v3 deployed 2026-12-01 with the user's yes: wrangler version bbaa8e21, 3 changed files uploaded (sw.js, ui.js, data-theory.js); live sw.js reports v3; PROGRESS.md and the untracked UI-redesign html return 404.
 Step 12 (2026-12-01): final verification. tests/content.test.mjs (new) checks every theory exercise and answer key against the music engine; one question reworded (D7 is the V7 of G, not a pivot). ui.js store hardened: normalize() resets any non-object section, so junk or unparseable saves load as defaults. sw.js VERSION v3. Headless Chrome at 390px: 214 routes (nav plus every in-app link), no JS errors, no overflow, dark theme fine; drill logging writes the log; 7 junk/old saves load cleanly; SW controls the page with 32 files cached (= FILES, no PROGRESS/README/tests); manifest and installability report no errors; offline reload renders routes with fonts. README and CLAUDE.md rewritten for round 2. 99 Node tests pass. Deployed as v3 (see above).
 Step 11c deployed 2026-12-01 at the user's request with wrangler: 32 files, version 358e00d9; the live sw.js is v2 and the fonts are served.
@@ -99,34 +176,3 @@ Step 6: recording panel on every lesson and drill (optional band mix-in, bpm, ti
 Step 5: mic permission flow (secure-context message, EC/NS/AGC off), steadied `stable` note (majority vote + octave fold), chroma chords with disclaimer, play-along check under every staff (lessons, drills), note reader and echo use the steadied note, honest accuracy note.
 Step 4: engraver extensions, reading.js with note/interval/chord/rhythm readers at #read and #read-*, reading stats in store (`reading` key), reading drills + links.
 Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill library, Drills for today. Step 1 drill system before that (2254869).
-
-## Decisions made
-- Sync uses a sync code and a tiny backend (`sync-server/`), chosen by the user as the simplest option and confirmed again in step 10b (option 1, automatic sync). Only `PP.store` state is synced.
-- Mic pitch detection: YIN. Rhythm check: onset by loudness (simplest). User's choices.
-- Augmented chords voice as dominant 7#5 (C+ = E G# Bb D), because a plain triad had no rootless voicing; user said "Yes, fix it".
-- Recordings stay on the device (IndexedDB) and are never uploaded or synced. Rule from the user: never store or upload audio without telling them.
-- Standing rules from the user: no dependencies without approval; keep light and dark themes working; spell notes correctly (Bb not A#); propose the simplest option first and ask before choosing; report what changed after each step; commit after each step.
-- Round 2 rules from the user: no tests/quizzes/gating, nothing locked; mic not MIDI; must work offline and install as a PWA; depth over breadth; no copyrighted melodies or lyrics; no deploy/publish/accounts without asking; every new file goes in the SW precache.
-- Mic answers use the steadied `fr.stable` note (not raw `midi`); play-along uses `PP.mic.Follower` and highlights staff notes as they are matched.
-- Notation: keep extending our own SVG engraver (no VexFlow), since the user prefers that and round 1 already has notation.js.
-- PROGRESS.md is not an app file and must never go in a service worker precache list.
-- Hosting: an assets-only Cloudflare Worker named scratches-to-changes at https://scratches-to-changes.jacewong12.workers.dev (first uploaded by the user from the dashboard; no git remote). Upload only the app files (root .html/.css/.js, manifest.webmanifest, icons/, fonts/), never the whole repo, which would publish .git, notes and sync-server/.wrangler. The sync Worker allows any origin, so the hosted site syncs with no Worker change.
-
-## Open questions for me
-- None.
-
-## Known issues / not working
-- When adding an app file, add it to FILES in sw.js and bump VERSION; tests/pwa.test.mjs fails otherwise.
-- Untracked `.ignore` in the repo root is the user's; never commit it.
-
-## Files added or changed
-- Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
-- This setup: PROGRESS.md (new), CLAUDE.md (rules added).
-- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); sync.js, views.js, sync-server/README.md (step 10b); `.trail/` (trail index and learnings); manifest.webmanifest, icons/, sw.js, pwa.js, tests/pwa.test.mjs (new), index.html, style.css, views.js (step 11); fonts/ (new), style.css, index.html, sw.js, tests/pwa.test.mjs (step 11c).
-- Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
-
-## Next actions
-Round 2 is done and v3 is live. Nothing is pending. PROGRESS.md never goes in the precache list.
-To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
-Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d -Exclude ui_rework_all_devices_side_by_side_fixed.html; Copy-Item icons,fonts $d -Recurse
-Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
