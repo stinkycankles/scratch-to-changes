@@ -18,14 +18,14 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] A3 guitar engine + plucked voice
   - [x] A4 fretboard tool (fretboard.js: explore scales/chords, CAGED/boxes/positions, find a note, quiz, lefty; sw v30)
   - [x] A5 verify, commit
-  - [~] B6 guitar course in data-guitar-lessons.js (PP.GSTAGES, ids g<stage>.<n>), one stage per commit: [x]1 fretboard map + tab + notation [x]2 open chords [x]3 barre [x]4 scales+rhythm [x]5 CAGED+positions [x]6 triads/arpeggios/7ths [x]7 drop2/3, ii-V-I, comping [ ]8 improv, chord-melody, own tune
+  - [~] B6 guitar course in data-guitar-lessons.js (PP.GSTAGES, ids g<stage>.<n>), one stage per commit: [x]1 fretboard map + tab + notation [x]2 open chords [x]3 barre [x]4 scales+rhythm [x]5 CAGED+positions [x]6 triads/arpeggios/7ths [x]7 drop2/3, ii-V-I, comping [x]8 improv, chord-melody, own tune
   - [ ] B7 guitar drills (data-guitar-drills.js, 60+)  [ ] B8 guitar jazz lab  [ ] B9 theory fretboard examples  [ ] finish: sweep, docs
 - [ ] Phase 4: microphone and recording
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 3 Part B: write guitar stage 8 (improv with chord tones and guide tones, chord-melody, own tune), append to data-guitar-lessons.js, run tests, commit. Then steps 7-9 (remove drills/jazz from PP.soon PLAN as each ships).
+Phase 3 Part B: step 7 guitar drills (data-guitar-drills.js, 60+, lessonIds, real Drill Library, home Drills for today; remove drills from PP.soon PLAN). Then 8 jazz lab, 9 theory fretboard examples, sweep, docs.
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.

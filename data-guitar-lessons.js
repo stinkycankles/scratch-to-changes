@@ -948,3 +948,126 @@ PP.GSTAGES.push(
     ]
   });
 })();
+
+/* Stage 8: improvising with chord tones and guide tones, chord-melody, writing your own tune. */
+(function () {
+  const st = (c, b) => c + '!st:' + (b || 4);
+  const C = { ii: '5/3+4/3+3/2+2/3', V: '5/2+4/3+3/0+2/3', I: '5/2+4/2+3/0+2/1' };
+  // chord tone lines (single notes), C major, first position
+  const Dm = '4/0:1 4/3:1 3/2:1 2/1:1';
+  const G7 = '4/5:1 3/4:1 2/3:1 1/1:1';
+  const CM = '5/3:1 4/2:1 3/0:1 3/4:1';
+  const motif = '3/0:1 3/2:1 3/4:1 2/1:2';
+
+  PP.GSTAGES.push({
+    id: 8, title: 'Improvising, Chord-Melody and Your Own Tune', weeks: 'Weeks 31–36', level: 'Advanced',
+    blurb: 'Use chord tones and guide tones to make a solo that follows the harmony, play melody and chords together, and write a short tune of your own.',
+    lessons: [
+      {
+        id: 'g8.1', title: 'Soloing with chord tones', mins: 30,
+        goals: ['Play the chord tones of Dm7, G7 and Cmaj7 as lines', 'Land on a chord tone on beat 1 of each bar', 'Link two chords with one step'],
+        warm: 'Play the ii V I voicings from the last stage.',
+        why: 'A solo sounds right when it lands on notes that belong to the chord. Chord tones are the safest landing places, and everything between them is decoration.',
+        chunks: [
+          { t: 'Dm7 as a line', d: 'Play the chord one note at a time: D, F, A, C. This is an arpeggio, and it is the skeleton of a Dm7 phrase.', eg: 'Dm7 chord tones.', play: Dm },
+          { t: 'G7 as a line', d: 'G, B, D, F. The B and F are the notes that give G7 its pull towards C.', eg: 'G7 chord tones.', play: G7 },
+          { t: 'Cmaj7 as a line', d: 'C, E, G, B. Resting on one of these notes at the end of a phrase gives the ear a sense of arrival.', eg: 'Cmaj7 chord tones.', play: CM },
+          { t: 'Join them', d: 'Play one line after the other. The last note of each line is one step from the first note of the next: C to B, then F to E. Smooth joins are what make a solo sound planned.', eg: 'Three chords, three lines.', play: Dm + ' ' + G7 + ' ' + CM },
+          { t: 'Add a passing note', d: 'Put one note between two chord tones. A step from the scale makes the line more melodic and keeps the chord tones on the strong beats.', eg: 'D, E, F, then A, C.', play: '4/0:1 4/2:0.5 4/3:0.5 3/2:1 2/1:1' }
+        ],
+        more: {
+          deeper: 'Beats 1 and 3 are the strong beats in four-four. Put chord tones there and let the passing notes fall on beats 2 and 4 or on the offbeat eighths.',
+          works: 'The ear hears the harmony through the notes that land on strong beats. Everything else is heard as movement between them.',
+          example: 'Play only the first note of each bar, a chord tone, and sing the rest in your head.',
+          mistakes: ['Running scales with no landing places. Fix: choose the note you want to end on first.', 'Always starting on the root. Fix: begin on a third or seventh.', 'Playing too many notes. Fix: leave a bar of rest.'],
+          jazz: 'Bebop players outline the chord tones with eighth-note lines and add chromatic passing notes between them.'
+        },
+        ex: [
+          { t: 'Three lines', d: 'One bar each.', play: Dm + ' ' + G7 + ' ' + CM, bpm: 60 },
+          { t: 'Passing note', d: 'Add one step note.', play: '4/0:1 4/2:0.5 4/3:0.5 3/2:1 2/1:1 ' + G7, bpm: 60 },
+          { t: 'Chord, then line', d: 'Hear the chord, then play its tones.', play: st(C.ii, 4) + ' ' + Dm + ' ' + st(C.V, 4) + ' ' + G7, bpm: 50 }
+        ],
+        check: ['I can play chord tones as a line', 'I land on a chord tone on beat 1', 'I can join two chords smoothly'],
+        links: { theory: 'guide-tones', ear: 'progressions' }
+      },
+      {
+        id: 'g8.2', title: 'Guide-tone lines', mins: 25,
+        goals: ['Name the third and seventh of each chord', 'Play a guide-tone line through a ii V I', 'Build a phrase around it'],
+        warm: 'Play the chord tones of Dm7, G7 and Cmaj7.',
+        why: 'The third and the seventh say what kind of chord it is. A line made only of them is the simplest solo that still follows the harmony.',
+        chunks: [
+          { t: 'Third and seventh', d: 'In Dm7 they are F and C, in G7 B and F, in Cmaj7 E and B. The root and fifth tell you less, because many chords share them.', eg: 'The guide tones of Dm7.', play: '2/6:2 2/1:2' },
+          { t: 'One line through the changes', d: 'Play F, then F again, then E. That is the third of Dm7, the seventh of G7 and the third of Cmaj7. A line with one small drop at the end of the progression.', eg: 'F, F, E.', play: '2/6:2 2/6:2 2/5:4' },
+          { t: 'The other line', d: 'Start on the sevenths instead: C, then B, then B. The third of G7 takes over from the seventh of Dm7, one step down.', eg: 'C, B, B.', play: '2/1:2 2/0:2 2/0:4' },
+          { t: 'Decorate it', d: 'Add notes before and after each guide tone, such as the scale step above, and you have a solo built on the harmony.', eg: 'C, D, C, then B.', play: '2/3:0.5 2/1:0.5 2/3:0.5 2/1:0.5 2/0:2 2/0:4' }
+        ],
+        more: {
+          deeper: 'Because each chord resolves by a step, the guide tones form a short melody that you could play on its own. Many standards have melodies close to this line.',
+          works: 'A third and a seventh together imply the full chord, so the listener fills in the rest. That frees the solo from playing every chord tone.',
+          example: 'Play the ii V I with a drop 2 chord on beat 1 and the guide-tone line above it.',
+          mistakes: ['Playing the line too fast. Fix: sustain each note for a full bar.', 'Mixing up the third and the seventh. Fix: spell each chord out loud.', 'Ignoring the sound of the resolution. Fix: finish on the third of the I chord.'],
+          jazz: 'Players use guide-tone lines to practise a new tune and to hear the changes without a band.'
+        },
+        ex: [
+          { t: 'Thirds line', d: 'F, F, E.', play: '2/6:2 2/6:2 2/5:4', bpm: 60 },
+          { t: 'Sevenths line', d: 'C, B, B.', play: '2/1:2 2/0:2 2/0:4', bpm: 60 },
+          { t: 'With chords', d: 'Chord, then its guide tone.', play: st(C.ii, 2) + ' 2/6:2 ' + st(C.V, 2) + ' 2/6:2 ' + st(C.I, 2) + ' 2/5:2', bpm: 55 }
+        ],
+        check: ['I can name the third and seventh', 'I can play a guide-tone line', 'I hear the line resolve'],
+        links: { theory: 'guide-tones', ear: 'degrees' }
+      },
+      {
+        id: 'g8.3', title: 'Chord-melody', mins: 30,
+        goals: ['Play a melody note with a chord underneath', 'Alternate chords and single notes', 'Keep the melody on top'],
+        warm: 'Play the guide-tone line with each chord.',
+        why: 'Chord-melody lets one guitar play a tune and its harmony together. It is how you play solo, with no band.',
+        chunks: [
+          { t: 'Melody on top', d: 'Pick a melody note on the first or second string and build the chord under it. The top note must be the highest sound in the shape.', eg: 'G on the first string, with Cmaj7 below.', play: '1/3+3/0+4/2+5/3!st:4' },
+          { t: 'Chord, then note', d: 'You cannot sustain a chord and play a note on the same string, so alternate. Play a chord on the strong beat and a single note on the weak one.', eg: 'Chord, then a note, then a chord.', play: st(C.ii, 2) + ' 1/1:1 1/3:1 ' + st(C.V, 2) + ' 1/1:1 1/0:1' },
+          { t: 'Walk the bass', d: 'Between chords play one bass note on a low string. It joins the chords and gives the sense of a bass player.', eg: 'D, G, then C in the bass.', play: '5/5:1 ' + st(C.ii, 1) + ' 5/2:1 ' + st(C.V, 1) },
+          { t: 'Put it together', d: 'Play the ii V I with a simple melody on the top string, as an original tune of your own, and keep the melody louder than the chords.', eg: 'ii V I with a top line.', play: st(C.ii, 2) + ' 1/1:1 1/3:1 ' + st(C.V, 2) + ' 1/1:1 1/0:1 ' + st(C.I, 4) }
+        ],
+        more: {
+          deeper: 'Reduce the chords to the guide tones and a bass note when the melody moves quickly. A three-note chord is often clearer than a full one.',
+          works: 'The ear follows the highest line as the tune and hears the rest as accompaniment, so the melody stands out if it is the top voice.',
+          example: 'Take a melody you wrote and put one chord under each long note.',
+          mistakes: ['Covering the melody with a loud chord. Fix: play chords softer than the melody.', 'Using full shapes on every note. Fix: leave out notes that clutter.', 'Dropping the rhythm. Fix: count the pulse while the chords ring.'],
+          jazz: 'Solo guitarists play the melody on the top strings and fill the gaps with chords and bass notes.'
+        },
+        ex: [
+          { t: 'Melody over one chord', d: 'A top note and chord.', play: '1/3+3/0+4/2+5/3!st:4', bpm: 50 },
+          { t: 'Alternate', d: 'Chords and notes.', play: st(C.ii, 2) + ' 1/1:1 1/3:1 ' + st(C.V, 2) + ' 1/1:1 1/0:1', bpm: 50 },
+          { t: 'Full ii V I', d: 'With a top line.', play: st(C.ii, 2) + ' 1/1:1 1/3:1 ' + st(C.V, 2) + ' 1/1:1 1/0:1 ' + st(C.I, 4), bpm: 50 }
+        ],
+        check: ['I can keep the melody on top', 'I can alternate chords and notes', 'I can play a short chord-melody'],
+        links: { theory: 'melody', ear: 'progressions' }
+      },
+      {
+        id: 'g8.4', title: 'Write your own tune', mins: 35,
+        goals: ['Make a four-note motif', 'Repeat and vary it over a ii V I', 'Finish on a chord tone'],
+        warm: 'Play the guide-tone line and the chord-melody from the last lessons.',
+        why: 'Writing a tune puts everything together: chords, chord tones, rhythm and phrasing. It also makes the guitar yours.',
+        chunks: [
+          { t: 'A small motif', d: 'Choose three or four notes with a rhythm you like. A motif is the seed of the tune and should be easy to hum.', eg: 'G, A, B, then a longer C.', play: motif },
+          { t: 'Repeat it', d: 'Play the motif again, one scale step higher. The ear hears it as the same idea, now changed, which is how a tune holds together.', eg: 'A, B, C, then a longer D.', play: '3/2:1 3/4:1 2/1:1 2/3:2' },
+          { t: 'Answer it', d: 'End with a phrase that goes down and lands on a chord tone of the last chord. It gives the sense of a question and an answer.', eg: 'A falling answer on C.', play: '2/3:1 2/1:1 3/4:1 3/2:1 3/0:4' },
+          { t: 'Add the chords', d: 'Put the ii V I underneath: Dm7 for the first phrase, G7 for the second and Cmaj7 for the answer. Write down your tune and the chords so you can play it again.', eg: 'Motif with the three chords.', play: st(C.ii, 4) + ' ' + motif + ' ' + st(C.V, 4) + ' 3/2:1 3/4:1 2/1:1 2/3:2 ' + st(C.I, 4) + ' 3/0:4' }
+        ],
+        more: {
+          deeper: 'Keep the rhythm of the motif the same when you change the notes, or keep the notes and change the rhythm. Changing one thing at a time keeps the idea recognisable.',
+          works: 'Repetition makes a tune memorable and variation keeps it interesting. A good tune uses both in roughly equal measure.',
+          example: 'Write an eight-bar tune: motif, repeat, new idea, answer, over a ii V I and a I chord.',
+          mistakes: ['Writing too many ideas. Fix: use one motif for the whole tune.', 'Ending on a note that does not belong to the chord. Fix: check the last note against the chord.', 'Forgetting to record it. Fix: write the tab or record yourself.'],
+          jazz: 'Many jazz tunes are built from a short motif that is moved around the changes.'
+        },
+        ex: [
+          { t: 'Play the motif', d: 'Four notes.', play: motif, bpm: 70 },
+          { t: 'Motif and repeat', d: 'The second time one step higher.', play: motif + ' 3/2:1 3/4:1 2/1:1 2/3:2', bpm: 70 },
+          { t: 'The whole tune', d: 'With chords.', play: st(C.ii, 4) + ' ' + motif + ' ' + st(C.V, 4) + ' 3/2:1 3/4:1 2/1:1 2/3:2 ' + st(C.I, 4) + ' 3/0:4', bpm: 60 }
+        ],
+        check: ['I can write a motif', 'I can repeat and vary it', 'I can finish on a chord tone'],
+        links: { theory: 'forms', ear: 'progressions' }
+      }
+    ]
+  });
+})();
