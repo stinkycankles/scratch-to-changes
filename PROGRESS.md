@@ -45,8 +45,8 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 6b IndexedDB with date, drill/lesson, bpm, note; Recordings list: play, rename, delete, storage used
   - [x] 6c Compare view: reference then take
   - [x] 6d Export recordings (one by one if large)
-- [ ] 7 Theory expansion to ~35 topics, 600-1000 words each (batches of 5)
-  - [ ] 7a Deepen the existing 14
+- [~] 7 Theory expansion to ~35 topics, 600-1000 words each (batches of 5)
+  - [x] 7a Deepen the existing 14 (batch 1: notes, reading, rhythm, intervals, major-scale; batch 2: minor-scales, triads, diatonic, seventh-chords, ii-v-i; batch 3: modes, extensions, substitution, forms; all 609-821 words)
   - [ ] 7b Add the 21 new topics
   - [ ] 7c Checked written exercises + links to lessons, drills, tunes
 - [ ] 8 Jazz standards: 15-20, chord progressions only, easy to hard, analysis + improv + voicing exercise each
@@ -76,9 +76,10 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 7a: deepen the existing 14 theory topics (batches of 5).
+Step 7b: add the 21 new theory topics (batches of 5).
 
 ## Last completed
+Step 7a: all 14 existing theory topics rewritten to 600-1000 words (concepts, worked example, common mistakes, practice); every widget, table and preset kept.
 Step 6: recording panel on every lesson and drill (optional band mix-in, bpm, title and note per take), #recordings page grouped by source with storage used, compare (reference then take), per-take download with descriptive file names, 10-minute cap and large-file warning; takes stay on the device. Old takes read via `withDefaults`, no DB upgrade.
 Step 5: mic permission flow (secure-context message, EC/NS/AGC off), steadied `stable` note (majority vote + octave fold), chroma chords with disclaimer, play-along check under every staff (lessons, drills), note reader and echo use the steadied note, honest accuracy note.
 Step 4: engraver extensions, reading.js with note/interval/chord/rhythm readers at #read and #read-*, reading stats in store (`reading` key), reading drills + links.
@@ -108,5 +109,5 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 - Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); `.trail/` (trail index and learnings).
 
 ## Next actions
-Step 7a: rewrite the 14 existing topics in data-theory.js to 600-1000 words each, in batches of 5, recording each batch here. Then 7b (21 new topics), 7c (written exercises + links).
+Step 7b: add 21 new topics to data-theory.js in batches of 5, recording each batch here. Then 7c (written exercises + links).
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
