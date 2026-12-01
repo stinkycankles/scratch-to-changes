@@ -61,3 +61,24 @@ textarea { min-height: 88px; }
 .tick { border: 1.5px solid var(--border-strong); color: var(--surface-2); }
 .lrow.done .tick { background: var(--text-primary); border-color: var(--text-primary); }
 .lid, .lm { color: var(--text-secondary); font-size: var(--fs-caption); }
+
+/* ---- lesson (Step 3b) ---- */
+.lesson-head { margin: 0 0 var(--s4); }
+.lesson-head .caption { text-decoration: none; }
+.lesson-head h1 { margin: 6px 0 8px; }
+.lesson-why { font-size: var(--fs-body); line-height: 1.55; color: var(--text-secondary); margin: 0 0 6px; }
+.chunk { border: var(--hair) solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 0 0 8px; }
+.chunk-t { font-weight: 500; font-size: 15px; line-height: 1.45; }
+.chunk-d { font-size: 14px; line-height: 1.55; color: var(--text-secondary); margin-top: 4px; }
+.lesson-actions { display: flex; gap: 8px; margin: var(--s4) 0; flex-wrap: wrap; }
+.lesson-actions .btn { flex: 1 1 140px; justify-content: center; gap: 6px; }
+.dd-group { margin: 0 0 var(--s4); }
+.dd-group .panel { margin: 0; padding: 0; border: 0; background: none; }
+.got-it { margin: var(--s4) 0; }
+.got-it h2 { margin: 0 0 6px; }
+.lesson-done { margin: var(--s4) 0; }
+.lesson-grid { min-width: 0; }
+.lesson-main, .lesson-side { min-width: 0; }
+@media (min-width: 1100px) {
+  .lesson-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; align-items: start; }
+}

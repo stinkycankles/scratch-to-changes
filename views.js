@@ -258,14 +258,36 @@ window.PP = window.PP || {};
   }
 
   // ---------- Lesson ----------
+  // Layout follows ui-reference: caption, title, why line, chunk cards, Play example / Start practice,
+  // dropdowns (with Expand all / Collapse all), then the "You have got it when" checklist.
+  // The lesson text is moved into this structure unchanged; the content rewrite is Phase 2.
+  function dd(title, body, opts) {
+    opts = opts || {};
+    const d = h('details', { class: 'dd', id: opts.id || null },
+      h('summary', {}, h('span', { text: title }), PP.iconEl('chevron-right', 16)),
+      h('div', { class: 'dd-body' }, body));
+    if (opts.open) d.open = true;
+    return d;
+  }
+  function ddTools(scope) {
+    function setAll(open) { scope.querySelectorAll('details.dd').forEach(function (d) { d.open = open; }); }
+    return h('div', { class: 'dd-tools' },
+      h('button', { type: 'button', text: 'Expand all', onclick: function () { setAll(true); } }),
+      h('button', { type: 'button', text: 'Collapse all', onclick: function () { setAll(false); } }));
+  }
+  function splitFirst(p) {
+    const m = String(p).match(/^(.+?[.!?])\s+(.+)$/);
+    return m ? [m[1], m[2]] : [String(p), ''];
+  }
+
   function lessonView(el, id) {
     const l = lessonById(id);
     if (!l) { el.appendChild(h('p', { text: 'That lesson does not exist.' })); return; }
     const all = PP.allLessons(), idx = all.indexOf(l);
     const kb = PP.Keyboard({ lo: 36, hi: 84 });
     const staves = [];
-    const doneBtn = h('button', { class: 'btn big' + (S().done[l.id] ? '' : ' primary'), type: 'button' });
-    function paintDone() { doneBtn.textContent = S().done[l.id] ? 'Done. Mark as not done' : 'Mark lesson complete'; doneBtn.classList.toggle('primary', !S().done[l.id]); }
+    const doneBtn = h('button', { class: 'btn big', type: 'button' });
+    function paintDone() { doneBtn.textContent = S().done[l.id] ? 'Done. Mark as not done' : 'Mark lesson complete'; }
     doneBtn.addEventListener('click', function () { if (S().done[l.id]) delete S().done[l.id]; else S().done[l.id] = true; PP.store.save(); paintDone(); });
     paintDone();
 
@@ -275,25 +297,30 @@ window.PP = window.PP || {};
     const drillMin = drills.reduce(function (s, d) { return s + (d.minutes || 0); }, 0);
     const practiceMin = Math.max(5, (l.ex || []).length * 3 + drillMin);
 
-    el.appendChild(h('header', { class: 'page-head' },
-      h('a', { class: 'crumb', href: '#path', text: 'Stage ' + l.stage.id + ': ' + l.stage.title }),
-      h('h1', {}, h('span', { class: 'mono lid-big', text: l.id }), ' ', l.title),
-      h('p', { class: 'muted', text: 'Reading about ' + readMin + ' min · Practice about ' + practiceMin + ' min' + (l.stage.advanced ? ' · Advanced track' : '') })));
+    // learn paragraphs: the first two become chunk cards, the rest are sorted into dropdowns by topic
+    const learn = l.learn || [];
+    const rest = learn.slice(2);
+    const jazzP = rest.filter(function (p) { return /jazz/i.test(p); });
+    const mistakeP = rest.filter(function (p) { return !/jazz/i.test(p) && /mistake|avoid|common error/i.test(p); });
+    const deeperP = rest.filter(function (p) { return jazzP.indexOf(p) < 0 && mistakeP.indexOf(p) < 0; });
+    function paras(ps) { return ps.map(function (p) { return h('p', { text: p }); }); }
 
-    // session plan: reading time from word count, practice time from exercises and drills
-    el.appendChild(h('section', { class: 'panel' },
-      h('h2', { text: 'In this lesson you will' }),
-      h('ul', {}, l.goals.map(function (g) { return h('li', { text: g }); })),
-      h('div', { class: 'timeline' },
-        h('div', { class: 't' }, h('b', { text: '3 min' }), h('span', { text: 'Warm-up' })),
-        h('div', { class: 't' }, h('b', { text: (readMin - 3) + ' min' }), h('span', { text: 'Read and listen' })),
-        h('div', { class: 't wide' }, h('b', { text: practiceMin + ' min' }), h('span', { text: 'Exercises and drills' })),
-        h('div', { class: 't' }, h('b', { text: '2 min' }), h('span', { text: 'Review and log' })))));
+    const main = h('div', { class: 'lesson-main' });
+    const side = h('div', { class: 'lesson-side' });
+    el.appendChild(h('div', { class: 'lesson-grid' }, main, side));
 
-    el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Warm-up' }), h('p', { text: l.warm })));
-    el.appendChild(h('section', { class: 'panel prose' }, h('h2', { text: 'Learn' }), l.learn.map(function (p) { return h('p', { text: p }); })));
+    main.appendChild(h('header', { class: 'lesson-head' },
+      h('a', { class: 'caption', href: '#path', text: 'Stage ' + l.stage.id + ' · Lesson ' + l.id }),
+      h('h1', { class: 't-title', text: l.title }),
+      h('p', { class: 'lesson-why', text: l.goals.join('. ') + '.' }),
+      h('p', { class: 'caption', text: 'Reading about ' + readMin + ' min · Practice about ' + practiceMin + ' min' + (l.stage.advanced ? ' · Advanced track' : '') })));
 
-    // metronome and keyboard
+    main.appendChild(h('div', { class: 'chunks' }, learn.slice(0, 2).map(function (p) {
+      const s = splitFirst(p);
+      return h('div', { class: 'chunk' }, h('div', { class: 'chunk-t', text: s[0] }), s[1] ? h('div', { class: 'chunk-d', text: s[1] }) : null);
+    })));
+
+    // warm-up, metronome, exercises and keyboard
     let bpm = 70;
     const mBtn = PP.btn('Start metronome', function () {
       const on = PP.metro.toggle(bpm, 4);
@@ -302,8 +329,9 @@ window.PP = window.PP || {};
     PP.metro.onStop = function () { mBtn.textContent = 'Start metronome'; };
     const bLab = h('span', { class: 'mono', text: bpm + ' bpm' });
     const bIn = h('input', { type: 'range', id: 'lesson-bpm', min: 40, max: 180, value: bpm, oninput: function (e) { bpm = +e.target.value; bLab.textContent = bpm + ' bpm'; PP.metro.setBpm(bpm); } });
-    el.appendChild(h('section', { class: 'panel' },
-      h('h2', { text: 'Exercises' }),
+    const firstEx = (l.ex || []).filter(function (x) { return x.play; })[0];
+    const exDD = dd('Warm-up and exercises', [
+      h('p', {}, h('b', { text: 'Warm-up: ' }), l.warm),
       h('div', { class: 'controls' }, mBtn, h('div', { class: 'field' }, h('label', { for: 'lesson-bpm', text: 'Metronome' }), bIn), bLab),
       l.ex.length ? h('div', { class: 'exlist' }, l.ex.map(function (ex, i) {
         // staves collects every exercise's staff so a new "Hear it" clears the old highlight.
@@ -320,45 +348,58 @@ window.PP = window.PP || {};
           staff ? staff.el : null,
           staff ? PP.mic.playAlong(ex.play, staff, cleanup) : null);
       })) : h('p', { class: 'muted', text: 'This lesson has no written exercises. Apply the method to your own repertoire.' }),
-      kb.el));
+      kb.el], { id: 'lesson-practice' });
+
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    main.appendChild(h('div', { class: 'lesson-actions' },
+      firstEx ? h('button', { class: 'btn', type: 'button', onclick: function () {
+        PP.audio.stopAll();
+        staves.forEach(function (st) { st.clear(); });
+        PP.playOn(kb, firstEx.play, firstEx.bpm || 90);
+      } }, PP.iconEl('play', 16), h('span', { text: 'Play example' })) : null,
+      h('button', { class: 'btn primary', type: 'button', text: 'Start practice', onclick: function () {
+        exDD.open = true;
+        exDD.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        kb.scrollToMiddle();
+      } })));
+    main.appendChild(h('div', { class: 'dd-group' }, exDD));
     kb.scrollToMiddle();
 
+    // side column: the remaining dropdowns, then the checklist
+    const group = h('div', { class: 'dd-group' });
+    const lk = l.links || {};
+    if (deeperP.length) group.appendChild(dd('Go deeper', paras(deeperP)));
     (l.widgets || []).forEach(function (w) {
       const n = widgetNode(w);
-      if (n) el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Try it' }), n));
+      if (n) group.appendChild(dd('Try it', n));
     });
-
-    // practice: the drills that train this lesson's skills
-    el.appendChild(h('section', { class: 'panel' },
-      h('h2', { text: drills.length ? 'Practice · about ' + drillMin + ' min' : 'Practice' }),
+    if (mistakeP.length) group.appendChild(dd('Common mistakes and fixes', paras(mistakeP)));
+    if (jazzP.length || lk.jazz) group.appendChild(dd('In jazz', [paras(jazzP),
+      lk.jazz ? h('div', { class: 'controls' }, PP.btn('Jazz Lab' + (lk.preset ? ': play along' : ''), function () { PP.openJazz(lk.jazz, lk.preset); })) : null]));
+    group.appendChild(dd(drills.length ? 'Practice drills · about ' + drillMin + ' min' : 'Practice drills',
       drills.length
-        ? h('div', { class: 'cards' }, drills.map(PP.drills.card))
-        : h('p', { class: 'muted' }, 'Repeat the exercises above at a slower tempo, then pick something from ', h('a', { href: '#drills', text: 'the drills' }), '.'),
-      drills.length ? h('p', { class: 'small muted' }, 'Do one or two a day rather than all at once. ', h('a', { href: '#drills', text: 'All drills' })) : null));
+        ? [h('div', { class: 'cards' }, drills.map(PP.drills.card)), h('p', { class: 'small muted' }, 'Do one or two a day rather than all at once. ', h('a', { href: '#drills', text: 'All drills' }))]
+        : h('p', {}, 'Repeat the exercises above at a slower tempo, then pick something from ', h('a', { href: '#drills', text: 'the drills' }), '.')));
+    group.appendChild(dd('Record yourself', PP.rec.panel(l.id, cleanup, { bpm: function () { return bpm; }, reference: firstEx ? function () { return { seq: firstEx.play, bpm: firstEx.bpm || 90 }; } : null })));
+    const notes = h('textarea', { id: 'lesson-notes', rows: 4, placeholder: 'What worked, what is hard, what to do next time…', oninput: function (e) { S().notes[l.id] = e.target.value; PP.store.save(); } });
+    notes.value = S().notes[l.id] || '';
+    group.appendChild(dd('Practice notes', [h('label', { class: 'sr', for: 'lesson-notes', text: 'Notes' }), notes], { open: !!S().notes[l.id] }));
+    const links = [];
+    if (lk.theory) { const t = PP.THEORY.filter(function (x) { return x.id === lk.theory; })[0]; if (t) links.push(h('a', { class: 'btn', href: '#theory-' + t.id, text: 'Theory: ' + t.title })); }
+    if (lk.ear) { const m = PP.ear.MODES.filter(function (x) { return x.id === lk.ear; })[0]; links.push(h('a', { class: 'btn', href: '#ear-' + lk.ear, text: 'Ear training: ' + (m ? m.title : 'Melody echo') })); }
+    if (links.length) group.appendChild(dd('Related', h('div', { class: 'controls' }, links)));
+    side.appendChild(ddTools(el));
+    side.appendChild(group);
 
-    // checklist
+    // checklist: same ids and saved state as before
     const checks = S().checks[l.id] = S().checks[l.id] || [];
-    el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'I can…' }),
+    side.appendChild(h('section', { class: 'got-it' }, h('h2', { class: 'caption', text: 'You have got it when' }),
       h('div', { class: 'checklist' }, l.check.map(function (c, i) {
         const cid = 'chk-' + i;
         return h('label', { class: 'check', for: cid }, h('input', { type: 'checkbox', id: cid, checked: checks[i] ? 'checked' : null, onchange: function (e) { checks[i] = e.target.checked; PP.store.save(); } }), h('span', { text: c }));
       }))));
+    side.appendChild(h('div', { class: 'controls lesson-done' }, doneBtn));
 
-    const notes = h('textarea', { id: 'lesson-notes', rows: 4, placeholder: 'What worked, what is hard, what to do next time…', oninput: function (e) { S().notes[l.id] = e.target.value; PP.store.save(); } });
-    notes.value = S().notes[l.id] || '';
-    const refEx = (l.ex || []).filter(function (x) { return x.play; })[0];
-    el.appendChild(PP.rec.panel(l.id, cleanup, { bpm: function () { return bpm; }, reference: refEx ? function () { return { seq: refEx.play, bpm: refEx.bpm || 90 }; } : null }));
-    el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Practice notes' }), h('label', { class: 'sr', for: 'lesson-notes', text: 'Notes' }), notes));
-
-    // links
-    const links = [];
-    const lk = l.links || {};
-    if (lk.theory) { const t = PP.THEORY.filter(function (x) { return x.id === lk.theory; })[0]; if (t) links.push(h('a', { class: 'btn', href: '#theory-' + t.id, text: 'Theory: ' + t.title })); }
-    if (lk.ear) { const m = PP.ear.MODES.filter(function (x) { return x.id === lk.ear; })[0]; links.push(h('a', { class: 'btn', href: '#ear-' + lk.ear, text: 'Ear training: ' + (m ? m.title : 'Melody echo') })); }
-    if (lk.jazz) links.push(PP.btn('Jazz Lab' + (lk.preset ? ': play along' : ''), function () { PP.openJazz(lk.jazz, lk.preset); }));
-    if (links.length) el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Related' }), h('div', { class: 'controls' }, links)));
-
-    el.appendChild(h('div', { class: 'controls sticky-done' }, doneBtn));
     el.appendChild(h('nav', { class: 'pager' },
       idx > 0 ? h('a', { href: hashFor(all[idx - 1].id), text: '← ' + all[idx - 1].id + ' ' + all[idx - 1].title }) : h('span'),
       idx < all.length - 1 ? h('a', { href: hashFor(all[idx + 1].id), text: all[idx + 1].id + ' ' + all[idx + 1].title + ' →' }) : h('span')));
