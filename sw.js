@@ -1,7 +1,7 @@
 /* sw.js: offline cache for Scratch to Changes.
    Bump VERSION whenever any file below changes; the app then offers "Update available, reload".
    Every app file must be listed. PROGRESS.md and other notes are deliberately left out. */
-const VERSION = 'v15';
+const VERSION = 'v16';
 const CACHE = 'stc-' + VERSION;
 const FILES = [
   './', 'index.html', 'style.css', 'components.css', 'layout.css', 'screens.css', 'icons.js', 'shell.js', 'comingsoon.js', 'manifest.webmanifest',

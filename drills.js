@@ -12,7 +12,7 @@
 
   const SKILL_NAMES = {
     scales: 'Scales', arpeggios: 'Arpeggios', chords: 'Chords', intervals: 'Intervals', rhythm: 'Rhythm', reading: 'Reading',
-    ear: 'Ear', voicings: 'Voicings', improvisation: 'Improvisation', technique: 'Technique', theory: 'Theory', analysis: 'Analysis'
+    ear: 'Ear', voicings: 'Voicings', improvisation: 'Improvisation', technique: 'Technique', theory: 'Theory', analysis: 'Analysis', fretboard: 'Fretboard', caged: 'CAGED'
   };
   const LEVEL_NAMES = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
 
@@ -20,13 +20,13 @@
 
   function log(id, minutes, bpm) {
     const s = S(), d = PP.today();
-    minutes = Math.max(1, Math.round(minutes || 1));
+    minutes = Math.max(0, Math.round(minutes || 0));
     const st = s.drills[id] = s.drills[id] || { n: 0, last: '', best: 0, hist: [] };
     st.n = (st.n || 0) + 1;
     st.last = d;
     if (bpm) st.best = Math.max(st.best || 0, bpm);
     st.hist = (st.hist || []).concat([{ d: d, min: minutes, bpm: bpm || 0 }]).slice(-20);
-    s.log[d] = (s.log[d] || 0) + minutes;
+    if (minutes) s.log[d] = (s.log[d] || 0) + minutes;
     PP.store.save();
     return st;
   }
@@ -55,23 +55,39 @@
       h('p', { class: 'muted small', text: doneLine(d.id) }));
   }
 
-  // Today's picks: drills from lessons you have finished or are on, least recently done first, one per skill.
+  // Drills for the current instrument (or both).
+  function forInst() {
+    const inst = PP.shell ? PP.shell.instrument() : 'piano';
+    return PP.DRILLS.filter(function (d) { return d.instrument === inst || d.instrument === 'both'; });
+  }
+
+  // Today's picks: one drill from each of the least-practised skills. Within a skill, prefer drills
+  // tied to lessons you have reached, then the least recently done.
   function forToday(n) {
-    n = n || 3;
+    n = n || 2;
     const s = S(), all = PP.allLessons ? PP.allLessons() : [];
-    let cur = all.filter(function (l) { return !s.done[l.id]; })[0];
+    const cur = all.filter(function (l) { return !s.done[l.id]; })[0];
     const reach = {};
     all.forEach(function (l) { if (s.done[l.id]) reach[l.id] = 1; });
     if (cur) reach[cur.id] = 1;
-    let pool = PP.DRILLS.filter(function (d) { return (d.lessonIds || []).some(function (id) { return reach[id]; }); });
-    if (pool.length < n) pool = PP.DRILLS.filter(function (d) { return d.level === 'beginner'; });
-    pool = pool.slice().sort(function (a, b) {
-      const la = (stats(a.id) || {}).last || '', lb = (stats(b.id) || {}).last || '';
-      return la < lb ? -1 : la > lb ? 1 : 0;
+    const pool = forInst();
+    if (!pool.length) return [];
+    const reached = function (d) { return (d.lessonIds || []).some(function (id) { return reach[id]; }); };
+    const done = {}, open = {};
+    pool.forEach(function (d) {
+      done[d.skill] = (done[d.skill] || 0) + ((stats(d.id) || {}).n || 0);
+      if (reached(d) || d.level === 'beginner') open[d.skill] = 1;
     });
-    const out = [], skills = {};
-    pool.forEach(function (d) { if (out.length < n && !skills[d.skill]) { skills[d.skill] = 1; out.push(d); } });
-    pool.forEach(function (d) { if (out.length < n && out.indexOf(d) < 0) out.push(d); });
+    const skills = Object.keys(open).sort(function (a, b) { return done[a] - done[b] || PP.DRILL_SKILLS.indexOf(a) - PP.DRILL_SKILLS.indexOf(b); });
+    const last = function (d) { return (stats(d.id) || {}).last || ''; };
+    const out = [];
+    skills.forEach(function (sk) {
+      if (out.length >= n) return;
+      const g = pool.filter(function (d) { return d.skill === sk; }).sort(function (a, b) {
+        return (reached(b) - reached(a)) || (last(a) < last(b) ? -1 : last(a) > last(b) ? 1 : 0);
+      });
+      if (g.length) out.push(g[0]);
+    });
     return out;
   }
 
@@ -161,9 +177,8 @@
       PP.session.start({ title: d.title, instructions: d.instructions.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n'), bpm: bpm,
         onFinish: function (min, b) {
           setBpm(b);
-          if (!min) return;
           const st = log(d.id, min, b);
-          msg.textContent = 'Logged ' + min + ' min at ' + b + ' bpm.' + (b >= st.best && b > 0 ? ' That is your best tempo so far.' : '');
+          msg.textContent = (min ? 'Logged ' + min + ' min at ' + b + ' bpm.' : 'Logged a round at ' + b + ' bpm (no time record).') + (b >= st.best && b > 0 ? ' That is your best tempo so far.' : '');
           statLine.textContent = doneLine(d.id);
           paintHist();
         } });
@@ -259,5 +274,5 @@
     runner(el, d, cleanup);
   }
 
-  PP.drills = { view: view, log: log, stats: stats, card: card, forToday: forToday, doneLine: doneLine, SKILL_NAMES: SKILL_NAMES, LEVEL_NAMES: LEVEL_NAMES };
+  PP.drills = { view: view, log: log, stats: stats, card: card, forToday: forToday, forInst: forInst, doneLine: doneLine, SKILL_NAMES: SKILL_NAMES, LEVEL_NAMES: LEVEL_NAMES };
 })(window.PP);

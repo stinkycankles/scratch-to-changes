@@ -29,7 +29,8 @@ test('every drill has the required fields', () => {
     assert.ok(d.title, d.id);
     assert.ok(PP.DRILL_LEVELS.includes(d.level), `${d.id}: level ${d.level}`);
     assert.ok(PP.DRILL_SKILLS.includes(d.skill), `${d.id}: skill ${d.skill}`);
-    assert.ok(d.minutes >= 1 && d.minutes <= 15, `${d.id}: minutes`);
+    assert.ok(d.minutes >= 2 && d.minutes <= 10, `${d.id}: minutes ${d.minutes}`);
+    assert.ok(['piano', 'guitar', 'both'].includes(d.instrument), `${d.id}: instrument ${d.instrument}`);
     assert.ok(Array.isArray(d.instructions) && d.instructions.length >= 2, `${d.id}: instructions`);
     assert.ok(d.check, `${d.id}: check`);
     for (const id of d.lessonIds || []) assert.ok(lessonIds.has(id), `${d.id}: unknown lesson ${id}`);
@@ -77,4 +78,9 @@ test('drill links are in-app hash routes with text', () => {
     assert.match(d.link.href, ROUTE, `${d.id}: ${d.link.href}`);
     assert.ok(d.link.text && d.link.text.length > 3, d.id);
   }
+});
+
+test('Phase 2 schema: 60+ piano drills, guitar skills listed', () => {
+  assert.ok(PP.DRILLS.filter((d) => d.instrument !== 'guitar').length >= 60);
+  for (const sk of ['fretboard', 'caged']) assert.ok(PP.DRILL_SKILLS.includes(sk), sk);
 });

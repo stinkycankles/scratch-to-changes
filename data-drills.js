@@ -2,7 +2,8 @@
    Fields:
      id, title
      level: beginner | intermediate | advanced
-     skill: scales | arpeggios | chords | intervals | rhythm | reading | ear | voicings | improvisation | technique | theory | analysis
+     instrument: piano | guitar | both (default piano)
+     skill: scales | arpeggios | chords | intervals | rhythm | reading | ear | voicings | improvisation | technique | theory | analysis | fretboard | caged
      minutes: 2-10 (a realistic time for one round)
      instructions: [steps]          check: how you know it went well
      targets: { start, goal, note } bpm to start at and aim for; note is a tip
@@ -1274,8 +1275,9 @@
     // END DRILLS
   ];
 
+  D.forEach(function (d) { d.instrument = d.instrument || 'piano'; });
   PP.DRILLS = D;
   PP.drillById = function (id) { for (let i = 0; i < D.length; i++) if (D[i].id === id) return D[i]; return null; };
-  PP.DRILL_SKILLS = ['scales', 'arpeggios', 'chords', 'intervals', 'rhythm', 'reading', 'ear', 'voicings', 'improvisation', 'technique', 'theory', 'analysis'];
+  PP.DRILL_SKILLS = ['scales', 'arpeggios', 'chords', 'intervals', 'rhythm', 'reading', 'ear', 'voicings', 'improvisation', 'technique', 'theory', 'analysis', 'fretboard', 'caged'];
   PP.DRILL_LEVELS = ['beginner', 'intermediate', 'advanced'];
 })(window.PP);
