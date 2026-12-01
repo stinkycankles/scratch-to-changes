@@ -81,30 +81,13 @@ li { margin-bottom: 4px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* ---- shell ---- */
-.app { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100%; }
-.rail { position: sticky; top: 0; height: 100vh; padding: max(24px, env(safe-area-inset-top)) 20px 24px max(20px, env(safe-area-inset-left)); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 28px; background: var(--surface); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
 .brand-mark { display: inline-flex; position: relative; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; }
 .brand-mark i { flex: 1; border-right: 1.5px solid var(--ink); }
 .brand-mark i:last-child { border-right: 0; }
 .brand-mark i.b { background: var(--ink); height: 62%; flex: 0 0 5px; margin: 0 -2.5px; z-index: 1; border: 0; }
 .brand-name { font: 500 20px/1 var(--display); letter-spacing: -0.02em; }
-.rail nav { display: flex; flex-direction: column; gap: 2px; }
-.rail nav a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 500; border-left: 3px solid transparent; }
-.rail nav a:hover { background: var(--paper); color: var(--ink); }
-.rail nav a.on { color: var(--ink); border-left-color: var(--accent); background: var(--soft); font-weight: 500; }
-.rail-foot { margin-top: auto; font-size: 13px; color: var(--muted); }
-main { padding: 28px max(clamp(16px, 4vw, 48px), env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(clamp(16px, 4vw, 48px), env(safe-area-inset-left)); max-width: 1040px; width: 100%; outline: none; }
 
-@media (max-width: 860px) {
-  .app { grid-template-columns: minmax(0, 1fr); }
-  .rail { position: static; height: auto; flex-direction: row; align-items: center; gap: 14px; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); border-right: 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-  .brand-name { font-size: 17px; }
-  .rail nav { flex-direction: row; overflow-x: auto; gap: 4px; flex: 1 1 100%; order: 3; padding-bottom: 2px; }
-  .rail nav a { white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; border-radius: 6px; padding: 7px 10px; }
-  .rail nav a.on { border-bottom-color: var(--accent); }
-  .rail-foot { display: none; }
-}
 
 /* ---- page parts ---- */
 .page-head { margin-bottom: 22px; }

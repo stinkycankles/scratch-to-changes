@@ -505,7 +505,8 @@ window.PP = window.PP || {};
     const r = parse(), el = root();
     el.innerHTML = '';
     const v = r.v;
-    if (v === 'path') pathView(el);
+    if (PP.shell && PP.shell.route(v, r, el)) { /* shell routes: pick, more, piano, guitar */ }
+    else if (v === 'path') pathView(el);
     else if (v === 'lesson') lessonView(el, r.id);
     else if (v === 'theory') (r.id ? theoryTopic(el, r.id) : theoryIndex(el));
     else if (v === 'ear') (r.id ? PP.ear.modeView(el, r.id, cleanup) : PP.ear.indexView(el));
@@ -516,12 +517,7 @@ window.PP = window.PP || {};
     else if (v === 'keys') keysView(el);
     else if (v === 'settings') settingsView(el);
     else homeView(el);
-    const active = ['path', 'lesson'].indexOf(v) >= 0 ? 'path' : v === 'read' ? 'drills' : NAV.some(function (n) { return n[0] === v; }) ? v : 'home';
-    Array.prototype.forEach.call(document.querySelectorAll('.rail nav a'), function (a) {
-      const on = a.dataset.v === active;
-      a.classList.toggle('on', on);
-      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
+    PP.shell.mark(['path', 'lesson'].indexOf(v) >= 0 ? 'path' : v === 'read' ? 'drills' : v);
     window.scrollTo(0, 0);
   };
   PP.NAV = NAV;

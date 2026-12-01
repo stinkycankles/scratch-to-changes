@@ -1,9 +1,6 @@
 /* main.js: navigation, computer-keyboard piano, boot. */
 (function (PP) {
-  const nav = document.getElementById('nav');
-  PP.NAV.forEach(function (n) {
-    nav.appendChild(PP.h('a', { href: '#' + n[0], 'data-v': n[0], text: n[1] }));
-  });
+  PP.shell.build();
   window.addEventListener('hashchange', PP.render);
 
   const MAP = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12, o: 13, l: 14, p: 15, ';': 16 };

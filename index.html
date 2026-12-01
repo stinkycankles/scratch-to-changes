@@ -16,6 +16,7 @@
 <title>Scratch to Changes</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="layout.css">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -28,8 +29,12 @@
     <nav id="nav" aria-label="Sections"></nav>
     <p class="rail-foot">Piano from the first note to improvisation.</p>
   </aside>
-  <main id="view" tabindex="-1"></main>
+  <div class="main-col">
+    <header class="appbar" id="appbar"></header>
+    <main id="view" tabindex="-1"></main>
+  </div>
 </div>
+<nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
 <script src="icons.js"></script>
 <script src="music.js"></script>
 <script src="audio.js"></script>
@@ -49,6 +54,7 @@
 <script src="drills.js"></script>
 <script src="reading.js"></script>
 <script src="views.js"></script>
+<script src="shell.js"></script>
 <script src="pwa.js"></script>
 <script src="main.js"></script>
 </body>
