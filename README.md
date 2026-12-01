@@ -1,6 +1,6 @@
 # Scratch to Changes
 
-A piano course from first note to jazz improvisation, with guitar on the way (its pages say Coming soon for now). Plain HTML, CSS and JavaScript. No build step, no dependencies. It works offline and installs as an app (PWA).
+A piano and guitar course from first note to jazz improvisation. Switch instrument from the app bar; each has its own progress. Plain HTML, CSS and JavaScript. No build step, no dependencies. It works offline and installs as an app (PWA).
 
 Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000. The service worker, mic and install prompt need http://localhost or HTTPS, so opening `index.html` as a file only gives you the basics.
 
@@ -15,12 +15,16 @@ Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000.
 - **Recordings**: takes per lesson or drill, kept in IndexedDB on this device only. There's a compare view and an export.
 - **Settings**: JSON export/import with a safe merge and one-step undo, plus optional cross-device sync with a sync code (`sync-server/`, a Cloudflare Worker).
 
+- **Guitar**: standard tuning only. Its own course (`data-guitar-lessons.js`), 65 guitar drills with a fretboard runner, a Jazz Lab with drop 2/3 voicings, comping and a motif lab, and fretboard examples in the shared Theory topics. Notation, tab or both can be chosen on any staff, and the choice is remembered.
+
 ## Structure
 - `music.js`  note spelling, chords, scales, voicings (no DOM, no audio)
+- `gtr-engine.js`  guitar fretboard maths, tab sequence syntax, voicing search
+- `fretboard.js`, `tab.js`, `jazz-gtr.js`, `reading-gtr.js`  fretboard renderer, tab engraver, guitar jazz lab and readers
 - `audio.js`  Web Audio synth (piano, bass, drums), sequence player, metronome, backing band, recording mix
 - `ui.js`     DOM helper, localStorage store (`PP.store`), playable keyboard, staff drawing, theory widgets
 - `notation.js`  SVG staff engraver
-- `data-lessons.js`, `data-theory.js`, `data-drills.js`, `data-standards.js`  all course content
+- `data-lessons.js`, `data-guitar-lessons.js`, `data-theory.js`, `data-drills.js`, `data-guitar-drills*.js`, `data-standards.js`  all course content
 - `drills.js`, `reading.js`, `analysis.js`, `ear.js`, `jazz.js`  the practice tools
 - `mic.js`, `recorder.js`  microphone input and recordings
 - `backup.js`, `sync.js`  export/import and sync

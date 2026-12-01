@@ -12,20 +12,20 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] 3 Drills tab: real library on piano (pills, search, rows, random, group by skill); guitar stays Coming soon, sw v18
   - [x] 4 Rewrite 39 lessons short-on-top, one stage per commit: [x]1 [x]2 [x]3 [x]4 [x]5 [x]6 [x]7 [x]8
   - [x] 5 Finish: sweep 1857 routes x 4 sizes x 2 themes, 0 JS errors; drill logging in all 3 modes checked; docs updated
-- [~] Phase 3: notation, tab and guitar (Part A done; Part B steps 6-9 pending)
+- [x] Phase 3: notation, tab and guitar (Parts A and B done, sw v42)
   - [x] A1 notation + tab renderer (tab.js, PP.score; Notation/Tab/Both per instrument in pref.score; guitar staff 8va; play strings take S/F, NAME@S, h/p/s/b/bh/r/v, !pm !lr !st !ar)
   - [x] A2 reading practice (reading.js + reading-gtr.js: note/interval/chord/rhythm readers, guitar fretboard-notes and read-tab, PP.Fretboard, weak notes weighted, per-instrument stats, drills skill reading; sw v28)
   - [x] A3 guitar engine + plucked voice
   - [x] A4 fretboard tool (fretboard.js: explore scales/chords, CAGED/boxes/positions, find a note, quiz, lefty; sw v30)
   - [x] A5 verify, commit
   - [x] B6 guitar course in data-guitar-lessons.js (PP.GSTAGES, ids g<stage>.<n>), one stage per commit: [x]1 fretboard map + tab + notation [x]2 open chords [x]3 barre [x]4 scales+rhythm [x]5 CAGED+positions [x]6 triads/arpeggios/7ths [x]7 drop2/3, ii-V-I, comping [x]8 improv, chord-melody, own tune
-  - [x] B7 guitar drills (65 in data-guitar-drills*.js, runner uses fretboard)  [x] B8 guitar jazz lab (jazz-gtr.js, jazzKb adapter, sw v41)  [x] B9 theory fretboard examples (widgetKb in ui.js, sw v42)  [ ] finish: sweep, docs
+  - [x] B7 guitar drills (65 in data-guitar-drills*.js, runner uses fretboard)  [x] B8 guitar jazz lab (jazz-gtr.js, jazzKb adapter, sw v41)  [x] B9 theory fretboard examples (widgetKb in ui.js, sw v42)  [x] finish: sweep, docs
 - [ ] Phase 4: microphone and recording
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 3 finish: full sweep, README/CLAUDE.md, final report.
+Phase 4: microphone and recording (guitar side included). Phase 3 is done.
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.
