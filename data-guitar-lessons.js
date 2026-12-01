@@ -122,3 +122,135 @@ PP.GSTAGES.push(
     ]
   }
 );
+
+/* Stage 2: open chords. Shapes are written once as string/fret stacks and reused in the play strings. */
+(function () {
+  const SH = {
+    Em: '6/0+5/2+4/2+3/0+2/0+1/0', Am: '5/0+4/2+3/2+2/1+1/0', E: '6/0+5/2+4/2+3/1+2/0+1/0',
+    A: '5/0+4/2+3/2+2/2+1/0', D: '4/0+3/2+2/3+1/2', C: '5/3+4/2+3/0+2/1+1/0', G: '6/3+5/2+4/0+3/0+2/0+1/3',
+    Dm: '4/0+3/2+2/3+1/1', E7: '6/0+5/2+4/0+3/1+2/0+1/0', A7: '5/0+4/2+3/0+2/2+1/0', D7: '4/0+3/2+2/1+1/2',
+    G7: '6/3+5/2+4/0+3/0+2/0+1/1', B7: '5/2+4/1+3/2+2/0+1/2', Cmaj7: '5/3+4/2+3/0+2/0+1/0',
+    Am7: '5/0+4/2+3/0+2/1+1/0', Dm7: '4/0+3/2+2/1+1/1', Em7: '6/0+5/2+4/0+3/0+2/0+1/0', Fmaj7: '4/3+3/2+2/1+1/0'
+  };
+  // seq('Em:2 Am:2') makes one strummed event per chord
+  const seq = (s) => s.trim().split(/\s+/).map((t) => { const p = t.split(':'); return SH[p[0]] + '!st:' + (p[1] || 4); }).join(' ');
+  // pick('Em') plays the chord one string at a time, low to high, so each string can be checked
+  const pick = (n) => SH[n].split('+').map((x) => x + ':0.5').join(' ');
+  const blues = 'A7:4 A7:4 A7:4 A7:4 D7:4 D7:4 A7:4 A7:4 E7:4 D7:4 A7:4 E7:4';
+
+  PP.GSTAGES.push({
+    id: 2, title: 'Open Chords', weeks: 'Weeks 3–5', level: 'Beginner',
+    blurb: 'The first chords every guitarist uses, how to make them ring clean, and how to change between them in time.',
+    lessons: [
+      {
+        id: 'g2.1', title: 'Em and Am: your first chords', mins: 20,
+        goals: ['Fret Em and Am so every string rings', 'Strum only the strings the chord uses', 'Change between Em and Am in time'],
+        warm: 'Shake out your hands, then press one finger at the second fret of the A string and pluck it. Aim for a clear note with no buzz.',
+        why: 'Em and Am each need only two or three fingers, so you can focus on the hard part: pressing near the fret and keeping the other strings clear.',
+        chunks: [
+          { t: 'Press just behind the fret', d: 'Place the tip of your finger right behind the fret wire, not on top of it and not in the middle of the gap. You need much less pressure than you think. Arch the finger so it does not touch the string next door.', eg: 'Pluck each string of Em one at a time and fix any that buzz or sound dead.', play: pick('Em') },
+          { t: 'Em: two fingers', d: 'Middle finger on the A string, second fret. Ring finger on the D string, second fret. All six strings ring, so strum from the low E to the high E.', eg: 'Em has the notes E, G and B. It is a minor chord: dark and calm.', play: SH.Em + '!st:4' },
+          { t: 'Am: three fingers', d: 'Index on the B string, first fret. Middle on the D string, second fret. Ring on the G string, second fret. Leave the low E string out: start your strum on the A string.', eg: 'Am has the notes A, C and E.', play: SH.Am + '!st:4' },
+          { t: 'Change with one bar of rest', d: 'Play four strums of Em, lift both fingers together, then place the Am shape in one move. Do not hunt for each finger. Keep the beat even, and pause between chords at first if you need to.', eg: 'Em for a bar, Am for a bar, round and round.', play: seq('Em:4 Am:4 Em:4 Am:4') }
+        ],
+        more: {
+          deeper: 'Em and Am are neighbours. The two fingers of Em on the D and G strings move over together into Am, and the index finger joins on the B string. Seeing chords as shapes that move as a unit is how changes get faster.',
+          works: 'A chord rings when each fretted string is pressed just behind its fret and no finger touches a neighbouring string. Light pressure close to the fret gives a clean tone with less effort than pressing hard in the middle.',
+          example: 'Play Em, then Am, and listen for what stays the same: the open high E string rings in both, and E is the root of one and the fifth of the other.',
+          mistakes: ['Flat fingers that mute the next string. Fix: arch the fingers and press with the tips.', 'Strumming all six strings of Am. Fix: start on the A string and let the low E go silent.', 'Pressing hard and tensing the wrist. Fix: lighten up until the note just begins to buzz, then add a touch more.'],
+          jazz: 'Em and Am become Em7 and Am7 by lifting one finger, so these two shapes are already the start of your jazz voicings.'
+        },
+        ex: [
+          { t: 'Em one string at a time', d: 'Pick each string of Em low to high. Fix any buzz before you strum.', play: pick('Em'), bpm: 60 },
+          { t: 'Am one string at a time', d: 'Pick the five strings of Am. Check that your index finger leaves the high E string free.', play: pick('Am'), bpm: 60 },
+          { t: 'Em to Am, four beats each', d: 'Strum four times on each chord. Pause between if you need to.', play: seq('Em:4 Am:4 Em:4 Am:4'), bpm: 60 },
+          { t: 'Em to Am, two beats each', d: 'Same changes, twice as often.', play: seq('Em:2 Am:2 Em:2 Am:2 Em:2 Am:2'), bpm: 60 }
+        ],
+        check: ['Every string rings in Em', 'I leave the low E string out of Am', 'I can change Em to Am once per bar without stopping the beat'],
+        links: { theory: 'triads' }
+      },
+      {
+        id: 'g2.2', title: 'The major chords: E, A, D, C, G', mins: 25,
+        goals: ['Fret E, A, D, C and G', 'Know which strings to strum for each', 'Hear the difference between major and minor'],
+        warm: 'Play Em, then Am, once each, and listen to the minor sound. This lesson adds its brighter opposite.',
+        why: 'Major chords sound bright and settled. With E, A, D, C and G you can play thousands of songs and begin to hear how chords relate.',
+        chunks: [
+          { t: 'E and A', d: 'E is Em with your index finger added on the G string, first fret: that one finger turns minor into major. A puts three fingers side by side on the second fret of the D, G and B strings; strum from the A string.', eg: 'Play Em then E, and Am then A. Hear how one changed note brightens the chord.', play: SH.Em + '!st:2 ' + SH.E + '!st:2' },
+          { t: 'D: four strings only', d: 'Strum from the open D string down. Index on the G string, second fret. Ring on the B string, third fret. Middle on the high E, second fret. The two low strings stay silent.', eg: 'D is a small triangle of fingers on the top three strings.', play: SH.D + '!st:4' },
+          { t: 'C: a staircase', d: 'Ring finger on the A string, third fret. Middle on the D string, second fret. Index on the B string, first fret. The fingers step down one string at a time. Skip the low E.', eg: 'C has the notes C, E and G.', play: SH.C + '!st:4' },
+          { t: 'G: a big stretch', d: 'A common fingering is middle on the low E, third fret; index on the A string, second fret; ring on the high E, third fret. All six strings ring. If the stretch is too wide, try ring on the low E and middle on the A string.', eg: 'G has the notes G, B and D.', play: SH.G + '!st:4' },
+          { t: 'Sort by sound', d: 'Play E then Em, and A then Am. Major chords sound bright and open, minor chords darker. The difference is one note: the third of the chord moves down a half step.', eg: 'E has G sharp, Em has G natural.', play: SH.E + '!st:2 ' + SH.Em + '!st:2 ' + SH.A + '!st:2 ' + SH.Am + '!st:2' }
+        ],
+        more: {
+          deeper: 'Open chords use open strings, so you cannot slide them up the neck. In stage 3 you will turn the E and A shapes into barre chords by using your first finger in place of the nut.',
+          works: 'A major chord is a root, a major third (four half steps up) and a fifth (seven half steps up). A minor chord lowers the third by one half step. On the guitar that one note often means moving a single finger.',
+          example: 'G, C, D and Em all belong to the key of G. Strum them in any order and the result sounds like one song.',
+          mistakes: ['Strumming strings the chord does not use. Fix: aim the first strum at the right string.', 'Letting the thumb creep over the neck in C and G. Fix: keep the thumb behind the neck, near the middle.'],
+          jazz: 'These open chords become jazz voicings once you add sevenths. Jazz guitarists often play only the middle three or four strings of a shape.'
+        },
+        ex: [
+          { t: 'Em and E, Am and A', d: 'Strum one bar on each chord and listen to the minor to major shift.', play: seq('Em:4 E:4 Am:4 A:4'), bpm: 60 },
+          { t: 'D, A, E, A', d: 'A common set of three chords. Change once per bar.', play: seq('D:4 A:4 E:4 A:4'), bpm: 60 },
+          { t: 'C and G', d: 'Move between these two. Keep the ring finger as an anchor if it helps.', play: seq('C:4 G:4 C:4 G:4'), bpm: 60 },
+          { t: 'One string at a time: G', d: 'Pick each string of G and fix any buzz or dead strings.', play: pick('G'), bpm: 60 }
+        ],
+        check: ['I can play E, A, D, C and G', 'I know which strings to leave out of D, C and A', 'I can hear the difference between major and minor'],
+        links: { theory: 'triads', ear: 'triads' }
+      },
+      {
+        id: 'g2.3', title: 'Seventh chords: E7, A7, D7, G7, B7', mins: 20,
+        goals: ['Play the open dominant seventh chords', 'Hear the pull of a seventh chord toward its home chord', 'Play Dm7, Am7, Em7 and Cmaj7'],
+        warm: 'Play E, then E7. Listen to the extra note that adds a little tension.',
+        why: 'Seventh chords add colour, and they are the sound of blues and jazz. Dominant sevenths especially pull toward the next chord.',
+        chunks: [
+          { t: 'E7 and A7: lift a finger', d: 'To get E7 from E, lift your ring finger off the D string so it rings open. To get A7 from A, lift your ring finger off the G string. The note you free is the flat seventh.', eg: 'E7 has E, G sharp, B and D. The D is the seventh.', play: SH.E + '!st:2 ' + SH.E7 + '!st:2 ' + SH.A + '!st:2 ' + SH.A7 + '!st:2' },
+          { t: 'D7 and G7', d: 'D7: index on the B string at the first fret, middle on the G string at the second fret, ring on the high E string at the second fret. G7 is G with the high E string fretted at the first fret instead of the third.', eg: 'Both have a flat seventh and a restless, leaning sound.', play: SH.D7 + '!st:2 ' + SH.G7 + '!st:2' },
+          { t: 'B7: the odd one', d: 'Index on the D string, first fret. Middle on the A string, second fret. Ring on the G string, second fret. Little finger on the high E string, second fret. The B string rings open. B7 pulls strongly to E.', eg: 'B7 to E is one of the most common endings in folk and rock.', play: SH.B7 + '!st:2 ' + SH.E + '!st:2' },
+          { t: 'Am7, Dm7, Em7 and Cmaj7', d: 'Am7 is Am with the ring finger lifted. Em7 is Em with the ring finger lifted. Cmaj7 is C with the index finger lifted. Dm7 is Dm with the little finger swapped for the index on the first fret of the B and high E strings.', eg: 'Cmaj7 sounds soft and dreamy.', play: SH.Am7 + '!st:2 ' + SH.Dm7 + '!st:2 ' + SH.Em7 + '!st:2 ' + SH.Cmaj7 + '!st:2' }
+        ],
+        more: {
+          deeper: 'A dominant seventh is a major triad plus the flat seventh. The third and the flat seventh form a tritone, the most unstable interval in the key, and that tension wants to resolve.',
+          works: 'In the key of G, D7 leads strongly back to G: its third (F sharp) pulls up to G, and its seventh (C) pulls down to B. The same pull drives every jazz ii-V-I.',
+          example: 'Am7, D7, G is a ii-V-I in G, played entirely with open chords.',
+          mistakes: ['Lifting a finger only part way so it mutes the string. Fix: lift it clear of the strings.', 'Treating a seventh chord as a new shape. Fix: build each from its triad and change one finger.'],
+          jazz: 'Cmaj7, Dm7, Em7, Fmaj7, G7 and Am7 are the chords of C major with sevenths: the harmonised major scale most jazz standards are built on.'
+        },
+        ex: [
+          { t: 'Major to seventh', d: 'Play E, then E7; A, then A7. Listen for the extra tension.', play: seq('E:2 E7:2 A:2 A7:2'), bpm: 60 },
+          { t: 'Seventh to its home chord', d: 'Play each dominant seventh, then the chord it leads to.', play: seq('D7:4 G:4 B7:4 E:4'), bpm: 60 },
+          { t: 'Em7, Am7, D7, G', d: 'A short path home. One chord per bar.', play: seq('Em7:4 Am7:4 D7:4 G:4'), bpm: 60 },
+          { t: 'Dm7, G7, Cmaj7', d: 'The ii-V-I in open C. Slow, one chord per bar.', play: seq('Dm7:4 G7:4 Cmaj7:4 Cmaj7:4'), bpm: 60 }
+        ],
+        check: ['I can play E7, A7, D7, G7 and B7', 'I can play Am7, Dm7, Em7 and Cmaj7', 'I can hear a seventh chord lean toward the next chord'],
+        links: { theory: 'seventh-chords', ear: 'sevenths' }
+      },
+      {
+        id: 'g2.4', title: 'Chord changes and your first progressions', mins: 25,
+        goals: ['Use anchor fingers and shape shortcuts to change faster', 'Play I IV V in G, C and A', 'Play a twelve-bar blues in A'],
+        warm: 'Set a metronome to 60. Play Em and Am once per bar for one minute without stopping, even if a chord is incomplete.',
+        why: 'Playing chords one at a time is only the start. Songs are progressions, and speed comes from small habits: look ahead, share fingers, keep time.',
+        chunks: [
+          { t: 'Look ahead, keep time', d: 'Keep the beat steady even if a chord is wrong. Your eyes and mind should already be on the next chord while you play the current one.', eg: 'A wrong chord in time beats a right chord out of time.', play: seq('G:4 C:4 G:4 D:4') },
+          { t: 'I IV V: three chords, thousands of songs', d: 'In any key, the chords built on the first, fourth and fifth notes of the scale go together. In G that is G, C and D. In A it is A, D and E. In C it is C, F and G.', eg: 'G, C, D, G is the shape of countless songs.', play: seq('G:4 C:4 D:4 G:4') },
+          { t: 'Shared fingers and anchors', d: 'When two chords share a finger position, keep that finger down. Am to Am7 changes one finger only. G to Em keeps the middle and index fingers on the same strings if you use the second fingering of G.', eg: 'From Am to Am7, lift one finger and nothing else moves.', play: seq('Am:2 Am7:2 Am:2 Am7:2') },
+          { t: 'Twelve-bar blues in A', d: 'Four bars of A, two of D, two of A, then E, D, A and E. This sequence is the backbone of blues, rock and jazz blues, and it uses chords you already know.', eg: 'Count twelve bars, then start again.', play: seq(blues) }
+        ],
+        more: {
+          deeper: 'The roman numerals I IV V name the position of the chord in the key, not its letter. Hearing a progression by number lets you play it in any key.',
+          works: 'Changes get faster when you reduce movement: take the shortest path between shapes, keep shared fingers down, and place all fingers at the same moment instead of one by one.',
+          example: 'Play the blues again in E with E7, A7 and B7. You already know all three shapes.',
+          mistakes: ['Watching the strumming hand instead of the chord hand. Fix: the strumming hand learns by feel.', 'Speeding up before the change is clean. Fix: slow down and play the change on its own ten times.'],
+          jazz: 'A jazz blues swaps these chords for ones with more movement, but the twelve-bar shape is the same. The skeleton you learn here appears in every blues you will play.'
+        },
+        ex: [
+          { t: 'G, C, D, G', d: 'I IV V I in G. One chord per bar.', play: seq('G:4 C:4 D:4 G:4'), bpm: 70 },
+          { t: 'C, F, G, C', d: 'I IV V I in C, using the four-string Fmaj7 in place of F.', play: seq('C:4 Fmaj7:4 G7:4 C:4'), bpm: 70 },
+          { t: 'A, D, E, A', d: 'I IV V I in A.', play: seq('A:4 D:4 E:4 A:4'), bpm: 70 },
+          { t: 'Twelve-bar blues in A', d: 'Play through the whole form without stopping.', play: seq(blues), bpm: 80 }
+        ],
+        check: ['I can play I IV V in at least three keys', 'I can keep the beat through a wrong chord', 'I can play a twelve-bar blues in A'],
+        links: { theory: 'cadences', ear: 'progressions' }
+      }
+    ]
+  });
+})();
