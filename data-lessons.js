@@ -811,11 +811,17 @@ PP.STAGES = [
         id: '8.1', title: 'Writing a melody: motif to phrase', mins: 40,
         goals: ['Invent a two- to four-note motif', 'Extend it to a 4-bar phrase', 'Write question and answer phrases'],
         warm: 'Improvise over a chord loop for five minutes.',
-        learn: [
-          'Start with rhythm. A memorable melody usually has a clear rhythmic motif that returns. Choose a shape (up, down, leap, step) and repeat it with changes.',
-          'A four-bar phrase often asks a question (ending away from home) and the next four bars answer (ending on the tonic). Keep the highest note for one important moment.',
-          'Use the Motif Lab to generate and transform ideas. Do not accept the first result. Edit until you can sing it.'
+        why: 'A melody people remember is built from a small idea used well. Starting from a motif gives your tune a shape you can develop instead of a blank page.',
+        chunks: [
+          { t: 'Start with rhythm', d: 'A strong motif usually has a clear rhythm first. Pick two to four notes and a shape: up, down, a leap or a step.', eg: 'Short-short-long: E G A, with A held for two beats.' },
+          { t: 'Repeat and change', d: 'Play the motif again with one change: a new pitch, a new rhythm or a new direction.', eg: 'E G A, then F A B, then E G A with the last note cut short.' },
+          { t: 'Question and answer', d: 'A four-bar phrase can end away from home, like a question. The next four bars answer by ending on the tonic.', eg: 'Phrase 1 ends on D over G7. Phrase 2 ends on C over Cmaj7.' },
+          { t: 'Save the high point', d: 'Keep the highest note for one important moment, usually near the end of the second phrase.', eg: 'Reach the top A once, in bar 6, then fall back to C.' }
         ],
+        more: {
+          example: 'Use the Motif Lab to generate and transform ideas. Do not keep the first result; edit it until you can sing it.',
+          mistakes: ['Writing a new idea every bar. Fix: one motif, changed a little each time, is easier to remember.']
+        },
         ex: [],
         check: ['I wrote a motif I can sing', 'I wrote a question-and-answer phrase', 'I used a transformation'],
         links: { jazz: 'compose' }
@@ -824,11 +830,17 @@ PP.STAGES = [
         id: '8.2', title: 'Harmonizing a melody', mins: 40,
         goals: ['Pick chords that fit melody notes', 'Control the harmonic rhythm', 'End phrases with a cadence'],
         warm: 'ii–V–I in your three best keys.',
-        learn: [
-          'For each strong beat, find chords that contain the melody note as a chord tone, or as an extension. Choose the one that gives a natural bass motion. Typically change chords once or twice a bar.',
-          'End phrases with a cadence: ii–V–I for a strong close, or V–I. Use the vi chord (a deceptive cadence) to delay the ending.',
-          'Test the result by playing the chords alone. If they sound like a song without the melody, you have a good progression.'
+        why: 'Choosing your own chords turns a tune into a piece. A few simple rules let you harmonize any melody so it sounds intentional.',
+        chunks: [
+          { t: 'Melody note in the chord', d: 'On each strong beat, pick a chord that contains the melody note as a chord tone or an extension.', eg: 'Melody E: Cmaj7 (3rd), Am7 (5th) or Dm9 (9th).' },
+          { t: 'Harmonic rhythm', d: 'Change chords once or twice a bar. Faster changes sound busy; slower ones sound calm.', eg: 'One chord per bar in the A section, two per bar at the cadence.' },
+          { t: 'End with a cadence', d: 'Close phrases with ii–V–I or V–I. Swap the I for vi to delay the ending (a deceptive cadence).', eg: 'Dm7 G7 Cmaj7 to finish; Dm7 G7 Am7 to keep going.' },
+          { t: 'Test the chords alone', d: 'Play only the chords. If they sound like a song without the melody, the progression is working.', eg: 'Loop the eight bars of chords in the Jazz Lab band.' }
         ],
+        more: {
+          works: 'A smooth bass line ties the choices together. When two chords both fit a note, pick the one whose root moves by a fourth or a step from the last.',
+          mistakes: ['Choosing a chord for every melody note. Fix: harmonize strong beats only and let passing notes pass.']
+        },
         ex: [],
         check: ['I harmonized a 4-bar melody', 'I used a ii–V–I cadence', 'The chords work alone'],
         links: { theory: 'diatonic', jazz: 'compose' }
@@ -837,11 +849,18 @@ PP.STAGES = [
         id: '8.3', title: 'Reharmonization', mins: 40,
         goals: ['Use secondary dominants', 'Use the tritone substitution and related ii chords', 'Borrow chords from the parallel minor'],
         warm: 'Play a standard progression, then change one chord.',
-        learn: [
-          'A secondary dominant is the V7 of a chord other than I. In C, A7 leads to Dm7 (V7/ii). Insert it before the target: Cmaj7 A7 Dm7 G7. You can also put a related ii in front of any dominant: the m7 chord a fifth above that dominant’s root. A7’s related ii is Em7, so Cmaj7 Em7 A7 Dm7 G7 turns the secondary dominant into its own little ii–V.',
-          'The tritone substitution swaps V7 for ♭II7 (D♭7 for G7). Modal interchange borrows chords from the parallel minor, such as iv (Fm7) and Dm7♭5 in place of Dm7. ♭VII7 (B♭7) is best heard as the backdoor dominant: Fm7 B♭7 Cmaj7 (iv7 ♭VII7 I) resolves to I like a V7 does.',
-          'Change one chord per phrase and listen. Keep the changes that you can hear as improvements.'
+        why: 'Reharmonization gives an old melody new colour. Each technique here is a small change you can hear and keep or undo.',
+        chunks: [
+          { t: 'Secondary dominants', d: 'A secondary dominant is the V7 of a chord other than I. Put it just before its target.', eg: 'In C, A7 is V7 of Dm7: Cmaj7 A7 Dm7 G7.' },
+          { t: 'Related ii chords', d: 'Put the m7 chord a fifth above any dominant’s root in front of it, so the dominant becomes its own little ii–V.', eg: 'A7’s related ii is Em7: Cmaj7 Em7 A7 Dm7 G7.' },
+          { t: 'Tritone substitution', d: 'Swap V7 for the dominant a tritone away, ♭II7. The bass then falls by half steps.', eg: 'Dm7 D♭7 Cmaj7 instead of Dm7 G7 Cmaj7.' },
+          { t: 'Borrowed chords', d: 'Modal interchange borrows chords from the parallel minor. ♭VII7 after iv works as a backdoor dominant into I.', eg: 'Fm7 for Fmaj7, Dm7♭5 for Dm7, or Fm7 B♭7 Cmaj7.' },
+          { t: 'One change per phrase', d: 'Change one chord at a time and listen. Keep only the changes you can hear as improvements.', eg: 'Try A7 in bar 2 first; add D♭7 later if the A7 works.' }
         ],
+        more: {
+          works: 'Each substitute keeps a strong pull to the next chord. A7 leads to Dm7 just as G7 leads to C, and D♭7 shares G7’s guide tones, B and F.',
+          mistakes: ['Reharmonizing every bar until the tune disappears. Fix: check that the melody note still fits each new chord.']
+        },
         ex: [
           { t: 'Cmaj7 A7 Dm7 G7', d: 'The turnaround with a secondary dominant.', play: 'C4+E4+G4+B4:2 A3+C#4+E4+G4:2 D4+F4+A4+C5:2 G3+B3+D4+F4:2', bpm: 90 }
         ],
@@ -852,11 +871,17 @@ PP.STAGES = [
         id: '8.4', title: 'Song forms and lead sheets', mins: 35,
         goals: ['Know 12-bar, AABA and ABAC forms', 'Write a lead sheet', 'Choose a form for your tune'],
         warm: 'Play the blues and a rhythm-changes A section.',
-        learn: [
-          'Common forms: the 12-bar blues, the 32-bar AABA (two A sections, a contrasting bridge, then A again) and ABAC. A section is usually 8 bars, but 4 and 16 are common.',
-          'A lead sheet has the title, key, tempo or feel, the melody, the chord symbols and repeat signs. Use clear bar lines and give the form a label.',
-          'The Lead Sheet Builder lets you type the chords bar by bar and play them back with the band.'
+        why: 'Form is the map of a tune. Knowing the common forms helps you learn standards faster and gives your own tunes a clear shape.',
+        chunks: [
+          { t: 'The common forms', d: 'The 12-bar blues, the 32-bar AABA and the 32-bar ABAC cover most standards. A section is usually 8 bars, though 4 and 16 are common.', eg: 'AABA: A (8), A (8), B (8, the bridge), A (8).' },
+          { t: 'The bridge', d: 'In AABA the B section contrasts with the A: a new key area, a new rhythm or a new range.', eg: 'A sections in C, bridge starting on E7 heading to Am.' },
+          { t: 'What a lead sheet holds', d: 'Title, key, tempo or feel, melody, chord symbols and repeat signs, with clear bar lines and labelled sections.', eg: '"Medium swing, key of F, AABA" at the top, A and B marked above the staff.' },
+          { t: 'Choose a form', d: 'Match the form to the tune. Blues suits a short riff; AABA suits a melody with a contrasting middle.', eg: 'A four-bar riff repeated three times fits a 12-bar blues.' }
         ],
+        more: {
+          example: 'The Lead Sheet Builder lets you type the chords bar by bar and play them back with the band.',
+          mistakes: ['Losing your place in the bridge. Fix: count sections, not bars: "A, A, bridge, A".']
+        },
         ex: [],
         check: ['I know the structure of AABA', 'I filled in a lead sheet', 'I chose a form'],
         links: { theory: 'forms', jazz: 'compose' }
@@ -865,11 +890,17 @@ PP.STAGES = [
         id: '8.5', title: 'Capstone: write, arrange and perform', mins: 60,
         goals: ['Finish an original tune', 'Arrange an intro, head, solo and ending', 'Record your performance'],
         warm: 'Play your own tune slowly through twice.',
-        learn: [
-          'Choose a form and key. Write an 8-bar A section with a motif, then a contrasting B section. Harmonize and reharmonize, then write the lead sheet.',
-          'Plan the performance: intro (4 bars), head, two choruses of your own improvisation, head out, and a short ending. Practise each section separately.',
-          'Record it. Listen back and make one improvement. Then you are done, and you have finished the course.'
+        why: 'Finishing one complete tune teaches more than starting ten. This capstone pulls together everything from the jazz track into one performance.',
+        chunks: [
+          { t: 'Write the tune', d: 'Choose a form and key. Write an 8-bar A section from a motif, then a contrasting B section.', eg: 'AABA in F: motif in bar 1, bridge moving to B♭.' },
+          { t: 'Harmonize and reharmonize', d: 'Harmonize the melody, try one or two reharmonizations, then write the lead sheet.', eg: 'Add a secondary dominant before the bridge.' },
+          { t: 'Plan the performance', d: 'Intro (4 bars), head, two choruses of your own solo, head out and a short ending. Practise each part on its own.', eg: 'Intro: the last four bars of the tune as a vamp.' },
+          { t: 'Record and finish', d: 'Record a complete take, listen back and make one improvement. Then call it done.', eg: 'Fix one thing, such as a rushed bridge, and record again.' }
         ],
+        more: {
+          jazz: 'Most jazz performances follow this same plan: head, solos, head. Once your own tune works this way, you can play any standard the same way.',
+          mistakes: ['Polishing forever. Fix: set a date, record the take and start the next tune.']
+        },
         ex: [],
         check: ['The tune has a title, key and lead sheet', 'I can play head and solo', 'I recorded a complete take'],
         links: { jazz: 'compose' }
