@@ -70,6 +70,13 @@ textarea { min-height: 88px; }
 .chunk { border: var(--hair) solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 0 0 8px; }
 .chunk-t { font-weight: 600; font-size: var(--fs-body); line-height: 1.45; }
 .chunk-d { font-size: 14px; line-height: 1.55; color: var(--text-secondary); margin-top: 4px; }
+.chunk-eg { font-size: 14px; line-height: 1.55; margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: var(--bg-neutral); }
+.chunk-eg b { font-weight: 600; }
+.lesson-practice { margin: var(--s5) 0 var(--s4); }
+.lesson-practice > h2 { margin: 0 0 4px; }
+.try-it { margin: var(--s3) 0; }
+.try-it h3 { margin: 0 0 6px; }
+.today-drills .cards { margin: 8px 0; }
 .lesson-actions { display: flex; gap: 8px; margin: var(--s4) 0; flex-wrap: wrap; }
 .lesson-actions .btn { flex: 1 1 140px; justify-content: center; gap: 6px; }
 .dd-group { margin: 0 0 var(--s4); }
