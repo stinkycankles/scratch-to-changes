@@ -37,74 +37,71 @@ window.PP = window.PP || {};
   };
 
   // ---------- Today ----------
-  function homeView(el) {
-    const kb = PP.Keyboard({ lo: 48, hi: 76, labels: 'c' });
-    el.appendChild(h('section', { class: 'hero' },
-      h('p', { class: 'eyebrow', text: 'A piano course from first note to improvisation' }),
-      h('h1', { class: 'hero-title' }, 'Scratch', h('br'), 'to ', h('span', { class: 'accent', text: 'Changes' })),
-      h('p', { class: 'lead', text: 'Eight stages, thirty-nine lessons, a theory reference, ear training and a jazz lab. Begin with where the C is. End with a tune you wrote and a solo you made up.' }),
-      kb.el, h('p', { class: 'small muted', text: 'Try the keyboard. Your computer keys work too: A S D F G H J play C to B, W E T Y U play the black keys. Z and X shift the octave.' })));
-    kb.scrollToMiddle();
+  // Reading time from the lesson's own text (about 200 words a minute); the rest of its minutes is practice.
+  function lessonTimes(l) {
+    const txt = [l.warm || '', (l.learn || []).join(' '), (l.ex || []).map(function (e) { return (e.t || '') + ' ' + (e.d || ''); }).join(' '),
+      l.deeper || '', l.mistakes || '', l.jazz || ''].join(' ');
+    const read = Math.max(2, Math.round(txt.split(/\s+/).length / 200));
+    return { read: read, practice: Math.max(5, (l.mins || 15) - read) };
+  }
+  function minutesWeek() { let m = 0; for (let i = 0; i < 7; i++) m += S().log[PP.dayKey(i)] || 0; return m; }
+  // Lowest ear-training accuracy with at least five answers.
+  function weakestSkill() {
+    const modes = PP.ear.MODES.concat([{ id: 'echo', title: 'Melody echo' }, { id: 'rhythm', title: 'Rhythm check' }]);
+    let worst = null;
+    modes.forEach(function (m) { const st = S().ear[m.id]; if (st && st.n >= 5) { const p = st.ok / st.n; if (!worst || p < worst.p) worst = { m: m, p: p }; } });
+    return worst;
+  }
 
+  function homeView(el) {
     const nl = nextLesson();
     const all = PP.allLessons();
     const doneN = all.filter(function (l) { return S().done[l.id]; }).length;
-    const nextCard = h('section', { class: 'panel next' },
-      h('p', { class: 'eyebrow', text: 'Up next' }),
-      nl ? [h('h2', { text: nl.id + '  ' + nl.title }), h('p', { class: 'muted', text: 'Stage ' + nl.stage.id + ', ' + nl.stage.title + ' · about ' + nl.mins + ' minutes' }),
-        h('div', { class: 'controls' }, h('a', { class: 'btn primary big', href: hashFor(nl.id), text: doneN ? 'Continue' : 'Start lesson 1.1' }), h('a', { class: 'btn', href: '#path', text: 'See the whole course' }))]
-        : [h('h2', { text: 'Course complete' }), h('p', { text: 'You have finished every lesson. Keep writing, transcribing and playing.' })]);
+    el.appendChild(h('h1', { class: 't-title', text: 'Today' }));
 
-    // practice log
-    const week = [];
-    for (let i = 6; i >= 0; i--) week.push({ k: PP.dayKey(i), m: S().log[PP.dayKey(i)] || 0, d: new Date(Date.now() - i * 86400000) });
-    const maxM = Math.max(30, Math.max.apply(null, week.map(function (x) { return x.m; })));
-    const bars = h('div', { class: 'weekbars', role: 'img', 'aria-label': 'Minutes practised in the last seven days' }, week.map(function (x) {
-      return h('div', { class: 'wb' }, h('span', { class: 'wbv', text: x.m ? x.m : '' }), h('span', { class: 'wbb', style: 'height:' + Math.round(x.m / maxM * 70) + 'px' }), h('span', { class: 'wbd', text: x.d.toLocaleDateString(undefined, { weekday: 'narrow' }) }));
-    }));
-    function log(n) { S().log[PP.today()] = (S().log[PP.today()] || 0) + n; PP.store.save(); const y = window.scrollY; PP.render(); window.scrollTo(0, y); }
-    const custom = h('input', { type: 'number', min: 1, max: 300, id: 'log-custom', placeholder: 'min', 'aria-label': 'Custom minutes' });
-    const logCard = h('section', { class: 'panel' },
-      h('h2', { text: 'Practice log' }),
-      h('p', { class: 'bignum' }, h('b', { text: minutesToday() }), ' min today', h('span', { class: 'muted', text: '  ·  ' + streak() + ' day streak' })),
-      bars,
-      h('div', { class: 'controls' }, [10, 20, 30].map(function (n) { return PP.btn('+' + n + ' min', function () { log(n); }); }), custom,
-        PP.btn('Add', function () { const v = parseInt(custom.value, 10); if (v > 0) log(Math.min(300, v)); })));
+    const t = nl ? lessonTimes(nl) : null;
+    const nextCard = h('section', { class: 'card today-next' },
+      nl ? [h('p', { class: 'card-cap', text: doneN ? 'Next lesson' : 'First lesson' }),
+        h('h2', { class: 't-card', text: nl.title }),
+        h('p', { class: 'caption', text: 'Lesson ' + nl.id + ' · Stage ' + nl.stage.id + ', ' + nl.stage.title }),
+        h('div', { class: 'today-pills' }, h('span', { class: 'chip', text: t.read + ' min read' }), h('span', { class: 'chip', text: t.practice + ' min practice' })),
+        h('a', { class: 'btn primary big', href: hashFor(nl.id), text: doneN ? 'Continue lesson' : 'Start lesson' })]
+        : [h('p', { class: 'card-cap', text: 'Course' }), h('h2', { class: 't-card', text: 'Course complete' }),
+          h('p', { class: 'caption', text: 'You have finished every lesson. Keep writing, transcribing and playing.' })]);
+    el.appendChild(nextCard);
 
-    const stageCard = h('section', { class: 'panel' }, h('h2', { text: 'Progress' }),
-      h('p', { class: 'muted', text: doneN + ' of ' + all.length + ' lessons done' }),
-      h('div', { class: 'stagebars' }, PP.STAGES.map(function (s) {
-        const p = progress(s);
-        return h('a', { class: 'sb', href: '#path' }, h('span', { class: 'sbn', text: s.id }), h('span', { class: 'sbt', text: s.title + (s.advanced ? ' (advanced)' : '') }),
-          h('span', { class: 'meter' }, h('span', { style: 'width:' + p.pct + '%' })), h('span', { class: 'sbp mono', text: p.done + '/' + p.total }));
-      })));
-
-    const earRows = PP.ear.MODES.concat([{ id: 'echo', title: 'Melody echo' }, { id: 'rhythm', title: 'Rhythm check' }]).filter(function (m) { return S().ear[m.id] && S().ear[m.id].n; });
-    const earCard = h('section', { class: 'panel' }, h('h2', { text: 'Ear training' }),
-      earRows.length ? h('div', { class: 'earrows' }, earRows.map(function (m) {
-        const st = S().ear[m.id];
-        return h('a', { class: 'er', href: '#ear-' + m.id }, h('span', { text: m.title }), h('span', { class: 'meter' }, h('span', { style: 'width:' + Math.round(st.ok / st.n * 100) + '%' })), h('span', { class: 'mono', text: Math.round(st.ok / st.n * 100) + '%' }));
-      })) : h('p', { class: 'muted', text: 'No answers yet. Five minutes a day builds the skill quickly.' }),
-      h('div', { class: 'controls' }, h('a', { class: 'btn', href: '#ear', text: 'Open ear training' })));
-
-    const plan = h('section', { class: 'panel' }, h('h2', { text: 'A thirty-minute session' }),
-      h('ol', { class: 'plan' },
-        h('li', {}, h('b', { text: '5 min' }), ' Warm-up: scales and the last lesson’s exercises.'),
-        h('li', {}, h('b', { text: '15 min' }), ' The current lesson, with the metronome.'),
-        h('li', {}, h('b', { text: '5 min' }), ' Ear training.'),
-        h('li', {}, h('b', { text: '5 min' }), ' Free play: improvise, or play something you love.')),
-      h('p', { class: 'small muted', text: 'Four or five sessions a week is plenty. Short and regular beats long and rare.' }));
-
-    el.appendChild(h('div', { class: 'two' }, nextCard, logCard));
     if (PP.drills && PP.drills.forToday) {
-      el.appendChild(h('section', { class: 'panel' },
-        h('h2', { text: 'Drills for today' }),
-        h('div', { class: 'cards' }, PP.drills.forToday(3).map(PP.drills.card)),
-        h('p', { class: 'small muted' }, h('a', { href: '#drills', text: 'All drills' }), ' · ', h('a', { href: '#recordings', text: 'Your recordings' }))));
+      el.appendChild(h('section', { class: 'card' },
+        h('p', { class: 'card-cap', text: 'Drills for today' }),
+        h('div', { class: 'rows' }, PP.drills.forToday(3).map(function (d) {
+          return h('a', { class: 'row', href: '#drill-' + d.id },
+            h('span', { class: 'row-main' }, h('span', { class: 'row-title', text: d.title }),
+              h('span', { class: 'row-sub', text: (PP.drills.SKILL_NAMES[d.skill] || d.skill) + ' · ' + d.minutes + ' min' })),
+            PP.iconEl('chevron-right', 18));
+        }))));
     }
-    el.appendChild(h('div', { class: 'two' }, stageCard, earCard));
-    el.appendChild(plan);
-    el.appendChild(h('p', { class: 'small muted' }, savedNote(), ' ', h('a', { href: '#settings', text: 'Back it up in Settings' }), '.'));
+
+    const ws = weakestSkill();
+    el.appendChild(h('div', { class: 'today-stats' },
+      h('p', {}, h('b', { class: 'num', text: minutesWeek() }), ' min this week'),
+      h('p', {}, h('b', { class: 'num', text: streak() }), ' day streak'),
+      ws ? h('p', {}, h('a', { href: '#ear-' + ws.m.id }, 'Weakest: ', h('b', { text: ws.m.title }), ' ' + Math.round(ws.p * 100) + '%')) : null));
+
+    const stageCard = h('section', { class: 'card' }, h('p', { class: 'card-cap', text: 'Progress · ' + doneN + ' of ' + all.length + ' lessons' }),
+      h('div', { class: 'rows' }, PP.STAGES.map(function (s) {
+        const p = progress(s);
+        return h('a', { class: 'row', href: '#path' }, h('span', { class: 'row-main' }, h('span', { class: 'row-title', text: s.id + '  ' + s.title }), h('br'),
+          h('span', { class: 'meter' }, h('span', { style: 'width:' + p.pct + '%' }))), h('span', { class: 'row-sub num', text: p.done + '/' + p.total }));
+      })));
+    const earRows = PP.ear.MODES.concat([{ id: 'echo', title: 'Melody echo' }, { id: 'rhythm', title: 'Rhythm check' }]).filter(function (m) { return S().ear[m.id] && S().ear[m.id].n; });
+    const earCard = h('section', { class: 'card' }, h('p', { class: 'card-cap', text: 'Ear training' }),
+      earRows.length ? h('div', { class: 'rows' }, earRows.map(function (m) {
+        const st = S().ear[m.id];
+        return h('a', { class: 'row', href: '#ear-' + m.id }, h('span', { class: 'row-title', text: m.title }), h('span', { class: 'row-sub num', text: Math.round(st.ok / st.n * 100) + '%' }));
+      })) : h('p', { class: 'caption', text: 'No answers yet. Five minutes a day builds the skill quickly.' }),
+      h('a', { class: 'btn', href: '#ear', text: 'Open ear training' }));
+    el.appendChild(h('div', { class: 'today-more' }, stageCard, earCard));
+    el.appendChild(h('p', { class: 'caption' }, savedNote(), ' ', h('a', { href: '#settings', text: 'Back it up in Settings' }), '.'));
   }
 
   // "Saved on this device" once the browser has agreed to keep our storage (PP.pwa asks after the first real activity).

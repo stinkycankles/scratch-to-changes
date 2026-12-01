@@ -14,7 +14,7 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
   - [x] 1c Inline SVG icon helper; focus rings, labels on icon buttons, safe areas
 - [x] 2 Responsive layouts: phone tabs + More, slim rail 700-1100, labelled rail 1100+, no page scroll sideways 320-1600, new routes
 - [ ] 3 Restyle every screen
-  - [ ] 3a Today, Course, Theory, Keyboard, Settings, Recordings, Read
+  - [x] 3a Today, Course, Theory, Keyboard, Settings, Recordings, Read (screens.css; legacy classes mapped to tokens; sw v6)
   - [ ] 3b Lesson in the reference layout (chunks, Play/Start, dropdowns, checklist), ids and progress kept
   - [ ] 3c Ear (8 modes), Jazz Lab (band, voicings, improv, motif, lead sheet, standards), widgets
 - [ ] 4 Home picker and instruments
@@ -77,7 +77,7 @@ Round 2 (12 steps) and the v3 deploy; see the history sections at the end.
 - Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
 
 ## Next actions
-Phase 0 Step 3a (restyle Today, Course, Theory, Keyboard, Settings, Recordings, Read). Step 2 done: shell.js (PP.shell: nav, tabbar, app bar + Piano/Guitar switch, #more, #pick, #piano, #guitar; instrument in pref.instrument) and layout.css (tabs under 700, 88px rail 700-1099, 200px rail 1100+), sw v5. Step 4 replaces the placeholder picker and adds namespaces.
+Phase 0 Step 3b: lesson layout (caption, title, why; chunk cards; Play example + Start practice; Go deeper / Common mistakes / In jazz dropdowns with Expand/Collapse all; "You have got it when" checklist). Step 3a done (screens.css, sw v6). Then 3c Ear, Jazz Lab, widgets.
 Release notes (deploy only with the user's yes):
 To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
 Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d -Exclude ui_rework_all_devices_side_by_side_fixed.html; Copy-Item icons,fonts $d -Recurse
