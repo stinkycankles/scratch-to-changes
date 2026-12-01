@@ -82,6 +82,12 @@ window.PP = window.PP || {};
   function today() { return new Date().toLocaleDateString('en-CA'); }
   function dayKey(offset) { const d = new Date(); d.setDate(d.getDate() - offset); return d.toLocaleDateString('en-CA'); }
 
+  // Theory widgets: a fretboard on the guitar side, the piano keyboard otherwise.
+  function widgetKb(opts) {
+    if (PP.shell && PP.shell.instrument && PP.shell.instrument() === 'guitar' && PP.jazzKb) return PP.jazzKb(opts.lo, opts.hi);
+    return Keyboard(opts);
+  }
+
   // ---------- keyboard ----------
   function Keyboard(opts) {
     opts = opts || {};
@@ -239,7 +245,7 @@ window.PP = window.PP || {};
   W.scaleExplorer = function (init) {
     init = init || {};
     let root = init.root || 'C', scale = init.scale || 'major';
-    const kb = Keyboard({ lo: 48, hi: 84 });
+    const kb = widgetKb({ lo: 48, hi: 84 });
     const out = h('div', { class: 'readout' });
     function render() {
       const names = M.scaleNames(root, scale);
@@ -279,7 +285,7 @@ window.PP = window.PP || {};
   W.chordExplorer = function (init) {
     init = init || {};
     let root = init.root || 'C', q = init.q || 'maj7', inv = 0;
-    const kb = Keyboard({ lo: 48, hi: 84 });
+    const kb = widgetKb({ lo: 48, hi: 84 });
     const out = h('div', { class: 'readout' });
     function voiced() {
       const names = M.chordNames(root, q);
@@ -326,7 +332,7 @@ window.PP = window.PP || {};
 
   W.intervalExplorer = function () {
     let root = 'C';
-    const kb = Keyboard({ lo: 48, hi: 84 });
+    const kb = widgetKb({ lo: 48, hi: 84 });
     const out = h('div', { class: 'readout' }, h('p', { class: 'muted', text: 'Pick an interval to hear it. It plays one note after the other, then together.' }));
     const grid = h('div', { class: 'ivgrid' });
     M.INTERVALS.filter(function (i) { return i.s >= 1 && i.s <= 12; }).forEach(function (iv) {
@@ -358,7 +364,7 @@ window.PP = window.PP || {};
     svg.setAttribute('viewBox', '-160 -160 320 320'); svg.setAttribute('class', 'circle'); svg.setAttribute('role', 'group');
     svg.setAttribute('aria-label', 'Circle of fifths. Choose a key.');
     const info = h('div', { class: 'readout' });
-    const kb = Keyboard({ lo: 48, hi: 84 });
+    const kb = widgetKb({ lo: 48, hi: 84 });
     let sel = 0;
     function pt(r, a) { return [Math.cos(a) * r, Math.sin(a) * r]; }
     function sector(r1, r2, a1, a2) {
@@ -415,7 +421,7 @@ window.PP = window.PP || {};
   W.diatonic = function (init) {
     init = init || {};
     let root = init.root || 'C', sev = init.sevenths !== false;
-    const kb = Keyboard({ lo: 48, hi: 84 });
+    const kb = widgetKb({ lo: 48, hi: 84 });
     const table = h('div', { class: 'dtable' });
     function chordMids(c) { return M.chordMidis(c.root, c.q, M.rootMidiNear(M.parseName(c.root).pc, 55)); }
     function showChord(c) {
@@ -492,7 +498,7 @@ window.PP = window.PP || {};
     const fb = h('div', { class: 'feedback', 'aria-live': 'polite' });
     const stat = h('div', { class: 'small muted' });
     const NAT = [0, 2, 4, 5, 7, 9, 11];
-    const kb = Keyboard({ lo: 48, hi: 84, labels: 'c' });
+    const kb = widgetKb({ lo: 48, hi: 84, labels: 'c' });
     function range() {
       const t = clef === 'treble';
       if (level === 1) return t ? [60, 67] : [48, 55];
@@ -539,7 +545,7 @@ window.PP = window.PP || {};
 
   W.voicingLab = function () {
     let key = 'C', kind = 'major', startType = 'A';
-    const kb = Keyboard({ lo: 36, hi: 79 });
+    const kb = widgetKb({ lo: 36, hi: 79 });
     const cards = h('div', { class: 'vcards' });
     const staffBox = h('div', { class: 'vstaff' });
     let staff = null;
