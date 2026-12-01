@@ -382,7 +382,8 @@ window.PP = window.PP || {};
     PP.STAGES.forEach(function (s) { (s.lessons || []).forEach(function (l) { if (L.indexOf(String(l.id)) >= 0) lessons.push(l); }); });
     const D = (t.links && t.links.drills) || [];
     const drills = (PP.DRILLS || []).filter(function (d) { return D.indexOf(d.id) >= 0 || (d.link && d.link.href === '#theory-' + t.id); });
-    if (!lessons.length && !drills.length) return null;
+    const tunes = (PP.STANDARDS || []).filter(function (x) { return x.theory.indexOf(t.id) >= 0; });
+    if (!lessons.length && !drills.length && !tunes.length) return null;
     const box = h('section', { class: 'panel prose related' }, h('h2', { text: 'Related' }));
     if (lessons.length) {
       box.appendChild(h('h3', { text: 'Lessons' }));
@@ -394,6 +395,12 @@ window.PP = window.PP || {};
       box.appendChild(h('h3', { text: 'Drills' }));
       box.appendChild(h('ul', { class: 'related-list' }, drills.map(function (d) {
         return h('li', {}, h('a', { href: '#drill-' + d.id, text: d.title }));
+      })));
+    }
+    if (tunes.length) {
+      box.appendChild(h('h3', { text: 'Standards' }));
+      box.appendChild(h('ul', { class: 'related-list' }, tunes.map(function (x) {
+        return h('li', {}, h('a', { href: '#jazz-std-' + x.id, text: x.title + ' (' + x.level.toLowerCase() + ')' }));
       })));
     }
     return box;

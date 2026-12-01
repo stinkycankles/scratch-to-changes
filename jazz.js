@@ -18,10 +18,25 @@ window.PP = window.PP || {};
   const KEY_OPTS = PP.rootOptions;
   const J = PP.jazz = { preset: 'ii-v-i', key: 'C', bpm: 110, swing: true, inst: { piano: true, bass: true, drums: true }, comp: 'charleston', tab: 'band' };
 
-  function presetById(id) { return PRESETS.filter(function (p) { return p.id === id; })[0] || PRESETS[0]; }
+  // Standards from data-standards.js, shaped like presets but written in their own key.
+  function stdBars(std) { return std.chart.split('|').map(function (b) { return b.trim().split(/\s+/); }); }
+  function stdById(id) { return (PP.STANDARDS || []).filter(function (x) { return x.id === id; })[0] || null; }
+  const STD_PRESETS = (PP.STANDARDS || []).map(function (x) {
+    return { id: x.id, name: x.title + ' (' + x.level.toLowerCase() + ')', bpm: x.bpm, key: x.key, minor: x.minor, bars: stdBars(x), tip: x.tip, std: true };
+  });
+  function presetById(id) { return PRESETS.concat(STD_PRESETS).filter(function (p) { return p.id === id; })[0] || PRESETS[0]; }
+  // Transpose a progression from its own key (C for presets) to the target key.
+  // Minor tunes take sharps or flats from the relative major.
   function chartFor(p, key) {
-    const shift = M.parseName(key).pc, sh = M.useSharps(key);
+    const base = p.key ? M.parseName(p.key).pc : 0, pc = M.parseName(key).pc;
+    const shift = (pc - base + 12) % 12;
+    if (!shift && p.key) return p.bars.map(function (bar) { return bar.slice(); });
+    const sh = p.minor ? M.useSharps(M.pcName((pc + 3) % 12, false)) : M.useSharps(key);
     return p.bars.map(function (bar) { return bar.map(function (s) { return M.transposeSym(s, shift, sh); }); });
+  }
+  function presetOptions() {
+    return [h('optgroup', { label: 'Progressions' }, PRESETS.map(function (p) { return h('option', { value: p.id, text: p.name }); })),
+      h('optgroup', { label: 'Standards' }, STD_PRESETS.map(function (p) { return h('option', { value: p.id, text: p.name }); }))];
   }
 
   // ---------- band tab ----------
@@ -106,9 +121,14 @@ window.PP = window.PP || {};
       const id = 'ck-' + key;
       return h('label', { class: 'check', for: id }, h('input', { type: 'checkbox', id: id, checked: J.inst[key] ? 'checked' : null, onchange: function (e) { J.inst[key] = e.target.checked; } }), h('span', { text: label }));
     }
-    const presetSel = PP.select('Progression', PRESETS.map(function (x) { return [x.id, x.name]; }), J.preset, function (v) {
-      PP.band.stop(); J.preset = v; p = presetById(v); J.bpm = p.bpm; bpmIn.value = J.bpm; bpmLab.textContent = J.bpm + ' bpm'; chart = chartFor(p, J.key); drawChart(); setIdle();
+    const presetSel = PP.select('Progression', [], J.preset, function (v) {
+      PP.band.stop(); J.preset = v; p = presetById(v); J.bpm = p.bpm; bpmIn.value = J.bpm; bpmLab.textContent = J.bpm + ' bpm';
+      if (p.std) { J.key = p.key; keySel.querySelector('select').value = J.key; }
+      chart = chartFor(p, J.key); drawChart(); setIdle();
     });
+    const presetIn = presetSel.querySelector('select');
+    presetOptions().forEach(function (g) { presetIn.appendChild(g); });
+    presetIn.value = p.id;
     const keySel = PP.select('Key', KEY_OPTS, J.key, function (v) { PP.band.stop(); J.key = v; chart = chartFor(p, J.key); drawChart(); setIdle(); });
     const compSel = PP.select('Piano comping', [['charleston', 'Charleston'], ['sustained', 'Sustained'], ['quarters', 'Quarter-note stabs']], J.comp, function (v) { J.comp = v; PP.band.comp = v; });
     root.appendChild(h('section', { class: 'panel' },
@@ -259,11 +279,13 @@ window.PP = window.PP || {};
     const title = h('input', { type: 'text', id: 'tune-title', value: t.title, class: 'title-in', 'aria-label': 'Tune title', oninput: function (e) { t.title = e.target.value; PP.store.save(); } });
     const bpmLab = h('span', { class: 'mono', text: t.bpm + ' bpm' });
     const bpm = h('input', { type: 'range', id: 'tune-bpm', min: 60, max: 240, value: t.bpm, oninput: function (e) { t.bpm = +e.target.value; bpmLab.textContent = t.bpm + ' bpm'; PP.band.setBpm(t.bpm); PP.store.save(); } });
-    const loadSel = h('select', { id: 'tune-load' }, [h('option', { value: '', text: 'Load a progression…' })].concat(PRESETS.map(function (p) { return h('option', { value: p.id, text: p.name }); })));
+    const loadSel = h('select', { id: 'tune-load' }, [h('option', { value: '', text: 'Load a progression…' })].concat(presetOptions()));
     loadSel.addEventListener('change', function () {
       if (!loadSel.value) return;
-      const p = presetById(loadSel.value), ch = chartFor(p, t.key);
-      t.bars = ch.map(function (b) { return b.join(' '); });
+      const p = presetById(loadSel.value);
+      // A standard loads in its own key with its title and tempo; re-render so every control matches.
+      if (p.std) { loadStandard(stdById(p.id)); PP.render(); return; }
+      t.bars = chartFor(p, t.key).map(function (b) { return b.join(' '); });
       PP.store.save(); draw(); loadSel.value = '';
     });
     const sec = h('section', { class: 'panel' },
@@ -374,9 +396,89 @@ window.PP = window.PP || {};
     root.appendChild(leadSheet());
   }
 
+  // ---------- standards ----------
+  function loadStandard(std) {
+    PP.store.s.tune = { title: std.title, key: std.key, bpm: std.bpm, bars: std.chart.split('|').map(function (b) { return b.trim(); }) };
+    PP.store.save();
+  }
+  function keyLabel(std) { return M.pretty(std.key) + (std.minor ? ' minor' : ' major'); }
+  function standardsList(root) {
+    root.appendChild(h('section', { class: 'panel prose' },
+      h('h2', { text: 'Jazz standards' }),
+      h('p', { text: 'Chord progressions of well-known tunes, easy to hard. Each one has its form, a chunk-by-chunk analysis, an improvising exercise and a voicing exercise. Only the chords are here: learn each melody from recordings, which is how jazz players learn tunes anyway.' }),
+      h('p', { class: 'small muted', text: 'Charts differ from book to book. These are common versions; if your band plays another, change it in the lead sheet builder.' })));
+    ['Easy', 'Medium', 'Hard'].forEach(function (lv) {
+      const list = (PP.STANDARDS || []).filter(function (x) { return x.level === lv; });
+      if (!list.length) return;
+      root.appendChild(h('h2', { class: 'group', text: lv }));
+      root.appendChild(h('div', { class: 'cards' }, list.map(function (x) {
+        return h('a', { class: 'card link', href: '#jazz-std-' + x.id },
+          h('h3', { text: x.title }),
+          h('p', { text: x.form + ', ' + x.chart.split('|').length + ' bars. ' + x.by + '.' }),
+          h('div', { class: 'meta' }, h('span', { text: keyLabel(x) }), h('span', { text: x.bpm + ' bpm' })));
+      })));
+    });
+  }
+  function standardDetail(root, std) {
+    const bars = stdBars(std), keyPc = M.parseName(std.key).pc;
+    // Numerals are read from the tonic; a minor tune reads them from its relative major so i shows as vi.
+    const numPc = std.minor ? (keyPc + 3) % 12 : keyPc;
+    root.appendChild(h('p', { class: 'back' }, h('a', { href: '#jazz-standards', text: '← All standards' })));
+    root.appendChild(h('section', { class: 'panel prose' },
+      h('p', { class: 'eyebrow', text: std.level }),
+      h('h2', { text: std.title }),
+      h('p', { class: 'muted', text: std.by }),
+      h('dl', { class: 'std-facts' },
+        h('dt', { text: 'Key' }), h('dd', { text: keyLabel(std) }),
+        h('dt', { text: 'Form' }), h('dd', { text: std.form + ' (' + bars.length + ' bars)' }),
+        h('dt', { text: 'Tempo' }), h('dd', { text: std.bpm + ' bpm to start' })),
+      h('div', { class: 'controls' },
+        PP.btn('Play with the band', function () { J.preset = std.id; J.key = std.key; J.bpm = std.bpm; location.hash = '#jazz-band'; }, 'primary'),
+        PP.btn('Open in the lead sheet', function () { loadStandard(std); location.hash = '#jazz-compose'; }))));
+    const chartBox = h('section', { class: 'panel' }, h('h2', { text: 'Chart' }),
+      h('p', { class: 'small muted', text: std.minor
+        ? 'Roman numerals are read from the relative major, ' + M.pretty(M.pcName(numPc, false)) + ', so the home chord ' + M.pretty(std.key) + 'm shows as vi.'
+        : 'Roman numerals are read from ' + M.pretty(std.key) + '.' }));
+    let at = 0;
+    std.sections.forEach(function (sec) {
+      chartBox.appendChild(h('h3', { class: 'std-sec', text: sec[0] }));
+      const grid = h('div', { class: 'chart' });
+      for (let i = at; i < at + sec[1]; i++) {
+        const cell = h('div', { class: 'bar' }, h('span', { class: 'bn', text: String(i + 1) }));
+        bars[i].forEach(function (sym) {
+          cell.appendChild(h('span', { class: 'ch' }, h('span', { class: 'sym', text: M.prettySym(sym) }), h('span', { class: 'rn', text: M.romanFor(numPc, sym) })));
+        });
+        grid.appendChild(cell);
+      }
+      chartBox.appendChild(grid);
+      at += sec[1];
+    });
+    root.appendChild(chartBox);
+    const dl = h('dl', { class: 'std-analysis' });
+    std.analysis.forEach(function (a) { dl.appendChild(h('dt', { text: 'Bars ' + a.bars })); dl.appendChild(h('dd', { text: a.text })); });
+    root.appendChild(h('section', { class: 'panel prose' }, h('h2', { text: 'Analysis' }), dl));
+    root.appendChild(h('section', { class: 'panel prose' },
+      h('h2', { text: 'Improvise' }), h('p', { text: std.improv }),
+      h('h2', { text: 'Voicing exercise' }), h('p', { text: std.voicing }),
+      h('h2', { text: 'Tip' }), h('p', { text: std.tip })));
+    const links = std.theory.map(function (id) { return (PP.THEORY || []).filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    if (links.length) {
+      root.appendChild(h('section', { class: 'panel prose related' }, h('h2', { text: 'Theory behind it' }),
+        h('ul', { class: 'related-list' }, links.map(function (t) { return h('li', {}, h('a', { href: '#theory-' + t.id, text: t.title })); }))));
+    }
+  }
+  function standardsView(root, id) {
+    if (!id) { standardsList(root); return; }
+    const std = stdById(id);
+    if (std) { standardDetail(root, std); return; }
+    root.appendChild(h('section', { class: 'panel prose' }, h('p', { text: 'That tune is not in the list.' }), h('p', {}, h('a', { href: '#jazz-standards', text: 'See all standards' }))));
+  }
+
   // ---------- container ----------
-  const TABS = [['band', 'Band'], ['voicings', 'Voicings'], ['improv', 'Improvise'], ['compose', 'Compose']];
+  const TABS = [['band', 'Band'], ['standards', 'Standards'], ['voicings', 'Voicings'], ['improv', 'Improvise'], ['compose', 'Compose']];
   function view(root, tab, cleanup) {
+    let stdId = null;
+    if (tab && tab.indexOf('std-') === 0) { stdId = tab.slice(4); tab = 'standards'; }
     tab = TABS.some(function (t) { return t[0] === tab; }) ? tab : 'band';
     J.tab = tab;
     root.appendChild(h('header', { class: 'page-head' }, h('p', { class: 'eyebrow', text: 'Advanced' }), h('h1', { text: 'Jazz Lab' }),
@@ -385,10 +487,11 @@ window.PP = window.PP || {};
       return h('a', { href: '#jazz-' + t[0], class: t[0] === tab ? 'on' : '', 'aria-current': t[0] === tab ? 'page' : null, text: t[1] });
     })));
     if (tab === 'band') bandView(root, cleanup);
+    else if (tab === 'standards') standardsView(root, stdId);
     else if (tab === 'voicings') voicingsView(root);
     else if (tab === 'improv') improvView(root);
     else composeView(root);
   }
 
-  PP.jazzLab = { view: view, PRESETS: PRESETS };
+  PP.jazzLab = { view: view, PRESETS: PRESETS, chartFor: chartFor, presetById: presetById };
 })(window.PP);

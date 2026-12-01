@@ -45,7 +45,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 6b IndexedDB with date, drill/lesson, bpm, note; Recordings list: play, rename, delete, storage used
   - [x] 6c Compare view: reference then take
   - [x] 6d Export recordings (one by one if large)
-- [~] 7 Theory expansion to ~35 topics, 600-1000 words each (batches of 5)
+- [x] 7 Theory expansion to ~35 topics, 600-1000 words each (batches of 5)
   - [x] 7a Deepen the existing 14 (batch 1: notes, reading, rhythm, intervals, major-scale; batch 2: minor-scales, triads, diatonic, seventh-chords, ii-v-i; batch 3: modes, extensions, substitution, forms; all 609-821 words)
   - [x] 7b Add the 21 new topics
     - [x] Batch 1: dynamics, pentatonic-blues, inversions, function, cadences (866-984 words)
@@ -53,7 +53,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
     - [x] Batch 3: voicings, comping, guide-tones, bebop, symmetric (967-985 words, trimmed)
     - [x] Batch 4: altered, secondary, borrowed, upper-structures, jazz-blues, tune-analysis (widget roots as note names)
   - [x] 7c Checked written exercises + links to lessons, drills, tunes
-- [ ] 8 Jazz standards: 15-20, chord progressions only, easy to hard, analysis + improv + voicing exercise each
+- [x] 8 Jazz standards: 18 tunes (6 easy, 6 medium, 6 hard), chord progressions only, analysis + improv + voicing exercise each; Standards tab, band and lead-sheet loading, theory Related links
 - [ ] 9 Analysis drills (skill: analysis), checked by the engine with explanations
 - [ ] 10 Sync, export, import
   - [ ] 10a Settings: versioned JSON export/import with safe merge
@@ -80,9 +80,10 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 8: 15-20 jazz standards (chord progressions only) with analysis, improv and voicing exercises; add tune links to theory topics.
+Step 9: analysis drills (skill: analysis), checked by the engine with explanations.
 
 ## Last completed
+Step 8: data-standards.js (PP.STANDARDS, 18 tunes, chords only, each with form, key, sections, analysis, improv, voicing, tip, theory links). Jazz Lab Standards tab (#jazz-standards, #jazz-std-<id>) with chart and Roman numerals (minor tunes read from the relative major); standards load into the band in their own key and into the lead sheet with title and tempo; chartFor now transposes from each progression's own key. Theory Related panels list the tunes. Fixed long select names overflowing at 390px. tests/standards.test.mjs.
 Step 7c: 3 checked written exercises per theory topic (normAnswer: case, flat/sharp words and symbols, spacing ignored) plus a Related box linking lessons and drills; tune links wait for step 8.
 Step 7b: 21 new theory topics added (35 total, 600-1000 words each); widget roots must be note-name strings.
 Step 7a: all 14 existing theory topics rewritten to 600-1000 words (concepts, worked example, common mistakes, practice); every widget, table and preset kept.
@@ -112,8 +113,8 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 ## Files added or changed
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
-- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); `.trail/` (trail index and learnings).
+- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); `.trail/` (trail index and learnings).
 
 ## Next actions
-Step 8: build the standards list (progressions only, easy to hard), each tune with analysis, improv and voicing exercises; then link tunes from theory topics.
+Step 9: analysis drills. Add drills with skill 'analysis' to data-drills.js (Roman numerals, ii-V spotting, form recognition, using PP.STANDARDS charts), checked by the engine (music.js romanFor / parseChord) with an explanation for each answer.
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
