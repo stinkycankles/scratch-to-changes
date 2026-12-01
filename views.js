@@ -347,7 +347,6 @@ window.PP = window.PP || {};
       })) : h('p', { class: 'muted', text: 'This lesson has no written exercises. Apply the method to your own repertoire.' }),
       kb.el], { id: 'lesson-practice' });
 
-    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     main.appendChild(h('div', { class: 'lesson-actions' },
       firstEx ? h('button', { class: 'btn', type: 'button', onclick: function () {
         PP.audio.stopAll();
@@ -355,9 +354,10 @@ window.PP = window.PP || {};
         PP.playOn(kb, firstEx.play, firstEx.bpm || 90);
       } }, PP.iconEl('play', 16), h('span', { text: 'Play example' })) : null,
       h('button', { class: 'btn primary', type: 'button', text: 'Start practice', onclick: function () {
-        exDD.open = true;
-        exDD.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        kb.scrollToMiddle();
+        PP.session.start({ title: l.id + ' ' + l.title, bpm: bpm,
+          instructions: [l.warm, firstEx ? firstEx.t + (firstEx.d ? ': ' + firstEx.d : '') : ''].filter(Boolean).join('\n\n'),
+          markDone: { isDone: function () { return !!S().done[l.id]; },
+            toggle: function () { if (S().done[l.id]) delete S().done[l.id]; else S().done[l.id] = true; PP.store.save(); paintDone(); } } });
       } })));
     main.appendChild(h('div', { class: 'dd-group' }, exDD));
     kb.scrollToMiddle();

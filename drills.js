@@ -110,7 +110,7 @@
     const mBtn = PP.btn('Start metronome', function () {
       const on = PP.metro.toggle(bpm, (d.play && d.play[0] && d.play[0].meter) || 4);
       mBtn.textContent = on ? 'Stop metronome' : 'Start metronome';
-    }, 'primary');
+    });
     PP.metro.onStop = function () { mBtn.textContent = 'Start metronome'; };
     const tools = h('div', { class: 'controls' }, mBtn,
       h('div', { class: 'stepper', role: 'group', 'aria-label': 'Tempo' },
@@ -156,29 +156,20 @@
       kb.scrollToMiddle();
     }
 
-    // timer + log
-    let started = 0, acc = 0, tick = null;
-    const tLab = h('span', { class: 'mono timer', text: '0:00' });
-    function secs() { return acc + (started ? (Date.now() - started) / 1000 : 0); }
-    function paint() { const s = Math.floor(secs()); tLab.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-    const tBtn = PP.btn('Start timer', function () {
-      if (started) { acc = secs(); started = 0; clearInterval(tick); tick = null; tBtn.textContent = 'Resume timer'; }
-      else { started = Date.now(); tick = setInterval(paint, 500); tBtn.textContent = 'Pause timer'; }
-      paint();
-    });
-    cleanup.push(function () { if (tick) clearInterval(tick); });
-    const minIn = h('input', { type: 'number', id: 'drill-min', min: 1, max: 120, value: d.minutes, inputmode: 'numeric' });
+    // practice session (session.js) + log
+    const sessBtn = PP.btn('Start session', function () {
+      PP.session.start({ title: d.title, instructions: d.instructions.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n'), bpm: bpm,
+        onFinish: function (min, b) {
+          setBpm(b);
+          if (!min) return;
+          const st = log(d.id, min, b);
+          msg.textContent = 'Logged ' + min + ' min at ' + b + ' bpm.' + (b >= st.best && b > 0 ? ' That is your best tempo so far.' : '');
+          statLine.textContent = doneLine(d.id);
+          paintHist();
+        } });
+    }, 'primary');
     const statLine = h('p', { class: 'muted', text: doneLine(d.id) });
     const msg = h('p', { class: 'small', 'aria-live': 'polite' });
-    const logBtn = PP.btn('Log this drill', function () {
-      const timed = Math.round(secs() / 60);
-      const m = timed >= 1 ? timed : (+minIn.value || d.minutes);
-      const st = log(d.id, m, bpm);
-      msg.textContent = 'Logged ' + m + ' min at ' + bpm + ' bpm.' + (bpm >= st.best && bpm > 0 ? ' That is your best tempo so far.' : '');
-      statLine.textContent = doneLine(d.id);
-      acc = 0; started = 0; if (tick) { clearInterval(tick); tick = null; } tBtn.textContent = 'Start timer'; paint();
-      paintHist();
-    }, 'primary');
     const histBox = h('div');
     function paintHist() {
       histBox.innerHTML = '';
@@ -191,8 +182,7 @@
     }
     paintHist();
     el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Log it' }),
-      h('div', { class: 'controls' }, tBtn, tLab,
-        h('div', { class: 'field' }, h('label', { for: 'drill-min', text: 'Minutes (if not timed)' }), minIn), logBtn),
+      h('div', { class: 'controls' }, sessBtn),
       msg, statLine, histBox,
       h('p', { class: 'muted small', text: 'Logging adds the minutes to today\'s practice and records the tempo on the metronome above.' })));
 

@@ -20,7 +20,7 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 - [x] 4 Home picker and instruments
   - [x] 4a Store: per-instrument namespaces, migration of the old save into piano, tested with an old-format copy
   - [x] 4b Picker (Last used), Guitar/Piano switch, per-instrument nav, Coming soon pages (comingsoon.js), Today contents (Drills spot is a Phase 2 placeholder), recordings tagged per instrument
-- [ ] 5 Time tracking: PP.session, start sheet (stopwatch/timer/none), session screen, timestamp timing, log migration
+- [x] 5 Time tracking: PP.session (session.js), start sheet (stopwatch/timer/none, last choice in pref.sessionMode/sessionMins), session screen, timestamp timing (tests/session.test.mjs), manual minutes field removed from drills. Log shape unchanged ({date: minutes}), so no migration needed; new pref keys read with defaults. Fixed old style.css .sheet grid squeezing dialog.sheet. sw v11
 - [ ] 6 Verify: headless sweep (4 sizes, light/dark), ui-check/ screenshots, docs, report
 
 ### Phase 1: content fixes
@@ -77,7 +77,7 @@ Round 2 (12 steps) and the v3 deploy; see the history sections at the end.
 - Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
 
 ## Next actions
-Phase 0 Step 5: PP.session (start sheet: stopwatch, timer, no record; session screen; timestamp timing; log migration). Step 4 done (picker, switch, per-instrument store, Coming soon pages, Today; sw v10).
+Phase 0 Step 6: full headless sweep (390x844, 820x1180, 1180x820, 1440x900, light and dark), ui-check/ screenshots, README/CLAUDE.md, report. Step 5 done (PP.session; sw v11).
 Release notes (deploy only with the user's yes):
 To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
 Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d -Exclude ui_rework_all_devices_side_by_side_fixed.html; Copy-Item icons,fonts $d -Recurse
