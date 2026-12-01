@@ -2,7 +2,7 @@
   "name": "Scratch to Changes",
   "short_name": "Changes",
   "description": "A piano course from first note to jazz improvisation.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

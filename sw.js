@@ -1,7 +1,7 @@
 /* sw.js: offline cache for Scratch to Changes.
    Bump VERSION whenever any file below changes; the app then offers "Update available, reload".
    Every app file must be listed. PROGRESS.md and other notes are deliberately left out. */
-const VERSION = 'v12';
+const VERSION = 'v13';
 const CACHE = 'stc-' + VERSION;
 const FILES = [
   './', 'index.html', 'style.css', 'components.css', 'layout.css', 'screens.css', 'icons.js', 'shell.js', 'comingsoon.js', 'manifest.webmanifest',
@@ -13,9 +13,29 @@ const FILES = [
   'fonts/ibm-plex-mono-400-latin.woff2', 'fonts/ibm-plex-mono-500-latin.woff2'
 ];
 
+// Hosts may redirect (Cloudflare sends /index.html to /). Browsers refuse a redirected response
+// served by a service worker for a page load, so keep a clean, unredirected copy instead.
+function clean(res) {
+  if (!res || !res.redirected) return Promise.resolve(res);
+  return res.blob().then(function (body) {
+    return new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers });
+  });
+}
+
 self.addEventListener('install', function (e) {
   // No skipWaiting here: a new version waits until the user chooses to reload.
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(FILES.map(function (f) {
+      return fetch(f, { cache: 'reload' }).then(function (res) {
+        if (!res.ok) throw new Error(f + ' ' + res.status);
+        return clean(res).then(function (r) { return c.put(f, r); });
+      });
+    }));
+  }).then(function () {
+    // v12 cached a redirected index.html, so an installed app opened on it can't show the Reload bar.
+    // Only in that case take over at once.
+    return caches.has('stc-v12').then(function (broken) { if (broken) self.skipWaiting(); });
+  }));
 });
 
 self.addEventListener('activate', function (e) {
@@ -36,9 +56,9 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return; // sync server and other hosts: straight to the network
   e.respondWith(caches.open(CACHE).then(function (c) {
     return c.match(req, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).catch(function () {
-        if (req.mode === 'navigate') return c.match('index.html');
+      if (hit) return clean(hit);
+      return fetch(req).then(clean).catch(function () {
+        if (req.mode === 'navigate') return c.match('./').then(clean);
         throw new Error('offline');
       });
     });

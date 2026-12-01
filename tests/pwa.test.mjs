@@ -35,7 +35,7 @@ test('manifest matches the spec', () => {
   assert.equal(m.name, 'Scratch to Changes');
   assert.equal(m.short_name, 'Changes');
   assert.equal(m.display, 'standalone');
-  assert.equal(m.start_url, './index.html');
+  assert.equal(m.start_url, './');
   assert.equal(m.scope, './');
   assert.ok(m.icons.some((i) => i.purpose === 'maskable' && i.sizes === '512x512'));
 });
@@ -47,4 +47,12 @@ test('fonts are self-hosted: no Google Fonts requests, every @font-face file exi
   const urls = [...css.matchAll(/url\((fonts\/[^)]+)\)/g)].map((m) => m[1]);
   assert.equal(urls.length, 4);
   for (const u of urls) assert.ok(fs.existsSync(path.join(root, u)) && files.includes(u), u);
+});
+
+test('redirected responses are cleaned before they are cached or served', () => {
+  // Cloudflare redirects /index.html to /; a redirected response breaks page loads on Safari.
+  assert.match(sw, /function clean\(res\)/);
+  assert.match(sw, /res\.redirected/);
+  assert.match(sw, /if \(hit\) return clean\(hit\)/);
+  assert.ok(!/addAll\(FILES\)/.test(sw), 'cache.addAll would store redirected responses as they are');
 });
