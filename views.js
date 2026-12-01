@@ -104,7 +104,12 @@ window.PP = window.PP || {};
     }
     el.appendChild(h('div', { class: 'two' }, stageCard, earCard));
     el.appendChild(plan);
-    el.appendChild(h('p', { class: 'small muted' }, 'Progress is saved in this browser only. ', h('a', { href: '#settings', text: 'Back it up in Settings' }), '.'));
+    el.appendChild(h('p', { class: 'small muted' }, savedNote(), ' ', h('a', { href: '#settings', text: 'Back it up in Settings' }), '.'));
+  }
+
+  // "Saved on this device" once the browser has agreed to keep our storage (PP.pwa asks after the first real activity).
+  function savedNote() {
+    return PP.pwa && PP.pwa.persisted ? 'Saved on this device. Progress stays in this browser only.' : 'Progress is saved in this browser only.';
   }
 
   // ---------- Settings: backup, import, sync, reset ----------
@@ -116,6 +121,7 @@ window.PP = window.PP || {};
     const last = S().pref && S().pref.lastBackup;
     const exp = h('section', { class: 'panel backup' }, h('h2', { text: 'Back up' }),
       h('p', { text: 'Save a file with all your progress: ' + B.describe(B.summary(S())) + '. Recordings are not included; save the ones you want to keep from ', }, h('a', { href: '#recordings', text: 'Your recordings' }), '.'),
+      h('p', { class: 'small muted', text: savedNote() + ' Your browser can still clear it, so use Export as your backup.' }),
       h('p', { class: 'small ' + (last ? 'muted' : 'warn'), text: last ? 'Last backup: ' + new Date(last).toLocaleString() + '.' : 'You have not made a backup yet. Make one now and again every week or two.' }),
       h('div', { class: 'controls' }, h('button', { class: 'btn primary', type: 'button', text: 'Export backup file', onclick: function () { B.download(); PP.render(); } })));
 
@@ -147,6 +153,11 @@ window.PP = window.PP || {};
 
     el.appendChild(h('div', { class: 'two' }, exp, imp));
     el.appendChild(syncPanel());
+    el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'On a phone or tablet' }),
+      h('ul', {},
+        h('li', { text: 'Install it: on iPhone or iPad tap Share, then Add to Home Screen. On Android or desktop Chrome, use Install app in the browser menu. It then works offline.' }),
+        h('li', { text: 'Sound starts after your first tap on the page; browsers do not allow audio before that.' }),
+        h('li', { text: 'On iPhone, the ringer/silent switch can mute the app. If you hear nothing, flip it off silent and check the volume.' }))));
     const resetBtn = h('button', { class: 'linkbtn reset', type: 'button', onclick: function () { if (confirmReset(resetBtn)) { PP.store.reset(); PP.render(); } }, text: 'Reset all progress' });
     el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Start over' }),
       h('p', { class: 'small muted' }, 'Clears all progress in this browser. Export a backup first if you might want it back. ', resetBtn)));

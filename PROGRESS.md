@@ -59,13 +59,13 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 10a Settings: versioned JSON export/import with safe merge
   - [x] 10b Cross-device sync: user chose option 1 (keep the sync-code backend, automatic sync). Tested end to end on the local dev server. Worker deployed 2026-12-01 with the user's yes to https://scratch-to-changes-sync.jacewong12.workers.dev (KV namespace SYNC, id in sync-server/wrangler.toml). Live test from the app: create, auto-upload, delete server copy all passed
 - [ ] 11 PWA
-  - [ ] 11a manifest.webmanifest + icons 192/512/maskable 512 (PNG generated locally)
-  - [ ] 11b sw.js versioned precache, cache-first, update prompt, relative URLs
-  - [ ] 11c Self-hosted Latin woff2 fonts in fonts/ with system fallback
-  - [ ] 11d iOS/Android meta, safe areas, install hint, audio-tap + silent-switch note
-  - [ ] 11e storage.persist() after first log/lesson + "Saved on this device"
-  - [ ] 11f Offline indicator
-  - [ ] 11g Hosting recommendation (no deploy without asking)
+  - [x] 11a manifest.webmanifest + icons 192/512/maskable 512 (PNG generated locally)
+  - [x] 11b sw.js versioned precache, cache-first, update prompt, relative URLs
+  - [ ] 11c Self-hosted Latin woff2 fonts in fonts/ with system fallback (waiting on the user: download permission, or system fonts only)
+  - [x] 11d iOS/Android meta, safe areas, install hint, audio-tap + silent-switch note
+  - [x] 11e storage.persist() after first log/lesson + "Saved on this device"
+  - [x] 11f Offline indicator
+  - [x] 11g Hosting recommendation (no deploy without asking): Cloudflare Pages recommended, given in the step 11 report
 - [ ] 12 Final verification: routes, errors, 390px overflow, play strings, answer keys, logging, migration, SW, offline, installability; then README + CLAUDE.md + report
 
 Per-step check (every step): headless browser, visit every route, no JS errors, no horizontal overflow at 390px.
@@ -80,9 +80,10 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 11 (PWA), starting at 11a.
+Step 11c (fonts), waiting on the user's answer. Everything else in step 11 is done.
 
 ## Last completed
+Step 11 (except 11c): manifest.webmanifest and icons/ (192, 512, maskable 512, apple-touch 180, drawn by a local Node PNG encoder); sw.js (cache stc-v1, every app file precached, cache-first, old caches deleted on activate, waits for the user before skipWaiting); pwa.js (PP.pwa: registers on https/localhost, "Update available" prompt with Reload/Later, offline notice, one-time install hint for iOS and Chromium, storage.persist() after the first completed lesson or logged practice); iOS/Android meta tags and safe-area padding; Home and Settings show "Saved on this device" when persisted, Settings reminds to Export and adds phone tips (tap for sound, iPhone ringer switch). tests/pwa.test.mjs checks the precache list against index.html and the folder and keeps PROGRESS.md out. Headless Chrome check: 18 routes at 390px, no JS errors, no overflow, 28 files cached, reload while offline works. Until 11c, offline falls back to the system fonts in the CSS stacks (the SW skips cross-origin font requests).
 Step 10b: kept the sync-code backend (user's option 1). Fixed a race in sync.js pull(): an edit made while the GET was in flight was overwritten by the server copy; now it merges when editTick changed and replaces only when nothing was edited. Sync panel opens when sync is on. README points to Settings. Browser-tested on the dev server (port 8788): create, join with merge, auto upload after edit (~4 s), 409 conflict merge, pull of a remote un-mark, edit during a slow GET kept, offline message and recovery, Delete server copy (two clicks, local progress kept), Turn off (server copy kept), every route at 390px with no errors.
 Step 10a: backup.js (PP.backup): versioned export file (app, format 1, exportedAt, data), read() with format migration (format 0 = raw store), clean() drops unknown keys and bad types, import merges with PP.sync.merge (from 'backup' labels notes) and keeps the pre-import state for one-step undo (localStorage scratchToChanges.preImport). New #settings page (nav: Settings): Back up panel with summary, last-backup date and a reminder, Import panel with preview before merge, sync panel moved here, Start over. Home shows a 'saved in this browser only' line linking to Settings. tests/backup.test.mjs. Browser check done: every route at 390px, no errors, import/undo flow, dark theme.
 Step 9: analysis.js (PP.analysis) generates questions the engine answers and explains: roman, iiv (ii-V-I spotting in PP.STANDARDS charts, unresolved ii-Vs excluded), transpose (typed, spelling checked), spell (typed, wrong letters rejected with a spelling note), staff, ear, mode, chordscale, form. drills.js shows a quiz panel for any drill with a `quiz` field. 8 new analysis drills (Batch 10) plus quizzes on the 2 existing ones. tests/analysis.test.mjs (300 questions per kind). Browser check not done this step (the preview pane refused localhost); engine and syntax checked in Node.
@@ -110,14 +111,15 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 - None.
 
 ## Known issues / not working
-- No service worker exists yet, so the precache rule has nothing to apply to until one is added.
+- Google Fonts are still loaded from the network (11c pending); offline uses the system font fallback.
+- When adding an app file, add it to FILES in sw.js and bump VERSION; tests/pwa.test.mjs fails otherwise.
 - Untracked `.ignore` in the repo root is the user's; never commit it.
 
 ## Files added or changed
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
-- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); sync.js, views.js, sync-server/README.md (step 10b); `.trail/` (trail index and learnings).
+- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); sync.js, views.js, sync-server/README.md (step 10b); `.trail/` (trail index and learnings); manifest.webmanifest, icons/, sw.js, pwa.js, tests/pwa.test.mjs (new), index.html, style.css, views.js (step 11).
 
 ## Next actions
-Step 11 (PWA): every app file goes in the precache list, including backup.js and sync.js; PROGRESS.md never does.
+Step 11c: either download Latin woff2 files into fonts/ (with permission) and add them to sw.js FILES with a VERSION bump, or drop the Google Fonts links. Then step 12. PROGRESS.md never goes in the precache list.
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
