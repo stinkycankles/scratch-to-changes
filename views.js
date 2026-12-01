@@ -17,6 +17,7 @@ window.PP = window.PP || {};
     return PP.W[name] ? PP.W[name](init) : null;
   }
   function lessonById(id) { return PP.allLessons().filter(function (l) { return l.id === id; })[0]; }
+  function lessonNo(l) { return String(l.id).replace(/^g/, ''); }
   function hashFor(id) { return '#lesson-' + id.replace('.', '-'); }
   function progress(stage) {
     const d = stage.lessons.filter(function (l) { return S().done[l.id]; }).length;
@@ -71,12 +72,9 @@ window.PP = window.PP || {};
 
     const t = nl ? lessonTimes(nl) : null;
     const nextCard = h('section', { class: 'card today-next' },
-      guitar ? [h('p', { class: 'card-cap', text: 'Guitar course' }), h('h2', { class: 't-card', text: 'Coming soon' }),
-        h('p', { class: 'caption', text: 'The guitar course is on its way. Theory and Ear training already work for guitar.' }),
-        h('a', { class: 'btn primary big', href: '#theory', text: 'Open Theory' })]
-      : nl ? [h('p', { class: 'card-cap', text: doneN ? 'Next lesson' : 'First lesson' }),
+      nl ? [h('p', { class: 'card-cap', text: doneN ? 'Next lesson' : 'First lesson' }),
         h('h2', { class: 't-card', text: nl.title }),
-        h('p', { class: 'caption', text: 'Lesson ' + nl.id + ' · Stage ' + nl.stage.id + ', ' + nl.stage.title }),
+        h('p', { class: 'caption', text: 'Lesson ' + lessonNo(nl) + ' · Stage ' + nl.stage.id + ', ' + nl.stage.title }),
         h('div', { class: 'today-pills' }, h('span', { class: 'chip', text: t.read + ' min read' }), h('span', { class: 'chip', text: t.practice + ' min practice' })),
         h('a', { class: 'btn primary big', href: hashFor(nl.id), text: doneN ? 'Continue lesson' : 'Start lesson' })]
         : [h('p', { class: 'card-cap', text: 'Course' }), h('h2', { class: 't-card', text: 'Course complete' }),
@@ -84,9 +82,9 @@ window.PP = window.PP || {};
     el.appendChild(nextCard);
 
     // Drills for today: one or two from the skills practised least (PP.drills.forToday).
-    const picks = guitar || !PP.drills ? [] : PP.drills.forToday(2);
+    const picks = !PP.drills ? [] : PP.drills.forToday(2);
     el.appendChild(h('section', { class: 'card today-drills' }, h('p', { class: 'card-cap', text: 'Drills for today' }),
-      guitar ? h('p', { class: 'caption', text: 'Guitar drills are coming soon.' })
+      guitar && !(PP.drills && PP.drills.forToday(1).length) ? h('p', { class: 'caption', text: 'Guitar drills are coming soon.' })
         : picks.length ? [h('p', { class: 'caption', text: 'From the skills you have practised least.' }),
           h('div', { class: 'cards' }, picks.map(PP.drills.card)),
           h('div', { class: 'controls' }, h('a', { class: 'btn', href: '#drills', text: 'All drills' }))]
@@ -99,7 +97,7 @@ window.PP = window.PP || {};
       ws ? h('p', {}, h('a', { href: '#ear-' + ws.m.id }, 'Weakest: ', h('b', { text: ws.m.title }), ' ' + Math.round(ws.p * 100) + '%')) : null));
 
     const stageCard = h('section', { class: 'card' }, h('p', { class: 'card-cap', text: 'Progress · ' + doneN + ' of ' + all.length + ' lessons' }),
-      h('div', { class: 'rows' }, PP.STAGES.map(function (s) {
+      h('div', { class: 'rows' }, PP.stages().map(function (s) {
         const p = progress(s);
         return h('a', { class: 'row', href: '#path' }, h('span', { class: 'row-main' }, h('span', { class: 'row-title', text: s.id + '  ' + s.title }), h('br'),
           h('span', { class: 'meter' }, h('span', { style: 'width:' + p.pct + '%' }))), h('span', { class: 'row-sub num', text: p.done + '/' + p.total }));
@@ -111,7 +109,7 @@ window.PP = window.PP || {};
         return h('a', { class: 'row', href: '#ear-' + m.id }, h('span', { class: 'row-title', text: m.title }), h('span', { class: 'row-sub num', text: Math.round(st.ok / st.n * 100) + '%' }));
       })) : h('p', { class: 'caption', text: 'No answers yet. Five minutes a day builds the skill quickly.' }),
       h('a', { class: 'btn', href: '#ear', text: 'Open ear training' }));
-    el.appendChild(h('div', { class: 'today-more' }, guitar ? null : stageCard, earCard));
+    el.appendChild(h('div', { class: 'today-more' }, stageCard, earCard));
     el.appendChild(h('p', { class: 'caption' }, savedNote(), ' ', h('a', { href: '#settings', text: 'Back it up in Settings' }), '.'));
   }
 
@@ -245,14 +243,18 @@ window.PP = window.PP || {};
 
   // ---------- Course ----------
   function pathView(el) {
-    el.appendChild(h('header', { class: 'page-head' }, h('p', { class: 'eyebrow', text: 'The course' }), h('h1', { text: 'From the first key to your own tune' }),
-      h('p', { class: 'lead', text: 'Stages 1 to 4 build a complete foundation in about fourteen weeks. Stages 5 to 8 are the jazz track: harmony, voicings, improvisation and composition. They take about a year at four sessions a week.' })));
-    el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Where should I start?' }),
+    const gtr = PP.shell && PP.shell.instrument() === 'guitar';
+    el.appendChild(h('header', { class: 'page-head' }, h('p', { class: 'eyebrow', text: 'The course' }),
+      h('h1', { text: gtr ? 'From the first fret to your own solo' : 'From the first key to your own tune' }),
+      h('p', { class: 'lead', text: gtr
+        ? 'The fast-track covers the fretboard, tab and notation, open and barre chords, basic scales and rhythm. The theory track then takes you through CAGED, scale positions, voicings, ii-V-I, comping and improvising. Nothing is locked, so start wherever you are.'
+        : 'Stages 1 to 4 build a complete foundation in about fourteen weeks. Stages 5 to 8 are the jazz track: harmony, voicings, improvisation and composition. They take about a year at four sessions a week.' })));
+    if (!gtr) el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Where should I start?' }),
       h('ul', {},
         h('li', { html: '<b>Never played:</b> start at lesson 1.1 and do not skip.' }),
         h('li', { html: '<b>You can read and play simple pieces:</b> skim Stage 1–2, start at Stage 3.' }),
         h('li', { html: '<b>You play well and want jazz:</b> check the Stage 5 prerequisites, then start there. Come back to the earlier theory pages when something is unfamiliar.' }))));
-    PP.STAGES.forEach(function (s) {
+    PP.stages().forEach(function (s) {
       const p = progress(s);
       el.appendChild(h('section', { class: 'stage' + (s.advanced ? ' adv' : '') },
         h('div', { class: 'stage-head' },
@@ -263,7 +265,7 @@ window.PP = window.PP || {};
         h('div', { class: 'lessons' }, s.lessons.map(function (l) {
           const done = S().done[l.id];
           return h('a', { class: 'lrow' + (done ? ' done' : ''), href: hashFor(l.id) },
-            h('span', { class: 'tick', 'aria-hidden': 'true', text: done ? '✓' : '' }), h('span', { class: 'lid mono', text: l.id }), h('span', { class: 'lt', text: l.title }), h('span', { class: 'lm muted', text: l.mins + ' min' }));
+            h('span', { class: 'tick', 'aria-hidden': 'true', text: done ? '✓' : '' }), h('span', { class: 'lid mono', text: lessonNo(l) }), h('span', { class: 'lt', text: l.title }), h('span', { class: 'lm muted', text: l.mins + ' min' }));
         }))));
     });
   }
@@ -291,11 +293,24 @@ window.PP = window.PP || {};
     return m ? [m[1], m[2]] : [String(p), ''];
   }
 
+  // A fretboard that answers the keyboard calls PP.playOn needs (flash, scrollToMiddle).
+  function fretKb() {
+    const fb = PP.Fretboard({ frets: 12, lefty: !!(S().pref && S().pref.lefty), label: 'Guitar fretboard' });
+    let t = null;
+    return { el: h('div', { class: 'widget' }, fb.el), fb: fb, scrollToMiddle: function () {},
+      flash: function (midis, ms) {
+        const marks = {};
+        midis.forEach(function (m) { const p = PP.music.gtr.positions(m, 12)[0]; if (p) marks[p.string + '-' + p.fret] = { cls: 'root' }; });
+        fb.setMarks(marks); clearTimeout(t); t = setTimeout(fb.clear, ms);
+      } };
+  }
+
   function lessonView(el, id) {
     const l = lessonById(id);
     if (!l) { el.appendChild(h('p', { text: 'That lesson does not exist.' })); return; }
     const all = PP.allLessons(), idx = all.indexOf(l);
-    const kb = PP.Keyboard({ lo: 36, hi: 84 });
+    const isG = PP.shell && PP.shell.instrument() === 'guitar';
+    const kb = isG ? fretKb() : PP.Keyboard({ lo: 36, hi: 84 });
     const staves = [];
     const doneBtn = h('button', { class: 'btn big', type: 'button' });
     function paintDone() { doneBtn.textContent = S().done[l.id] ? 'Done. Mark as not done' : 'Mark lesson complete'; }
@@ -322,7 +337,7 @@ window.PP = window.PP || {};
     el.appendChild(h('div', { class: 'lesson-grid' }, main, side));
 
     main.appendChild(h('header', { class: 'lesson-head' },
-      h('a', { class: 'caption', href: '#path', text: 'Stage ' + l.stage.id + ' · Lesson ' + l.id }),
+      h('a', { class: 'caption', href: '#path', text: 'Stage ' + l.stage.id + ' · Lesson ' + lessonNo(l) }),
       h('h1', { class: 't-title', text: l.title }),
       h('p', { class: 'lesson-why', text: l.why || (l.goals.join('. ') + '.') }),
       h('div', { class: 'today-pills' }, h('span', { class: 'chip', text: times.read + ' min read' }), h('span', { class: 'chip', text: times.practice + ' min practice' }),
@@ -330,8 +345,18 @@ window.PP = window.PP || {};
 
     main.appendChild(h('div', { class: 'chunks' }, chunks.map(function (c) {
       return h('div', { class: 'chunk' }, h('div', { class: 'chunk-t', text: c.t }), c.d ? h('div', { class: 'chunk-d', text: c.d }) : null,
-        c.eg ? h('div', { class: 'chunk-eg' }, h('b', { text: 'Example: ' }), c.eg) : null);
+        c.eg ? h('div', { class: 'chunk-eg' }, h('b', { text: 'Example: ' }), c.eg) : null,
+        c.play ? chunkPlay(c) : null);
     })));
+
+    function chunkPlay(c) {
+      const st = PP.score(c.play, { label: 'Example: ' + c.t });
+      staves.push(st);
+      return h('div', { class: 'chunk-play' }, st.el, h('button', { class: 'btn', type: 'button', onclick: function () {
+        PP.audio.stopAll(); staves.forEach(function (x) { x.clear(); });
+        PP.playOn(kb, c.play, c.bpm || 80, function () { st.clear(); }, function (k) { st.highlight(k); });
+      } }, PP.iconEl('play', 16), h('span', { text: 'Play' })));
+    }
 
     // warm-up, metronome, exercises and keyboard
     let bpm = 70;
@@ -377,7 +402,7 @@ window.PP = window.PP || {};
         PP.playOn(kb, firstEx.play, firstEx.bpm || 90);
       } }, PP.iconEl('play', 16), h('span', { text: 'Play example' })) : null,
       h('button', { class: 'btn primary', type: 'button', text: 'Start practice', onclick: function () {
-        PP.session.start({ title: l.id + ' ' + l.title, bpm: bpm,
+        PP.session.start({ title: lessonNo(l) + ' ' + l.title, bpm: bpm,
           instructions: [l.warm, firstEx ? firstEx.t + (firstEx.d ? ': ' + firstEx.d : '') : ''].filter(Boolean).join('\n\n'),
           markDone: { isDone: function () { return !!S().done[l.id]; },
             toggle: function () { if (S().done[l.id]) delete S().done[l.id]; else S().done[l.id] = true; PP.store.save(); paintDone(); } } });
@@ -420,8 +445,8 @@ window.PP = window.PP || {};
     side.appendChild(h('div', { class: 'controls lesson-done' }, doneBtn));
 
     el.appendChild(h('nav', { class: 'pager' },
-      idx > 0 ? h('a', { href: hashFor(all[idx - 1].id), text: '← ' + all[idx - 1].id + ' ' + all[idx - 1].title }) : h('span'),
-      idx < all.length - 1 ? h('a', { href: hashFor(all[idx + 1].id), text: all[idx + 1].id + ' ' + all[idx + 1].title + ' →' }) : h('span')));
+      idx > 0 ? h('a', { href: hashFor(all[idx - 1].id), text: '← ' + lessonNo(all[idx - 1]) + ' ' + all[idx - 1].title }) : h('span'),
+      idx < all.length - 1 ? h('a', { href: hashFor(all[idx + 1].id), text: lessonNo(all[idx + 1]) + ' ' + all[idx + 1].title + ' →' }) : h('span')));
   }
 
   // ---------- Theory ----------
@@ -492,7 +517,7 @@ window.PP = window.PP || {};
   function theoryRelated(t) {
     const L = (t.links && t.links.lessons) || [];
     const lessons = [];
-    PP.STAGES.forEach(function (s) { (s.lessons || []).forEach(function (l) { if (L.indexOf(String(l.id)) >= 0) lessons.push(l); }); });
+    PP.stages().forEach(function (s) { (s.lessons || []).forEach(function (l) { if (L.indexOf(String(l.id)) >= 0) lessons.push(l); }); });
     const D = (t.links && t.links.drills) || [];
     const drills = (PP.DRILLS || []).filter(function (d) { return D.indexOf(d.id) >= 0 || (d.link && d.link.href === '#theory-' + t.id); });
     const tunes = (PP.STANDARDS || []).filter(function (x) { return x.theory.indexOf(t.id) >= 0; });

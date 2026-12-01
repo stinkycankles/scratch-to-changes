@@ -159,3 +159,5 @@ input[type="file"] { min-height: var(--tap); padding: 8px 0; }
 .drill-group .group { margin: 0 0 4px; }
 .drill-row .row-title, .drill-row .row-sub { display: block; }
 .drill-row .row-title { overflow-wrap: anywhere; }
+.chunk-play { margin-top: 8px; display: grid; gap: 8px; }
+.chunk-play .btn { justify-self: start; }

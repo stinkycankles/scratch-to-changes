@@ -5,8 +5,6 @@ window.PP = window.PP || {};
   const h = PP.h;
   const PLAN = {
     guitar: {
-      path: ['Guitar course', 'A step-by-step guitar course, from first chords and strumming to jazz comping and soloing.', 'route'],
-      lesson: ['Guitar course', 'A step-by-step guitar course, from first chords and strumming to jazz comping and soloing.', 'route'],
       drills: ['Guitar drills', 'Short daily drills for chord changes, scales across the neck and picking, with tempo tracking.', 'barbell'],
       jazz: ['Guitar Jazz lab', 'Shell voicings, drop 2 chords and improvising over changes, with a backing band.', 'music']
     }

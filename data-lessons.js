@@ -909,8 +909,14 @@ PP.STAGES = [
   }
 ];
 
+// The stages for the current instrument: guitar has its own course (PP.GSTAGES, data-guitar-lessons.js).
+PP.stages = function () {
+  const g = PP.shell && PP.shell.instrument && PP.shell.instrument() === 'guitar' && PP.GSTAGES && PP.GSTAGES.length;
+  return g ? PP.GSTAGES : PP.STAGES;
+};
+
 PP.allLessons = function () {
   const out = [];
-  PP.STAGES.forEach(function (s) { s.lessons.forEach(function (l) { l.stage = s; out.push(l); }); });
+  PP.stages().forEach(function (s) { s.lessons.forEach(function (l) { l.stage = s; out.push(l); }); });
   return out;
 };
