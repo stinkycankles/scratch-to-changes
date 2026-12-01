@@ -167,7 +167,7 @@ window.PP = window.PP || {};
     const mic = PP.mic.toggle('Answer with my piano', function (fr) {
       if (fr.muted) return;
       const atk = det.feed(fr.level, fr.t);
-      const m = tracker.feed(fr.midi, atk);
+      const m = tracker.feed(fr.stable, atk);
       if (m !== null && q && !answered) { kb.flash([m], 300); PP.mic.mute(1.2); tracker.reset(); answer(m); }
     }, cleanup);
 

@@ -115,3 +115,69 @@ test('swung playing scores well on a swing grid and poorly on a straight one', (
   assert.equal(sw.hits, 16);
   assert.ok(st.hits <= 8, `straight grid hits ${st.hits}`);
 });
+
+test('PitchStabilizer needs agreement and folds octave slips', () => {
+  const s = PP.mic.PitchStabilizer({ size: 5, need: 3 });
+  assert.equal(s.feed(60), null);
+  assert.equal(s.feed(60), null);
+  assert.equal(s.feed(60), 60);
+  assert.equal(s.feed(72), 60, 'one-frame octave slip is folded back');
+  assert.equal(s.feed(48), 60);
+  assert.equal(s.feed(62), 60, 'a single different note does not flip it');
+  s.feed(62); s.feed(62);
+  assert.equal(s.feed(62), 62, 'a held new note takes over');
+  s.feed(null); s.feed(null);
+  assert.equal(s.feed(null), null, 'silence clears it');
+  s.reset(); assert.equal(s.value, null);
+});
+
+function spectrum(freqs, sr = 44100, fft = 4096) {
+  const db = new Float32Array(fft / 2).fill(-140);
+  const binHz = sr / fft;
+  freqs.forEach(f => { for (let h = 1; h <= 4; h++) { const b = Math.round(f * h / binHz); if (b < db.length) db[b] = Math.max(db[b], -20 - 12 * (h - 1)); } });
+  return db;
+}
+const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+
+test('chroma + matchChord name simple chords', () => {
+  const cases = [[[60, 64, 67], 0, ''], [[57, 60, 64], 9, 'm'], [[55, 59, 62, 65], 7, '7'], [[62, 65, 69, 72], 2, 'm7'], [[58, 62, 65, 69], 10, 'maj7']];
+  for (const [notes, root, q] of cases) {
+    const ch = PP.mic.chroma(spectrum(notes.map(hz)), 44100, 4096);
+    const m = PP.mic.matchChord(ch);
+    assert.equal(m.root, root, notes.join(' '));
+    assert.equal(m.quality, q, notes.join(' '));
+  }
+  assert.equal(PP.mic.matchChord(new Array(12).fill(0)), null);
+});
+
+test('hasPitchClasses checks expected notes in any octave', () => {
+  const ch = PP.mic.chroma(spectrum([48, 64, 67].map(hz)), 44100, 4096);
+  assert.ok(PP.mic.hasPitchClasses(ch, [0, 4, 7]).ok);
+  const r = PP.mic.hasPitchClasses(ch, [0, 3, 7]);
+  assert.ok(!r.ok); assert.deepEqual(r.missing, [3]);
+});
+
+test('Follower: walks single notes, skips rests and ties, needs a release for repeats', () => {
+  const ev = [{ midis: [60], beats: 1 }, { midis: [], beats: 1 }, { midis: [62], beats: 1, tie: true }, { midis: [62], beats: 1 }, { midis: [62], beats: 1 }];
+  const f = PP.mic.Follower(ev);
+  assert.equal(f.steps.length, 3); // C, D (tied pair counts once), D again
+  assert.equal(f.feed({ stable: 59 }).advanced, false);
+  const a = f.feed({ stable: 72 }); // an octave up still counts
+  assert.ok(a.advanced); assert.equal(a.index, 0);
+  assert.equal(f.feed({ stable: 62 }).index, 2);
+  assert.equal(f.feed({ stable: 62 }).advanced, false, 'held note counts once');
+  f.feed({ stable: null });
+  const last = f.feed({ stable: 62 });
+  assert.ok(last.advanced && last.done); assert.equal(last.index, 4);
+});
+
+test('Follower: chords pass by chroma or one note at a time', () => {
+  const ev = [{ midis: [60, 64, 67], beats: 2 }, { midis: [57, 60, 64], beats: 2 }];
+  const f = PP.mic.Follower(ev, { hold: 2 });
+  const C = [1, 0, 0, 0, 0.8, 0, 0, 0.9, 0, 0, 0, 0];
+  assert.equal(f.feed({ stable: null, chroma: C }).advanced, false);
+  assert.ok(f.feed({ stable: null, chroma: C }).advanced);
+  assert.equal(f.feed({ stable: 57 }).advanced, false);
+  assert.equal(f.feed({ stable: 60 }).advanced, false);
+  assert.ok(f.feed({ stable: 64 }).done);
+});

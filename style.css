@@ -358,6 +358,14 @@ input[type="number"] { width: 84px; }
 .mic-btn.listening .mic-dot { background: var(--bad); animation: mic-pulse 1.2s ease-in-out infinite; }
 @keyframes mic-pulse { 50% { opacity: .35; } }
 .mic-msg { color: var(--bad); margin: 0; max-width: 420px; }
+.mic-note { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.mic-note-name { font-family: var(--mono); font-size: 1.4rem; font-weight: 600; min-width: 3ch; color: var(--ink); }
+.mic-note-cents { color: var(--muted); min-width: 6ch; }
+.play-along { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.play-along-live { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.play-along-live[hidden] { display: none; }
+.play-along-live > p { flex-basis: 100%; margin: 0; }
+.play-along-status { min-width: 0; }
 
 .tuner { text-align: center; margin: 20px auto; max-width: 480px; }
 .tuner.idle .tuner-note, .tuner.idle .tuner-needle { opacity: .35; }

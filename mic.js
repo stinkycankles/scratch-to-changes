@@ -140,12 +140,145 @@
     };
   }
 
-  PP.mic = { rms: rms, yin: yin, freqToMidi: freqToMidi, nearest: nearest, NoteTracker: NoteTracker, OnsetDetector: OnsetDetector, onsets: onsets, rhythmGrid: rhythmGrid, scoreRhythm: scoreRhythm };
+  // Steadies the live pitch. Feed one MIDI number (or null) per frame; returns the stable note or null.
+  // A note counts once `need` of the last `size` frames agree. A reading exactly one or two octaves away
+  // from the current stable note (a common YIN slip on piano, where the 2nd harmonic is strong) is folded
+  // back onto it, unless it keeps that new octave for a whole window.
+  function PitchStabilizer(opts) {
+    opts = opts || {};
+    const size = opts.size || 5, need = opts.need || 3;
+    const win = [];
+    let stable = null, jump = 0;
+    return {
+      feed: function (midi) {
+        let m = midi;
+        if (m !== null && m !== undefined && stable !== null) {
+          const d = m - stable;
+          if (d !== 0 && Math.abs(d) % 12 === 0 && Math.abs(d) <= 24) {
+            jump++;
+            if (jump < size) m = stable; // a short octave slip: keep the note we had
+          } else jump = 0;
+        } else jump = 0;
+        win.push(m === undefined ? null : m); if (win.length > size) win.shift();
+        const counts = {};
+        let best = null, bc = 0;
+        win.forEach(function (v) { if (v === null) return; counts[v] = (counts[v] || 0) + 1; if (counts[v] > bc) { bc = counts[v]; best = v; } });
+        stable = bc >= need ? best : (win.filter(function (v) { return v === null; }).length >= need ? null : stable);
+        return stable;
+      },
+      reset: function () { win.length = 0; stable = null; jump = 0; },
+      get value() { return stable; }
+    };
+  }
+
+  // ---------- chords (chroma) ----------
+  // Fold a magnitude spectrum (dB, as AnalyserNode.getFloatFrequencyData gives) into 12 pitch classes,
+  // C = 0. Only 80-2000 Hz is used, where piano fundamentals and the first harmonics sit. Normalised to max 1.
+  function chroma(db, sampleRate, fftSize) {
+    const out = new Array(12).fill(0);
+    const binHz = sampleRate / fftSize;
+    const lo = Math.max(1, Math.floor(80 / binHz)), hi = Math.min(db.length - 1, Math.ceil(2000 / binHz));
+    for (let i = lo; i <= hi; i++) {
+      const mag = Math.pow(10, db[i] / 20);
+      if (!(mag > 0)) continue;
+      const midi = freqToMidi(i * binHz);
+      const pc = ((Math.round(midi) % 12) + 12) % 12;
+      // Higher bins are spread across more semitones' worth of harmonics; weight them down a little.
+      out[pc] += mag * mag / Math.sqrt(i);
+    }
+    const mx = Math.max.apply(null, out);
+    return mx > 0 ? out.map(function (v) { return v / mx; }) : out;
+  }
+  const CHORD_SHAPES = { '': [0, 4, 7], m: [0, 3, 7], '7': [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], dim: [0, 3, 6], m7b5: [0, 3, 6, 10], '+': [0, 4, 8], sus4: [0, 5, 7], '6': [0, 4, 7, 9] };
+  // Best chord for a chroma vector by cosine similarity against simple templates.
+  // Returns {root (pitch class), quality, score 0..1}, or null when the input is silent.
+  function matchChord(ch) {
+    const norm = Math.sqrt(ch.reduce(function (s, v) { return s + v * v; }, 0));
+    if (!norm) return null;
+    let best = null;
+    Object.keys(CHORD_SHAPES).forEach(function (q) {
+      const shape = CHORD_SHAPES[q];
+      for (let r = 0; r < 12; r++) {
+        let dot = 0;
+        shape.forEach(function (iv) { dot += ch[(r + iv) % 12]; });
+        // Cosine against a 0/1 template, with a small penalty per extra note so triads beat 7ths they sit in.
+        // A 6 chord has the same notes as a m7 (F6 = Dm7); in jazz the m7 reading is the likelier one.
+        const score = dot / (norm * Math.sqrt(shape.length)) - shape.length * 0.005 - (q === '6' ? 0.01 : 0);
+        if (!best || score > best.score) best = { root: r, quality: q, score: score };
+      }
+    });
+    return best;
+  }
+  // Are these pitch classes all sounding? Each must reach `min` of the loudest class, and the sounding
+  // classes outside the set must stay below `stray`. Order and octave don't matter.
+  function hasPitchClasses(ch, pcs, opts) {
+    opts = opts || {};
+    const min = opts.min || 0.25, stray = opts.stray || 0.6;
+    const want = {};
+    pcs.forEach(function (p) { want[((p % 12) + 12) % 12] = true; });
+    const missing = [], extra = [];
+    for (let pc = 0; pc < 12; pc++) {
+      if (want[pc] && ch[pc] < min) missing.push(pc);
+      if (!want[pc] && ch[pc] >= stray) extra.push(pc);
+    }
+    return { ok: !missing.length && !extra.length, missing: missing, extra: extra };
+  }
+
+  // Play-along follower. Give it parsed events ([{midis, beats, tie}], as from PP.audio.parseSeq) and feed it
+  // mic frames; it moves through the notes as they are heard. Rests and tied continuations are skipped.
+  // Single notes match by pitch class (octave slips on cheap mics are common), on the steadied note.
+  // A repeated note needs a release (silence or another note) in between, so one long note counts once.
+  // Chords pass when the chroma shows all their pitch classes for `hold` frames, or, as the fallback,
+  // when each of their notes has been heard one at a time.
+  function Follower(events, opts) {
+    opts = opts || {};
+    const hold = opts.hold || 3;
+    const steps = [];
+    events.forEach(function (e, i) {
+      if (!e.midis || !e.midis.length) return;
+      const prev = events[i - 1];
+      if (prev && prev.tie && prev.midis.join() === e.midis.join()) return;
+      const pcs = [];
+      e.midis.forEach(function (m) { const pc = ((m % 12) + 12) % 12; if (pcs.indexOf(pc) < 0) pcs.push(pc); });
+      steps.push({ index: i, midis: e.midis, pcs: pcs });
+    });
+    let pos = 0, held = 0, released = true, lastPc = null, heard = {};
+    function advance() { pos++; held = 0; heard = {}; released = false; return { advanced: true, pos: pos, index: steps[pos - 1].index, done: pos >= steps.length }; }
+    const api = {
+      steps: steps,
+      get pos() { return pos; },
+      get done() { return pos >= steps.length; },
+      current: function () { return steps[pos] || null; },
+      feed: function (f) {
+        if (pos >= steps.length) return { advanced: false, pos: pos, done: true };
+        const st = steps[pos];
+        const m = f ? f.stable : null;
+        const pc = m === null || m === undefined ? null : ((m % 12) + 12) % 12;
+        if (pc !== lastPc) released = true; // something changed since the last match
+        lastPc = pc;
+        if (st.pcs.length === 1) {
+          if (pc === st.pcs[0] && released) { lastPc = pc; return advance(); }
+        } else {
+          if (f && f.chroma && hasPitchClasses(f.chroma, st.pcs, opts).ok) held++; else held = 0;
+          if (pc !== null && st.pcs.indexOf(pc) >= 0) heard[pc] = true;
+          const all = st.pcs.every(function (p) { return heard[p]; });
+          if (held >= hold || all) return advance();
+        }
+        return { advanced: false, pos: pos, done: false };
+      },
+      reset: function () { pos = 0; held = 0; released = true; lastPc = null; heard = {}; }
+    };
+    return api;
+  }
+
+  PP.mic = { rms: rms, yin: yin, freqToMidi: freqToMidi, nearest: nearest, NoteTracker: NoteTracker, OnsetDetector: OnsetDetector, onsets: onsets, rhythmGrid: rhythmGrid, scoreRhythm: scoreRhythm,
+    PitchStabilizer: PitchStabilizer, chroma: chroma, matchChord: matchChord, hasPitchClasses: hasPitchClasses, Follower: Follower, CHORD_SHAPES: CHORD_SHAPES };
   if (typeof document === 'undefined') return; // Node: pure helpers only
 
   // ---------- browser capture ----------
-  let stream = null, src = null, an = null, buf = null, raf = 0, starting = null;
-  let state = 'off', error = '', muteUntil = 0;
+  let stream = null, src = null, an = null, buf = null, fbuf = null, raf = 0, starting = null;
+  let state = 'off', error = '', muteUntil = 0, chromaUsers = 0;
+  const steady = PitchStabilizer({ size: 5, need: 3 });
   const subs = [], watchers = [];
   function set(s, msg) { state = s; error = msg || ''; watchers.forEach(function (f) { try { f(state, error); } catch (e) {} }); }
 
@@ -159,7 +292,11 @@
     const level = muted ? 0 : rms(buf, buf.length - 256, buf.length);
     const p = muted ? null : yin(buf, ctx.sampleRate, { minFreq: 65, maxFreq: 1600 });
     const n = p && p.clarity > 0.8 ? nearest(p.freq) : null;
-    const frame = { t: t, level: level, freq: p ? p.freq : null, clarity: p ? p.clarity : 0, midi: n ? n.midi : null, cents: n ? n.cents : 0, muted: muted };
+    // `stable` is the steadied note (majority of recent frames, octave slips folded back); use it for answers.
+    const stable = muted ? (steady.reset(), null) : steady.feed(n ? n.midi : null);
+    let ch = null;
+    if (chromaUsers > 0 && !muted && level > 0.01) { an.getFloatFrequencyData(fbuf); ch = chroma(fbuf, ctx.sampleRate, an.fftSize); }
+    const frame = { t: t, level: level, freq: p ? p.freq : null, clarity: p ? p.clarity : 0, midi: n ? n.midi : null, cents: n ? n.cents : 0, stable: stable, chroma: ch, muted: muted };
     subs.slice().forEach(function (f) { try { f(frame); } catch (e) { console.error(e); } });
   }
 
@@ -167,7 +304,11 @@
   function start() {
     if (state === 'on') return Promise.resolve(true);
     if (starting) return starting;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (window.isSecureContext === false) {
+      set('error', 'The microphone only works on a secure page: an https:// address, or http://localhost on this computer. Open the app that way, or keep using the keyboard.');
+      return Promise.resolve(false);
+    }
+    if (!supported()) {
       set('error', 'This browser cannot use a microphone here. Use the keyboard instead.');
       return Promise.resolve(false);
     }
@@ -178,8 +319,9 @@
       .then(function (s) {
         stream = s;
         src = ctx.createMediaStreamSource(s);
-        an = ctx.createAnalyser(); an.fftSize = 2048;
-        buf = new Float32Array(an.fftSize);
+        an = ctx.createAnalyser(); an.fftSize = 4096; an.smoothingTimeConstant = 0.5;
+        buf = new Float32Array(an.fftSize); fbuf = new Float32Array(an.frequencyBinCount);
+        steady.reset();
         src.connect(an); // not connected to the speakers, and never to a recorder
         set('on'); loop();
         return true;
@@ -197,7 +339,7 @@
     cancelAnimationFrame(raf); raf = 0;
     if (src) { try { src.disconnect(); } catch (e) {} }
     if (stream) stream.getTracks().forEach(function (tr) { tr.stop(); });
-    stream = src = an = buf = null;
+    stream = src = an = buf = fbuf = null; steady.reset();
     if (state !== 'off') set('off');
   }
 
@@ -230,11 +372,74 @@
     return { el: el, stop: off, get on() { return mine && state === 'on'; } };
   }
 
+  function supported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+
+  // A live readout of what the mic hears: the steadied note, spelled, plus how sharp or flat it is.
+  // Feed it frames: display.update(frame). Shows "-" when nothing steady is heard.
+  function noteDisplay(opts) {
+    opts = opts || {};
+    const name = PP.h('span', { class: 'mic-note-name', text: '-' });
+    const cents = PP.h('span', { class: 'mic-note-cents small' });
+    const el = PP.h('div', { class: 'mic-note', 'aria-live': 'off', title: 'What the mic hears' }, PP.h('span', { class: 'small muted', text: opts.label || 'Hearing' }), name, cents);
+    let last = null;
+    return {
+      el: el,
+      update: function (f) {
+        const m = f && f.stable !== undefined ? f.stable : f && f.midi;
+        if (m === null || m === undefined) { if (last !== null) { name.textContent = '-'; cents.textContent = ''; last = null; } return; }
+        if (m !== last) { name.textContent = PP.music.pretty(PP.music.midiName(m, opts.sharps)); last = m; }
+        const c = f.midi === m ? Math.round(f.cents) : 0;
+        cents.textContent = Math.abs(c) < 6 ? 'in tune' : (c > 0 ? '+' : '') + c + ' cents';
+      },
+      clear: function () { name.textContent = '-'; cents.textContent = ''; last = null; }
+    };
+  }
+
+  // Play-along check: follow the player through a sequence by mic and light each note on the staff
+  // as it is heard. No score, no pass or fail: it just waits for the next note.
+  const ACCURACY = 'Works best on an acoustic piano. A digital piano through speakers is fine; headphones hide it from the mic. Phone mics are rougher, so play a little louder and hold each note.';
+
+  function playAlong(seq, staff, cleanup) {
+    if (!supported()) return PP.h('p', { class: 'small muted', text: 'Play-along needs a microphone, which this browser does not offer.' });
+    const events = typeof seq === 'string' ? PP.audio.parseSeq(seq) : seq;
+    const follow = PP.mic.Follower(events);
+    if (!follow.steps.length) return PP.h('span');
+    const chords = follow.steps.some(function (s) { return s.pcs.length > 1; });
+    const disp = noteDisplay();
+    const status = PP.h('span', { class: 'small muted play-along-status', 'aria-live': 'polite' });
+    let chroma = false, wasOn = false;
+    function show() {
+      status.textContent = follow.done ? 'Done! Every note heard.' : 'Note ' + (follow.pos + 1) + ' of ' + follow.steps.length;
+    }
+    function restart() { follow.reset(); if (staff) staff.clear(); disp.clear(); show(); }
+    const again = PP.h('button', { class: 'btn ghost small', type: 'button', text: 'Start over' });
+    again.addEventListener('click', restart);
+    const live = PP.h('div', { class: 'play-along-live', hidden: true }, disp.el, status, again);
+    const t = toggle('Play along (mic)', function (f) {
+      disp.update(f);
+      if (follow.done) return;
+      const r = follow.feed(f);
+      if (r.advanced) { if (staff) staff.highlight(r.index); show(); }
+    }, cleanup, function (on) {
+      live.hidden = !on;
+      if (on && chords && !chroma) { PP.mic.wantChroma(true); chroma = true; }
+      if (!on && chroma) { PP.mic.wantChroma(false); chroma = false; }
+      if (on && !wasOn) restart();
+      wasOn = on;
+    });
+    const note = PP.h('p', { class: 'small muted', text: (chords ? 'Chords by mic are a rough guess. If it misses one, play its notes one at a time. ' : '') + ACCURACY });
+    live.appendChild(note);
+    return PP.h('div', { class: 'play-along' }, t.el, live);
+  }
+
   Object.assign(PP.mic, {
-    start: start, stop: stop, toggle: toggle,
+    start: start, stop: stop, toggle: toggle, supported: supported, noteDisplay: noteDisplay, playAlong: playAlong,
+    // Views that check chords ask for the chroma (12 pitch-class strengths) on each frame; it costs an FFT read.
+    wantChroma: function (on) { chromaUsers = Math.max(0, chromaUsers + (on ? 1 : -1)); },
     // Ignore the mic for a while, so the app's own sound is not taken for the player's.
     mute: function (seconds) { const ctx = PP.audio.ensure(); if (ctx) muteUntil = Math.max(muteUntil, ctx.currentTime + seconds); },
     get state() { return state; },
+    ACCURACY: ACCURACY,
     PRIVACY: 'The mic is analysed live in this browser and thrown away. Nothing is recorded, stored or uploaded.'
   });
 })();

@@ -378,14 +378,14 @@ window.PP = window.PP || {};
     kb.onNote = submitNote;
     const mic = PP.mic.toggle('Listen to me', function (fr) {
       const atk = det.feed(fr.level, fr.t);
-      const m = tracker.feed(fr.midi, atk);
+      const m = tracker.feed(fr.stable, atk);
       if (m !== null) { kb.flash([m], 300); submitNote(m); }
     }, cleanup);
     const levelSel = h('select', { id: 'echo-level' }, LEVELS.map(function (l, i) { const o = h('option', { value: i + 1, text: (i + 1) + '. ' + l }); if (i + 1 === st.level) o.selected = true; return o; }));
     levelSel.addEventListener('change', function () { st.level = +levelSel.value; PP.store.save(); if (melody) make(); });
     const body = h('div', { class: 'ear-stage', hidden: true },
       h('div', { class: 'controls' }, PP.btn('Replay', function () { playMel(); }), PP.btn('Clear my notes', function () { played = []; renderChips(); status.textContent = 'Play it again.'; status.className = 'feedback'; kb.setMarks({}); }), PP.btn('New melody', make, 'primary'), mic.el),
-      h('p', { class: 'small muted', text: 'Listen to me: play on a real piano and the mic hears the notes. ' + PP.mic.PRIVACY }),
+      h('p', { class: 'small muted', text: 'Listen to me: play on a real piano and the mic hears the notes. ' + PP.mic.ACCURACY + ' ' + PP.mic.PRIVACY }),
       status, chips, kb.el);
     const start = PP.btn('Start', function () { start.hidden = true; body.hidden = false; make(); }, 'primary big');
     root.appendChild(h('header', { class: 'page-head' }, h('a', { class: 'crumb', href: '#ear', text: 'Ear training' }), h('h1', { text: 'Melody echo' }),

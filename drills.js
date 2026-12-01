@@ -148,7 +148,7 @@
                   PP.audio.stopAll(); staves.forEach(function (s) { s.clear(); });
                   PP.playOn(kb, p.seq, bpm, function () { staff.clear(); }, function (k) { staff.highlight(k); });
                 }))),
-            staff.el);
+            staff.el, PP.mic.playAlong(p.seq, staff, cleanup));
         })), kb.el));
       kb.scrollToMiddle();
     }

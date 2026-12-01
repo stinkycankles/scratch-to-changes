@@ -264,7 +264,8 @@ window.PP = window.PP || {};
               staves.forEach(function (st) { st.clear(); });
               PP.playOn(kb, ex.play, ex.bpm || 90, function () { staff.clear(); }, function (k) { staff.highlight(k); });
             }) : null),
-          staff ? staff.el : null);
+          staff ? staff.el : null,
+          staff ? PP.mic.playAlong(ex.play, staff, cleanup) : null);
       })) : h('p', { class: 'muted', text: 'This lesson has no written exercises. Apply the method to your own repertoire.' }),
       kb.el));
     kb.scrollToMiddle();

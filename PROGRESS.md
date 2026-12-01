@@ -34,12 +34,12 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 4c Note reader (levels, keyboard/computer keys/mic answers, weak notes recur)
   - [x] 4d Interval reader, chord reader, rhythm reader (tap back)
   - [x] 4e Reading drills in library + links from lessons; reading stats in store
-- [ ] 5 Microphone (builds on round-1 mic.js)
-  - [ ] 5a Permission flow, HTTPS/localhost message, EC/NS/AGC off
-  - [ ] 5b Monophonic YIN with stability filter, octave sanity check, live note display
-  - [ ] 5c Chroma chord detection with disclaimer, fallback to one-at-a-time
-  - [ ] 5d Use in play-this-note/scale drills, note reader, echo ear training, play-along check with staff highlights
-  - [ ] 5e Offline, graceful with no mic; honest accuracy notes (acoustic / digital / phone)
+- [x] 5 Microphone (builds on round-1 mic.js)
+  - [x] 5a Permission flow, HTTPS/localhost message, EC/NS/AGC off
+  - [x] 5b Monophonic YIN with stability filter, octave sanity check, live note display
+  - [x] 5c Chroma chord detection with disclaimer, fallback to one-at-a-time
+  - [x] 5d Use in play-this-note/scale drills, note reader, echo ear training, play-along check with staff highlights
+  - [x] 5e Offline, graceful with no mic; honest accuracy notes (acoustic / digital / phone)
 - [ ] 6 Recording (builds on round-1 recorder.js)
   - [ ] 6a MediaRecorder, optional band mix-in
   - [ ] 6b IndexedDB with date, drill/lesson, bpm, note; Recordings list: play, rename, delete, storage used
@@ -76,9 +76,10 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 5: microphone.
+Step 6: recording.
 
 ## Last completed
+Step 5: mic permission flow (secure-context message, EC/NS/AGC off), steadied `stable` note (majority vote + octave fold), chroma chords with disclaimer, play-along check under every staff (lessons, drills), note reader and echo use the steadied note, honest accuracy note.
 Step 4: engraver extensions, reading.js with note/interval/chord/rhythm readers at #read and #read-*, reading stats in store (`reading` key), reading drills + links.
 Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill library, Drills for today. Step 1 drill system before that (2254869).
 
@@ -89,6 +90,7 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 - Recordings stay on the device (IndexedDB) and are never uploaded or synced. Rule from the user: never store or upload audio without telling them.
 - Standing rules from the user: no dependencies without approval; keep light and dark themes working; spell notes correctly (Bb not A#); propose the simplest option first and ask before choosing; report what changed after each step; commit after each step.
 - Round 2 rules from the user: no tests/quizzes/gating, nothing locked; mic not MIDI; must work offline and install as a PWA; depth over breadth; no copyrighted melodies or lyrics; no deploy/publish/accounts without asking; every new file goes in the SW precache.
+- Mic answers use the steadied `fr.stable` note (not raw `midi`); play-along uses `PP.mic.Follower` and highlights staff notes as they are matched.
 - Notation: keep extending our own SVG engraver (no VexFlow), since the user prefers that and round 1 already has notation.js.
 - PROGRESS.md is not an app file and must never go in a service worker precache list.
 
@@ -102,8 +104,8 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 ## Files added or changed
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
-- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); `.trail/` (trail index and learnings).
+- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); `.trail/` (trail index and learnings).
 
 ## Next actions
-Step 5a: in mic.js add a shared permission flow (secure-context check with an HTTPS/localhost message, getUserMedia with echoCancellation/noiseSuppression/autoGainControl false), then 5b stability filter + octave check on the existing YIN.
+Step 6a: extend recorder.js with optional band mix-in (route audio.js output into the MediaRecorder stream), then 6b metadata (date, drill/lesson, bpm, note) and a Recordings list.
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
