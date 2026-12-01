@@ -9,11 +9,17 @@ PP.STAGES = [
         id: '1.1', title: 'The keyboard map', mins: 20,
         goals: ['Sit so your arms and wrists stay relaxed', 'Find any C by looking at the black keys', 'Name every white key'],
         warm: 'Sit on the front half of the bench with forearms level to the keys and shoulders loose. Drop each finger onto a key five times, letting the weight of your arm do the work.',
-        learn: [
-          'The keyboard repeats seven letter names: A B C D E F G. Black keys come in groups of two and three. C is the white key just left of every group of two black keys. F is just left of every group of three.',
-          'Right is higher, left is lower. The C nearest the centre of the keyboard is middle C, written C4. The next C up is C5, and the same letter again is always one octave away.',
-          'Each black key is named from its white neighbour. Sharp (♯) means the black key to the right, flat (♭) the black key to the left. So every black key has two names: the key between C and D is both C♯ and D♭. Two names for the same key are called an enharmonic pair.'
+        why: 'Every piece starts with finding the right key. Once you see the pattern of black keys, the whole keyboard becomes a map you can read at a glance.',
+        chunks: [
+          { t: 'Seven letters, repeating', d: 'White keys use the letters A to G, then start again. Black keys sit in groups of two and three. C is the white key just left of each group of two; F is just left of each group of three.', eg: 'Find a group of two black keys. The white key on its left is C. Count up C D E F G A B and you reach the next C.' },
+          { t: 'Higher and lower', d: 'Moving right goes higher in pitch and moving left goes lower. The C nearest the middle of the keyboard is middle C, written C4. Each C above it takes the next number up.', eg: 'Middle C is C4. The next C to the right is C5, one octave higher.' },
+          { t: 'Black keys have two names', d: 'Sharp (♯) means the black key to the right of a white key; flat (♭) means the black key to the left. So every black key has two names. Two names for one key are called an enharmonic pair.', eg: 'The black key between C and D is C♯ (up from C) and also D♭ (down from D).' },
+          { t: 'E–F and B–C', d: 'Two pairs of white keys have no black key between them: E–F and B–C. Each of those moves is the smallest step on the keyboard, a half step.', eg: 'E♯ is the same key as F, and C♭ is the same key as B. They are rare, but they exist.' }
         ],
+        more: {
+          deeper: 'An octave runs from one letter to the same letter again. It holds twelve keys, seven white and five black. Every scale and chord in this course is built from those twelve.',
+          mistakes: ['Counting up from the left end of the keyboard. Fix: find the nearest group of two or three black keys and read from there.', 'Calling every black key a sharp. Fix: going up, use sharps; going down, use flats. Later, the key signature decides.']
+        },
         ex: [
           { t: 'Find every C', d: 'Press each C from the lowest to the highest on your instrument and say its name. Count how many octaves you have.', play: 'C3 C4 C5', bpm: 70 },
           { t: 'Walk the white keys', d: 'With one finger, play C D E F G A B C. Say each name as you press it.', play: 'C4 D4 E4 F4 G4 A4 B4 C5', bpm: 100 },
@@ -27,11 +33,17 @@ PP.STAGES = [
         id: '1.2', title: 'Fingers and five-finger position', mins: 25,
         goals: ['Number your fingers 1 to 5 from the thumb', 'Play C to G in each hand with even tone', 'Keep curved fingers and a loose wrist'],
         warm: 'Shake out both hands. Rest your right hand on C D E F G with a curved shape, as if holding a small ball.',
-        learn: [
-          'Fingers are numbered 1 to 5 from the thumb. In C position your right hand plays 1 = C, 2 = D, 3 = E, 4 = F, 5 = G. Your left hand mirrors it an octave lower: 5 = C, 4 = D, 3 = E, 2 = F, 1 = G.',
-          'Play from the fingertip with a firm knuckle bridge. Let each note ring for its full length and release it just as the next one arrives, with no overlap and no gap.',
-          'Slow and even beats fast and uneven. Make every note the same volume before you add speed.'
+        why: 'Numbered fingers let the page tell you which finger to use, and a five-finger position gives you five notes without moving your hand.',
+        chunks: [
+          { t: 'Finger numbers', d: 'Both hands number their fingers 1 to 5 from the thumb. The same number means the same finger in either hand, even though the hands face opposite ways.', eg: 'Thumb 1, pointer 2, middle 3, ring 4, little finger 5.' },
+          { t: 'C position', d: 'Put one finger on each of five neighbouring white keys. In the right hand the thumb takes C. In the left hand, an octave lower, the little finger takes C, so the thumb lands on G.', eg: 'Right hand: 1 = C, 2 = D, 3 = E, 4 = F, 5 = G. Left hand: 5 = C, 4 = D, 3 = E, 2 = F, 1 = G.' },
+          { t: 'Hand shape', d: 'Curve your fingers as if holding a small ball. Play on the fingertip with firm knuckles, and keep the wrist level and loose so the arm can help.', eg: 'If a fingertip joint folds in when you press, play that note again more lightly until it holds its shape.' },
+          { t: 'Even and connected', d: 'Hold each note for its full length and release it as the next one sounds: no overlap and no gap. Make every note the same volume before you add speed.', eg: 'Play C D E F G at 60 bpm. If finger 4 sounds weaker, repeat E to F until they match.' }
         ],
+        more: {
+          works: 'In a fixed position each finger already sits over its note, so your eyes can stay on the page and reading turns straight into playing.',
+          mistakes: ['Playing on the flat pad of the finger. Fix: tap your fingertips on a table, then copy that shape on the keys.', 'A stiff thumb sticking out. Fix: let the thumb rest on its side on the key, relaxed.']
+        },
         ex: [
           { t: 'Right hand up and down', d: 'Fingers 1 2 3 4 5 4 3 2 1. Slowly, evenly.', play: 'C4 D4 E4 F4 G4 F4 E4 D4 C4:2', bpm: 80 },
           { t: 'Left hand up and down', d: 'Fingers 5 4 3 2 1 2 3 4 5, starting on C below middle C.', play: 'C3 D3 E3 F3 G3 F3 E3 D3 C3:2', bpm: 80 },
@@ -44,11 +56,17 @@ PP.STAGES = [
         id: '1.3', title: 'Pulse and note values', mins: 20,
         goals: ['Keep a steady beat with the metronome', 'Count whole, half and quarter notes in 4/4', 'Recognise a rest'],
         warm: 'Switch on the metronome at 60 and tap the beat on your knee. Count 1 2 3 4 out loud for a minute.',
-        learn: [
-          'Music rides on a steady pulse. Bars group the pulses, and the time signature tells you how many. In 4/4 there are four quarter-note beats in every bar.',
-          'A quarter note lasts one beat, a half note two, a whole note four. A rest is silence for the same length. Count through rests, because the beat never stops.',
-          'Use the metronome from now on. If you cannot keep time at a speed, slow the metronome down. Speed is the last thing to add.'
+        why: 'Rhythm turns notes into music. A steady beat holds everything together, and counting it is a skill you can practise like any other.',
+        chunks: [
+          { t: 'Beat and bar', d: 'Music moves over a steady pulse called the beat. Bar lines group the beats into bars, and the time signature says how many beats each bar holds. In 4/4 there are four quarter-note beats per bar.', eg: 'Count 1 2 3 4, 1 2 3 4 with the metronome. Each "1" starts a new bar.' },
+          { t: 'Note lengths', d: 'A quarter note lasts one beat, a half note two and a whole note four. A filled head with a stem is a quarter, a hollow head with a stem is a half, and a hollow head with no stem is a whole.', eg: 'One bar of 4/4 can be four quarters, two halves or one whole note.' },
+          { t: 'Rests', d: 'A rest is a measured silence, with the same lengths as notes. Keep counting through it: the beat goes on even when you stop playing.', eg: 'C D E, rest: play on beats 1, 2 and 3, lift your hand, and count 4 silently.' },
+          { t: 'Use the metronome', d: 'Practise with the metronome from now on. If you drift away from it, the tempo is too fast, so slow it down. Add speed only once you are steady.', eg: 'Start at 60 bpm. After three clean runs in a row, move up 4 bpm.' }
         ],
+        more: {
+          deeper: 'Other time signatures work the same way. 3/4 has three quarter-note beats per bar (a waltz) and 2/4 has two (a march). The top number counts the beats; the bottom number says which note gets one beat.',
+          mistakes: ['Cutting half notes short. Fix: count aloud and keep the key down until the next note is due.', 'Skipping rests. Fix: say "rest" out loud on the silent beat until counting it feels natural.']
+        },
         ex: [
           { t: 'Quarter notes', d: 'One note on every click. Count 1 2 3 4.', play: 'C4 C4 C4 C4 D4 D4 D4 D4', bpm: 70 },
           { t: 'Mixed values', d: 'Count aloud. The half note lasts for two counts and the whole note for four.', play: 'E4 E4 G4:2 E4:2 C4:2 C4:4', bpm: 70 },
@@ -62,11 +80,17 @@ PP.STAGES = [
         id: '1.4', title: 'Reading the staff', mins: 30,
         goals: ['Read the five notes of C position in treble and bass clef', 'Know middle C sits between the two staves', 'Name notes on the lines and spaces'],
         warm: 'Play C to G slowly in each hand and say each note name aloud.',
-        learn: [
-          'Notes live on a staff of five lines. The treble clef (right hand) curls around the G above middle C. The bass clef (left hand) has its two dots around the F below middle C. Middle C sits on a short ledger line between the staves.',
-          'Treble lines from the bottom are E G B D F (Every Good Boy Does Fine). Spaces spell F A C E. Bass lines are G B D F A (Good Boys Do Fine Always) and spaces are A C E G (All Cows Eat Grass).',
-          'Do not read by counting lines. Learn anchor notes (middle C, treble G, bass F) and read everything else as steps and skips away from them.'
+        why: 'Reading music lets you learn pieces on your own. You only need a few landmark notes; every other note is a step or a skip away from one.',
+        chunks: [
+          { t: 'Two staves', d: 'Notes sit on a staff of five lines. The treble clef curls around the line for the G above middle C. The bass clef puts its two dots either side of the line for the F below middle C. Middle C sits on a short ledger line between them.', eg: 'The treble staff usually shows the right hand and the bass staff the left.' },
+          { t: 'Lines and spaces', d: 'Treble lines from the bottom are E G B D F and treble spaces are F A C E. Bass lines are G B D F A and bass spaces are A C E G.', eg: 'A rhyme helps at first: Every Good Boy Does Fine for the treble lines, All Cows Eat Grass for the bass spaces.' },
+          { t: 'Read from landmarks', d: 'Do not count lines from the bottom. Learn a few anchors (middle C, treble G, bass F) and read every other note as a distance from the nearest one.', eg: 'The space just above treble G is A, and the line above that is B.' },
+          { t: 'Steps and skips', d: 'From a line to the next space, or a space to the next line, is a step: the next letter. From a line to the next line, or a space to the next space, is a skip of one letter.', eg: 'Treble E (bottom line) to G (next line) is a skip: E, F skipped, G.' }
         ],
+        more: {
+          deeper: 'Ledger lines extend the staff above or below. Middle C takes one ledger line below the treble staff or one above the bass staff; it is the same key either way.',
+          mistakes: ['Saying the rhyme for every note. Fix: use rhymes only until the landmarks feel automatic, then read by step and skip.']
+        },
         ex: [
           { t: 'Flashcards: five notes', d: 'Use the note reader below on the first range until you answer without thinking.', play: 'C4 D4 E4 F4 G4', bpm: 100 },
           { t: 'Flashcards: full octave', d: 'Move to the one-octave range, then try both clefs mixed.', play: 'C4 E4 G4 C5', bpm: 100 }
