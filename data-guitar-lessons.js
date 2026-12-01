@@ -254,3 +254,133 @@ PP.GSTAGES.push(
     ]
   });
 })();
+
+/* Stage 3: barre chords. Moveable shapes are generated from a fret number so the play strings stay correct. */
+(function () {
+  // E-shape (root on string 6) and A-shape (root on string 5), as string/fret stacks at barre fret n
+  const Es = (n) => '6/' + n + '+5/' + (n + 2) + '+4/' + (n + 2) + '+3/' + (n + 1) + '+2/' + n + '+1/' + n;
+  const Ems = (n) => '6/' + n + '+5/' + (n + 2) + '+4/' + (n + 2) + '+3/' + n + '+2/' + n + '+1/' + n;
+  const E7s = (n) => '6/' + n + '+5/' + (n + 2) + '+4/' + n + '+3/' + (n + 1) + '+2/' + n + '+1/' + n;
+  const Em7s = (n) => '6/' + n + '+5/' + (n + 2) + '+4/' + n + '+3/' + n + '+2/' + n + '+1/' + n;
+  const As = (n) => '5/' + n + '+4/' + (n + 2) + '+3/' + (n + 2) + '+2/' + (n + 2) + '+1/' + n;
+  const Ams = (n) => '5/' + n + '+4/' + (n + 2) + '+3/' + (n + 2) + '+2/' + (n + 1) + '+1/' + n;
+  const A7s = (n) => '5/' + n + '+4/' + (n + 2) + '+3/' + n + '+2/' + (n + 2) + '+1/' + n;
+  const Am7s = (n) => '5/' + n + '+4/' + (n + 2) + '+3/' + n + '+2/' + (n + 1) + '+1/' + n;
+  const st = (c, b) => c + '!st:' + (b || 4);
+  const pick = (c) => c.split('+').map((x) => x + ':0.5').join(' ');
+  // open shapes reused from stage 2 for the mixed progressions
+  const OPEN = { C: '5/3+4/2+3/0+2/1+1/0', G: '6/3+5/2+4/0+3/0+2/0+1/3', Am: '5/0+4/2+3/2+2/1+1/0', D: '4/0+3/2+2/3+1/2', A: '5/0+4/2+3/2+2/2+1/0', Em: '6/0+5/2+4/2+3/0+2/0+1/0' };
+
+  PP.GSTAGES.push({
+    id: 3, title: 'Barre Chords', weeks: 'Weeks 5–8', level: 'Beginner',
+    blurb: 'Two moveable shapes that give you a major and minor chord at every fret, and the way to name them from the neck.',
+    lessons: [
+      {
+        id: 'g3.1', title: 'The E-shape barre: F and Fm', mins: 25,
+        goals: ['Build the E shape with your fingers 2, 3 and 4', 'Barre all six strings with finger 1', 'Play F major and F minor'],
+        warm: 'Lay your first finger flat across the first fret of all six strings and pluck each one. Do not worry yet if some buzz: finding the sweet spot is the whole lesson.',
+        why: 'Open chords stay in one place. A barre chord is the open E shape moved up the neck, with your first finger acting as the nut, so one shape gives you a chord on every fret.',
+        chunks: [
+          { t: 'The E shape, without a barre', d: 'Play open E: middle and ring fingers on the second fret of the A and D strings, index on the G string at the first fret. Now move that shape up one fret, so your fingers sit on frets 3, 3 and 2. That leaves the first fret free for your index finger.', eg: 'Open E is the shape. At fret 1 the same shape plus a barre is F.', play: '6/0+5/2+4/2+3/1+2/0+1/0!st:4' },
+          { t: 'Add the barre', d: 'Lay your first finger across all six strings at the first fret. Roll it slightly onto its bony edge, away from the pad, because the pad is soft and the edge is flat. Keep your thumb behind the neck, roughly behind the second finger.', eg: 'F major has the notes F, A and C.', play: Es(1) + '!st:4' },
+          { t: 'Find the sweet spot', d: 'Pluck each string and fix any dead ones by shifting the barre a little up or down, or by rolling the finger. The fleshy joints of your finger create gaps over the strings, so line one of the creases up so it does not fall on a string. The buzz usually fades with a few days of practice.', eg: 'Pick the six strings of F, one by one, low to high.', play: pick(Es(1)) },
+          { t: 'Fm: lift one finger', d: 'Fm is the same shape with your middle finger lifted off the G string. That string is the third of the chord, so letting the barre play it at the first fret makes the chord minor.', eg: 'Fm has the notes F, A flat and C.', play: Ems(1) + '!st:4' }
+        ],
+        more: {
+          deeper: 'In E-shape barres your first finger replaces the nut. That is why the shape works anywhere: the open chord relationships (root, fifth, root, third, fifth, root) all stay the same relative to the barre fret.',
+          works: 'Open E uses the open strings as its root, fifth, octave, third, fifth and root. A barre raises all of those by the number of frets between the nut and your finger. The pattern of intervals never changes, only its pitch.',
+          example: 'Slide the F barre up two frets to the third fret and you have G major. Up to the fifth fret and you have A.',
+          mistakes: ['Pressing with the pad of the index finger. Fix: roll slightly toward the bony side.', 'Squeezing the whole hand. Fix: pull the elbow in to use the weight of your arm, and press with your thumb and index finger as one pinch.', 'Barring too far from the fret. Fix: put the barre right behind the fret wire.'],
+          jazz: 'The E-shape barre is also a root-on-6 shape in jazz. Dropping the top two strings of it gives a rich four-note chord for comping.'
+        },
+        ex: [
+          { t: 'F, string by string', d: 'Pick all six strings of F and listen for dead or buzzing notes.', play: pick(Es(1)), bpm: 60 },
+          { t: 'F strum, rest, F strum', d: 'Strum, release the pressure, then press again without moving. This builds the muscle memory of the grip.', play: st(Es(1), 2) + ' _:2 ' + st(Es(1), 2) + ' _:2', bpm: 60 },
+          { t: 'F to Fm', d: 'Switch between major and minor one bar at a time.', play: st(Es(1)) + ' ' + st(Ems(1)) + ' ' + st(Es(1)) + ' ' + st(Ems(1)), bpm: 60 }
+        ],
+        check: ['I can press all six strings of F, even if one buzzes', 'I know which finger makes the major chord minor', 'I can hear the difference between F and Fm'],
+        links: { theory: 'triads', ear: 'triads' }
+      },
+      {
+        id: 'g3.2', title: 'The A-shape barre: Bb and Bm', mins: 25,
+        goals: ['Build the A shape at a barre', 'Choose a fingering for the three-note stack', 'Play Bb and Bm'],
+        warm: 'Play an open A chord and look at where your fingers sit. Now play the E-shape F barre once more to remind your hand how a barre feels.',
+        why: 'The A shape is the second moveable shape. With the E shape it covers every major and minor chord in two locations on the neck.',
+        chunks: [
+          { t: 'The shape', d: 'Open A has three fingers side by side on the second fret of the D, G and B strings. Move that shape up so it makes a stack at the barre fret plus two. Your first finger bars the A string down to the high E string at the barre fret. The low E string stays silent.', eg: 'Bb has the notes Bb, D and F.', play: As(1) + '!st:4' },
+          { t: 'Three fingers or one', d: 'Squeezing three fingers into the stack is hard. Many players use their ring finger to bar all three notes at once, a mini barre flat across the D, G and B strings. Try both: whichever lets the high E string ring clearly is right for you.', eg: 'Pick the five strings of Bb and check the high E.', play: pick(As(1)) },
+          { t: 'Bm: the shape changes', d: 'For minor, the note on the B string moves down a fret: index barre at the second fret, ring on the D string, fourth fret, little on the G string, fourth, middle on the B string, third. The top string is held by the barre.', eg: 'Bm has the notes B, D and F sharp.', play: Ams(2) + '!st:4' },
+          { t: 'Compare', d: 'Move Bb to B by sliding the whole shape up one fret, then play Bm. Notice that the minor shape is more compact: the middle finger on the B string is what changes it from major.', eg: 'Bb, B and Bm in a row.', play: st(As(1), 2) + ' ' + st(As(2), 2) + ' ' + st(Ams(2), 2) }
+        ],
+        more: {
+          deeper: 'The A-shape barre is the E-shape idea one string over. Its root is on the fifth string, so the name of the chord is the name of the note under your barre on that string.',
+          works: 'Open A is root, fifth, octave, third, fifth. Barre it and every interval is kept, only raised. The same three-finger stack stays a major triad at every fret.',
+          example: 'Slide Bb up two frets to C at the third fret, and you have C major with a different sound to the open C you already know.',
+          mistakes: ['Muting the high E string with the ring finger. Fix: arch the finger, or use the barre for the top string instead.', 'Strumming the low E string. Fix: aim the pick at the A string.', 'Letting the barre drift away from the fret. Fix: check that it sits right behind the fret wire.'],
+          jazz: 'The A shape is the base of many four-note jazz grips; the dominant seventh version drops one finger from it.'
+        },
+        ex: [
+          { t: 'Bb, string by string', d: 'Pick the five strings and listen for buzz, especially on the high E.', play: pick(As(1)), bpm: 60 },
+          { t: 'Bb to B to Bm', d: 'Slide the shape up one fret without lifting off, then change to minor.', play: st(As(1)) + ' ' + st(As(2)) + ' ' + st(Ams(2)) + ' _:4', bpm: 60 },
+          { t: 'Bm and F#m', d: 'Bm (A shape) and F#m (E shape) share the barre fret 2. Move between them once per bar.', play: st(Ams(2)) + ' ' + st(Ems(2)) + ' ' + st(Ams(2)) + ' ' + st(Ems(2)), bpm: 60 }
+        ],
+        check: ['I can play Bb with a clear high E string', 'I know where the root is for the A shape', 'I can switch from major to minor in the A shape'],
+        links: { theory: 'triads', ear: 'triads' }
+      },
+      {
+        id: 'g3.3', title: 'Naming chords from the neck', mins: 20,
+        goals: ['Name any E-shape chord from its root on string 6', 'Name any A-shape chord from its root on string 5', 'Play dominant and minor sevenths from the same shapes'],
+        warm: 'Play F at fret 1 with the E shape, then slide to fret 3 and say the name aloud. Check it against the chart in the lesson.',
+        why: 'The skill that makes barre chords useful is naming them. If you know the notes on the 6th and 5th strings, you can play any major, minor or seventh chord anywhere.',
+        chunks: [
+          { t: 'Root on the 6th string', d: 'E-shape chords take their name from the note your barre finger plays on the low E string. Frets 1, 3, 5, 7, 8, 10 and 12 give F, G, A, B, C, D and E. These are the natural notes, so the other frets are sharps or flats between them.', eg: 'The 5th fret on the low E is A, so the barre at the 5th fret is A major.', play: Es(5) + '!st:4' },
+          { t: 'Root on the 5th string', d: 'A-shape chords take their name from your barre finger on the A string. Frets 1, 2, 3, 5, 7, 8 and 10 give Bb, B, C, D, E, F and G. The root of C at the third fret of this string is also the third fret of the open C chord you know.', eg: 'The 5th fret on the A string is D, so the barre at fret 5 is D major.', play: As(5) + '!st:4' },
+          { t: 'Seventh chords too', d: 'Take the E shape and lift your little finger off the D string to make a dominant seventh: the notes change from major to a bluesy, tense sound. For minor seventh, lift the ring finger as well. The A shape works the same: lift the finger on the G string for a seventh.', eg: 'G7 is the E7 shape at the third fret.', play: E7s(3) + '!st:4' },
+          { t: 'Two homes for one chord', d: 'The same chord lives in two places: F is E shape at fret 1, and A shape at fret 8. They sound slightly different because the open strings are lower or higher in pitch. Choose whichever is closest to your hand.', eg: 'F at fret 1, then F at fret 8.', play: st(Es(1), 2) + ' ' + st(As(8), 2) }
+        ],
+        more: {
+          deeper: 'Knowing two root strings is the start of the fretboard map you built in stage 1. Every barre chord is a map reading exercise: name the note, name the shape.',
+          works: 'A moveable shape is a fixed set of intervals above a root. Wherever you put the root, those intervals stay the same, so the chord quality never changes. Only the name does.',
+          example: 'Play G (E shape, fret 3), C (A shape, fret 3) and D (A shape, fret 5). That is the I, IV and V chords in G, all barres.',
+          mistakes: ['Guessing the name rather than reading the root. Fix: say the root note out loud, then the quality.', 'Moving the shape but letting the barre drift. Fix: slide the whole hand together.', 'Forgetting that the A shape skips the low E. Fix: practise the first strum on the A string.'],
+          jazz: 'Jazz players use the same root-on-6 and root-on-5 logic: the root string tells you where to find every chord in a tune.'
+        },
+        ex: [
+          { t: 'E shape up the neck', d: 'Strum F, G, A and B, saying each name before you play it.', play: st(Es(1), 2) + ' ' + st(Es(3), 2) + ' ' + st(Es(5), 2) + ' ' + st(Es(7), 2), bpm: 60 },
+          { t: 'A shape up the neck', d: 'Strum Bb, C, D and E.', play: st(As(1), 2) + ' ' + st(As(3), 2) + ' ' + st(As(5), 2) + ' ' + st(As(7), 2), bpm: 60 },
+          { t: 'Minor and seventh', d: 'Play Gm, G7 and Gm7 by lifting fingers.', play: st(Ems(3), 2) + ' ' + st(E7s(3), 2) + ' ' + st(Em7s(3), 2), bpm: 60 },
+          { t: 'A shape sevenths', d: 'Play C, C7 and Cm7 as A shapes at fret 3.', play: st(As(3), 2) + ' ' + st(A7s(3), 2) + ' ' + st(Am7s(3), 2), bpm: 60 }
+        ],
+        check: ['I can name an E-shape chord from the barre fret', 'I can name an A-shape chord from the barre fret', 'I know how to turn a major barre into a seventh chord'],
+        links: { theory: 'seventh-chords', ear: 'sevenths' }
+      },
+      {
+        id: 'g3.4', title: 'Barre chords in songs', mins: 25,
+        goals: ['Change between barre and open chords', 'Play a progression using both shapes', 'Keep time while changing'],
+        warm: 'Press an F barre and strum it four times. Rest your hand. Repeat once more. Always rest the hand between rounds.',
+        why: 'The goal of barre chords is not a perfect single chord but a smooth change. This lesson puts them in progressions you can repeat.',
+        chunks: [
+          { t: 'Small moves', d: 'F to Bb: the E shape at fret 1 and the A shape at fret 1 both use the same barre. Keep your first finger where it is and change only the other fingers. That is a one-finger change, much easier than relocating the whole hand.', eg: 'F to Bb with the barre staying put.', play: st(Es(1)) + ' ' + st(As(1)) + ' ' + st(Es(1)) + ' ' + st(As(1)) },
+          { t: 'Mixing with open chords', d: 'Many songs use barre and open chords together. Am to F to C to G uses an open Am, a barre F, then open C and G. Time the change to F in advance: relax the Am hand, then place all four fingers together.', eg: 'Am, F, C, G.', play: st(OPEN.Am) + ' ' + st(Es(1)) + ' ' + st(OPEN.C) + ' ' + st(OPEN.G) },
+          { t: 'A bar of rest', d: 'Barre changes are slow at first. Leave a bar of silence between chords, so you have time to set the shape before you strike it. Shorten the rest as it gets easier.', eg: 'F, rest, Bb, rest.', play: st(Es(1), 2) + ' _:2 ' + st(As(1), 2) + ' _:2' },
+          { t: 'A longer pattern', d: 'Try Bm, G, D, A. The Bm is an A-shape barre at fret 2, the other three are open. Keep the barre light and think about the next shape as you strum the last beat.', eg: 'Bm, G, D, A.', play: st(Ams(2)) + ' ' + st(OPEN.G) + ' ' + st(OPEN.D) + ' ' + st(OPEN.A) }
+        ],
+        more: {
+          deeper: 'Smooth changes come from planning, not speed. Look at where each finger is going next and move it early, especially the barre finger, which has the furthest to go.',
+          works: 'A barre chord needs a firm index finger, but not a squeezing hand. Accuracy plus relaxed hand pressure is what stops fatigue from setting in.',
+          example: 'Try F, Bb and C as I, IV and V in F. All three are barre chords, with the A shape for Bb and C.',
+          mistakes: ['Tensing the whole arm. Fix: shake it out between rounds.', 'Moving the barre finger last. Fix: place it first, then the others.', 'Rushing the change. Fix: leave bars of rest.'],
+          jazz: 'Jazz comping has the same pattern: set the shape just before the beat and let it ring.'
+        },
+        ex: [
+          { t: 'F to Bb, barre stays', d: 'Change shape without moving the barre finger.', play: st(Es(1)) + ' ' + st(As(1)) + ' ' + st(Es(1)) + ' ' + st(As(1)), bpm: 60 },
+          { t: 'Am, F, C, G', d: 'One chord per bar, with a barre F.', play: st(OPEN.Am) + ' ' + st(Es(1)) + ' ' + st(OPEN.C) + ' ' + st(OPEN.G), bpm: 60 },
+          { t: 'Bm, G, D, A', d: 'Barre Bm, then open chords.', play: st(Ams(2)) + ' ' + st(OPEN.G) + ' ' + st(OPEN.D) + ' ' + st(OPEN.A), bpm: 60 },
+          { t: 'F, Bb, C', d: 'Three barre chords in a row: I, IV and V in F.', play: st(Es(1)) + ' ' + st(As(1)) + ' ' + st(As(3)) + ' ' + st(Es(1)), bpm: 60 }
+        ],
+        check: ['I can change from F to Bb without moving the barre finger', 'I can play Am, F, C, G in time', 'I rest my hand between rounds'],
+        links: { theory: 'cadences', ear: 'progressions' }
+      }
+    ]
+  });
+})();
