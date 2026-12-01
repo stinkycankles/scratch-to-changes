@@ -55,9 +55,9 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 7c Checked written exercises + links to lessons, drills, tunes
 - [x] 8 Jazz standards: 18 tunes (6 easy, 6 medium, 6 hard), chord progressions only, analysis + improv + voicing exercise each; Standards tab, band and lead-sheet loading, theory Related links
 - [x] 9 Analysis drills (skill: analysis), checked by the engine with explanations (fretboard part skipped: piano-only app)
-- [~] 10 Sync, export, import
+- [x] 10 Sync, export, import
   - [x] 10a Settings: versioned JSON export/import with safe merge
-  - [ ] 10b Cross-device sync: present options and WAIT for the user's choice (round 1 already built a sync-code backend; ask whether to keep it)
+  - [x] 10b Cross-device sync: user chose option 1 (keep the sync-code backend, automatic sync). Tested end to end on the local dev server. Worker NOT deployed: needs the user's yes and their own Cloudflare login
 - [ ] 11 PWA
   - [ ] 11a manifest.webmanifest + icons 192/512/maskable 512 (PNG generated locally)
   - [ ] 11b sw.js versioned precache, cache-first, update prompt, relative URLs
@@ -80,9 +80,10 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 10b: waiting for the user's sync choice (keep the sync-code backend or not). Build nothing until they answer.
+Step 11 (PWA), starting at 11a. Waiting on the user only for whether to deploy the sync Worker (not blocking).
 
 ## Last completed
+Step 10b: kept the sync-code backend (user's option 1). Fixed a race in sync.js pull(): an edit made while the GET was in flight was overwritten by the server copy; now it merges when editTick changed and replaces only when nothing was edited. Sync panel opens when sync is on. README points to Settings. Browser-tested on the dev server (port 8788): create, join with merge, auto upload after edit (~4 s), 409 conflict merge, pull of a remote un-mark, edit during a slow GET kept, offline message and recovery, Delete server copy (two clicks, local progress kept), Turn off (server copy kept), every route at 390px with no errors.
 Step 10a: backup.js (PP.backup): versioned export file (app, format 1, exportedAt, data), read() with format migration (format 0 = raw store), clean() drops unknown keys and bad types, import merges with PP.sync.merge (from 'backup' labels notes) and keeps the pre-import state for one-step undo (localStorage scratchToChanges.preImport). New #settings page (nav: Settings): Back up panel with summary, last-backup date and a reminder, Import panel with preview before merge, sync panel moved here, Start over. Home shows a 'saved in this browser only' line linking to Settings. tests/backup.test.mjs. Browser check done: every route at 390px, no errors, import/undo flow, dark theme.
 Step 9: analysis.js (PP.analysis) generates questions the engine answers and explains: roman, iiv (ii-V-I spotting in PP.STANDARDS charts, unresolved ii-Vs excluded), transpose (typed, spelling checked), spell (typed, wrong letters rejected with a spelling note), staff, ear, mode, chordscale, form. drills.js shows a quiz panel for any drill with a `quiz` field. 8 new analysis drills (Batch 10) plus quizzes on the 2 existing ones. tests/analysis.test.mjs (300 questions per kind). Browser check not done this step (the preview pane refused localhost); engine and syntax checked in Node.
 Step 8: data-standards.js (PP.STANDARDS, 18 tunes, chords only, each with form, key, sections, analysis, improv, voicing, tip, theory links). Jazz Lab Standards tab (#jazz-standards, #jazz-std-<id>) with chart and Roman numerals (minor tunes read from the relative major); standards load into the band in their own key and into the lead sheet with title and tempo; chartFor now transposes from each progression's own key. Theory Related panels list the tunes. Fixed long select names overflowing at 390px. tests/standards.test.mjs.
@@ -95,7 +96,7 @@ Step 4: engraver extensions, reading.js with note/interval/chord/rhythm readers 
 Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill library, Drills for today. Step 1 drill system before that (2254869).
 
 ## Decisions made
-- Sync uses a sync code and a tiny backend (`sync-server/`), chosen by the user as the simplest option. Only `PP.store` state is synced.
+- Sync uses a sync code and a tiny backend (`sync-server/`), chosen by the user as the simplest option and confirmed again in step 10b (option 1, automatic sync). Only `PP.store` state is synced.
 - Mic pitch detection: YIN. Rhythm check: onset by loudness (simplest). User's choices.
 - Augmented chords voice as dominant 7#5 (C+ = E G# Bb D), because a plain triad had no rootless voicing; user said "Yes, fix it".
 - Recordings stay on the device (IndexedDB) and are never uploaded or synced. Rule from the user: never store or upload audio without telling them.
@@ -106,7 +107,7 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 - PROGRESS.md is not an app file and must never go in a service worker precache list.
 
 ## Open questions for me
-- Step 10b: sync choice. Ask when we get there (round 1 already has a sync-code backend).
+- Deploy the sync Worker to Cloudflare? Needs the user's explicit yes; they log in to their own account. Until then sync works only with a server the user runs.
 
 ## Known issues / not working
 - No service worker exists yet, so the precache rule has nothing to apply to until one is added.
@@ -115,8 +116,8 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 ## Files added or changed
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
-- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); `.trail/` (trail index and learnings).
+- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); sync.js, views.js, sync-server/README.md (step 10b); `.trail/` (trail index and learnings).
 
 ## Next actions
-Step 10b: get the user's sync answer, then build only what they choose. Then step 11 (PWA); remember backup.js goes in the precache list.
+Step 11 (PWA): every app file goes in the precache list, including backup.js and sync.js; PROGRESS.md never does.
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.

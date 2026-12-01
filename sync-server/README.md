@@ -23,7 +23,7 @@ npx wrangler deploy
 ```
 
 Wrangler prints the Worker URL (`https://scratch-to-changes-sync.<you>.workers.dev`).
-In the app, open **Today → Sync across devices**, paste that URL, and press
+In the app, open **Settings → Sync across devices**, paste that URL, and press
 **Create a new sync code**. On the other device, paste the same URL and the code, then press **Join**.
 
 ## Run locally

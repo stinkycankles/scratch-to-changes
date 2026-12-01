@@ -175,6 +175,7 @@ window.PP = window.PP || {};
       const c = Y.config, st = Y.status;
       const label = st === 'off' ? 'Off' : st === 'syncing' ? 'Syncing…' : st === 'offline' ? 'Offline, will retry' : st === 'error' ? 'Problem' : 'On';
       sum.querySelector('.sync-state').textContent = ' · ' + label;
+      if (Y.enabled()) box.open = true;
       if (!Y.enabled()) {
         const url = input('sync-url', c.url, 'https://your-worker.workers.dev');
         const code = input('sync-code', '', '26-character code from your other device');

@@ -157,12 +157,15 @@
     throw new Error('Kept conflicting with another device. Will retry.');
   }
   async function pull() {
+    const tick = editTick;
     const r = await req('GET');
     if (r.status === 404) { cfg.rev = 0; cfg.dirty = true; saveCfg(); await push(); return true; }
     if (r.status !== 200) throw httpErr(r);
     const j = await r.json();
     if (j.rev !== cfg.rev && j.data) {
-      PP.store.replace(j.data);
+      // No local edits since the last sync: take the server copy as is (so un-marking on another
+      // device carries over). If something was edited while this request ran, merge so it isn't lost.
+      PP.store.replace(editTick === tick ? j.data : merge(PP.store.s, j.data));
       cfg.rev = j.rev;
       cfg.syncedAt = new Date().toISOString(); saveCfg();
       return true;
