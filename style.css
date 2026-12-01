@@ -417,3 +417,15 @@ input[type="number"] { width: 84px; }
 .tap-pad { display: block; width: 100%; min-height: 96px; font-size: 20px; margin: 12px 0; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .tap-pad.on { border-color: var(--accent); color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) { .tap-pad:active { transform: scale(0.99); } }
+
+/* Theory exercises and related links */
+.ex { margin: .9rem 0; }
+.ex > label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.ex-row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.ex-row input { flex: 1 1 10rem; min-width: 0; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+.ex-row input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ex-result { margin: .35rem 0 0; min-height: 1.2em; font-size: .95rem; }
+.ex-result.ok { color: var(--good); }
+.ex-result.no { color: var(--bad); }
+.related-list { margin: .3rem 0 .8rem; padding-left: 1.1rem; }
+.related-list li { margin: .2rem 0; }

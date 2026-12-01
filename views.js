@@ -338,9 +338,65 @@ window.PP = window.PP || {};
       if (sec.presets) box.appendChild(h('div', { class: 'controls' }, sec.presets.map(function (p) { return PP.btn(p[0], function () { PP.openJazz('band', p[1]); }); })));
       el.appendChild(box);
     });
+    if (t.exercises && t.exercises.length) el.appendChild(theoryExercises(t));
+    const rel = theoryRelated(t);
+    if (rel) el.appendChild(rel);
     el.appendChild(h('nav', { class: 'pager' },
       i > 0 ? h('a', { href: '#theory-' + PP.THEORY[i - 1].id, text: '← ' + PP.THEORY[i - 1].title }) : h('span'),
       i < PP.THEORY.length - 1 ? h('a', { href: '#theory-' + PP.THEORY[i + 1].id, text: PP.THEORY[i + 1].title + ' →' }) : h('span')));
+  }
+
+  // Normalise a written answer: case, spaces, punctuation, accidentals.
+  function normAnswer(s) {
+    return String(s).toLowerCase()
+      .replace(/♭/g, 'b').replace(/♯/g, '#').replace(/♮/g, '')
+      .replace(/\bflat\b/g, 'b').replace(/\bsharp\b/g, '#')
+      .replace(/[\s,.;:'"()\-–—/]+/g, '');
+  }
+  function theoryExercises(t) {
+    const box = h('section', { class: 'panel prose ex-panel' }, h('h2', { text: 'Check yourself' }),
+      h('p', { class: 'muted', text: 'Type an answer and press Check. Nothing is graded or saved.' }));
+    t.exercises.forEach(function (ex, n) {
+      const accepted = [].concat(ex.a);
+      const id = 'ex-' + t.id + '-' + n;
+      const input = h('input', { type: 'text', id: id, autocomplete: 'off', spellcheck: 'false' });
+      const out = h('p', { class: 'ex-result', 'aria-live': 'polite' });
+      function check() {
+        const v = normAnswer(input.value);
+        if (!v) { out.textContent = 'Type an answer first.'; out.className = 'ex-result'; return; }
+        const ok = accepted.some(function (a) { return normAnswer(a) === v; });
+        out.textContent = (ok ? 'Correct. ' : 'Not quite. ') + 'Answer: ' + accepted[0];
+        out.className = 'ex-result ' + (ok ? 'ok' : 'no');
+      }
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+      box.appendChild(h('div', { class: 'ex' },
+        h('label', { for: id, text: (n + 1) + '. ' + ex.q }),
+        h('div', { class: 'ex-row' }, input, PP.btn('Check', check)),
+        out));
+    });
+    return box;
+  }
+  function theoryRelated(t) {
+    const L = (t.links && t.links.lessons) || [];
+    const lessons = [];
+    PP.STAGES.forEach(function (s) { (s.lessons || []).forEach(function (l) { if (L.indexOf(String(l.id)) >= 0) lessons.push(l); }); });
+    const D = (t.links && t.links.drills) || [];
+    const drills = (PP.DRILLS || []).filter(function (d) { return D.indexOf(d.id) >= 0 || (d.link && d.link.href === '#theory-' + t.id); });
+    if (!lessons.length && !drills.length) return null;
+    const box = h('section', { class: 'panel prose related' }, h('h2', { text: 'Related' }));
+    if (lessons.length) {
+      box.appendChild(h('h3', { text: 'Lessons' }));
+      box.appendChild(h('ul', { class: 'related-list' }, lessons.map(function (l) {
+        return h('li', {}, h('a', { href: '#lesson-' + String(l.id).replace('.', '-'), text: l.id + ' ' + l.title }));
+      })));
+    }
+    if (drills.length) {
+      box.appendChild(h('h3', { text: 'Drills' }));
+      box.appendChild(h('ul', { class: 'related-list' }, drills.map(function (d) {
+        return h('li', {}, h('a', { href: '#drill-' + d.id, text: d.title }));
+      })));
+    }
+    return box;
   }
 
   // ---------- Keyboard ----------
