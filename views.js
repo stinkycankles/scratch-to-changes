@@ -96,6 +96,12 @@ window.PP = window.PP || {};
       h('p', { class: 'small muted', text: 'Four or five sessions a week is plenty. Short and regular beats long and rare.' }));
 
     el.appendChild(h('div', { class: 'two' }, nextCard, logCard));
+    if (PP.drills && PP.drills.forToday) {
+      el.appendChild(h('section', { class: 'panel' },
+        h('h2', { text: 'Drills for today' }),
+        h('div', { class: 'cards' }, PP.drills.forToday(3).map(PP.drills.card)),
+        h('p', { class: 'small muted' }, h('a', { href: '#drills', text: 'All drills' }))));
+    }
     el.appendChild(h('div', { class: 'two' }, stageCard, earCard));
     el.appendChild(plan);
     el.appendChild(h('p', { class: 'small muted' }, 'Progress is saved in this browser. ', h('button', { class: 'linkbtn', type: 'button', onclick: function () { if (confirmReset()) { PP.store.reset(); PP.render(); } }, text: 'Reset all progress' })));
@@ -210,21 +216,26 @@ window.PP = window.PP || {};
     doneBtn.addEventListener('click', function () { if (S().done[l.id]) delete S().done[l.id]; else S().done[l.id] = true; PP.store.save(); paintDone(); });
     paintDone();
 
+    const drills = (PP.DRILLS || []).filter(function (d) { return (d.lessonIds || []).indexOf(l.id) >= 0; });
+    const words = (l.learn || []).join(' ').split(/\s+/).length + String(l.warm || '').split(/\s+/).length;
+    const readMin = 3 + Math.max(2, Math.ceil(words / 180));
+    const drillMin = drills.reduce(function (s, d) { return s + (d.minutes || 0); }, 0);
+    const practiceMin = Math.max(5, (l.ex || []).length * 3 + drillMin);
+
     el.appendChild(h('header', { class: 'page-head' },
       h('a', { class: 'crumb', href: '#path', text: 'Stage ' + l.stage.id + ': ' + l.stage.title }),
       h('h1', {}, h('span', { class: 'mono lid-big', text: l.id }), ' ', l.title),
-      h('p', { class: 'muted', text: 'About ' + l.mins + ' minutes' + (l.stage.advanced ? ' · Advanced track' : '') })));
+      h('p', { class: 'muted', text: 'Reading about ' + readMin + ' min · Practice about ' + practiceMin + ' min' + (l.stage.advanced ? ' · Advanced track' : '') })));
 
-    // session plan
-    const body = Math.max(5, l.mins - 15);
+    // session plan: reading time from word count, practice time from exercises and drills
     el.appendChild(h('section', { class: 'panel' },
       h('h2', { text: 'In this lesson you will' }),
       h('ul', {}, l.goals.map(function (g) { return h('li', { text: g }); })),
       h('div', { class: 'timeline' },
-        h('div', { class: 't' }, h('b', { text: '5 min' }), h('span', { text: 'Warm-up' })),
-        h('div', { class: 't' }, h('b', { text: '5 min' }), h('span', { text: 'Read and listen' })),
-        h('div', { class: 't wide' }, h('b', { text: body + ' min' }), h('span', { text: 'Practise the exercises' })),
-        h('div', { class: 't' }, h('b', { text: '5 min' }), h('span', { text: 'Review and log' })))));
+        h('div', { class: 't' }, h('b', { text: '3 min' }), h('span', { text: 'Warm-up' })),
+        h('div', { class: 't' }, h('b', { text: (readMin - 3) + ' min' }), h('span', { text: 'Read and listen' })),
+        h('div', { class: 't wide' }, h('b', { text: practiceMin + ' min' }), h('span', { text: 'Exercises and drills' })),
+        h('div', { class: 't' }, h('b', { text: '2 min' }), h('span', { text: 'Review and log' })))));
 
     el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Warm-up' }), h('p', { text: l.warm })));
     el.appendChild(h('section', { class: 'panel prose' }, h('h2', { text: 'Learn' }), l.learn.map(function (p) { return h('p', { text: p }); })));
@@ -262,6 +273,14 @@ window.PP = window.PP || {};
       const n = widgetNode(w);
       if (n) el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Try it' }), n));
     });
+
+    // practice: the drills that train this lesson's skills
+    el.appendChild(h('section', { class: 'panel' },
+      h('h2', { text: drills.length ? 'Practice · about ' + drillMin + ' min' : 'Practice' }),
+      drills.length
+        ? h('div', { class: 'cards' }, drills.map(PP.drills.card))
+        : h('p', { class: 'muted' }, 'Repeat the exercises above at a slower tempo, then pick something from ', h('a', { href: '#drills', text: 'the drills' }), '.'),
+      drills.length ? h('p', { class: 'small muted' }, 'Do one or two a day rather than all at once. ', h('a', { href: '#drills', text: 'All drills' })) : null));
 
     // checklist
     const checks = S().checks[l.id] = S().checks[l.id] || [];

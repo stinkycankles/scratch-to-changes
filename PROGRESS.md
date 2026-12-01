@@ -21,13 +21,13 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 1b drills.js runner: instructions, metronome, play example, timer, bpm stepper, "Log this drill"
   - [x] 1c Logging: practice log entry (date, minutes, bpm) + per-drill stats (times, last, best bpm); store migration
   - [x] 1d 80+ drills, all levels and skills, beginner technique strong in stages 1-2 (batches of 10, recorded below)
-- [ ] 2 Drills attached to lessons
-  - [ ] 2a "Practice" section at the bottom of every lesson
-  - [ ] 2b Honest times: reading time and practice time shown separately; lesson 1.1 gets real practice
-- [ ] 3 Drill library tab
-  - [ ] 3a #drills and #drill-<id> routes, nav entry
-  - [ ] 3b Level + skill filters (combinable), grouped sections, search, cards with done N / last done
-  - [ ] 3c Random drill button; "Drills for today" on Today
+- [x] 2 Drills attached to lessons
+  - [x] 2a "Practice" section at the bottom of every lesson
+  - [x] 2b Honest times: reading time and practice time shown separately; lesson 1.1 gets real practice
+- [x] 3 Drill library tab
+  - [x] 3a #drills and #drill-<id> routes, nav entry
+  - [x] 3b Level + skill filters (combinable), grouped sections, search, cards with done N / last done
+  - [x] 3c Random drill button; "Drills for today" on Today
 - [ ] 4 Notation and staff reading
   - [ ] 4a Renderer (reading.js, own SVG engraver): treble, bass, grand staff, ledger lines, accidentals, key/time signatures, rests, beams, ties, chords
   - [ ] 4b Use the renderer in lessons, lead sheet builder, voicing lab, drills; highlight notes as they sound
