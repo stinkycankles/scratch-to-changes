@@ -47,7 +47,11 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done and verified.
   - [x] 6d Export recordings (one by one if large)
 - [~] 7 Theory expansion to ~35 topics, 600-1000 words each (batches of 5)
   - [x] 7a Deepen the existing 14 (batch 1: notes, reading, rhythm, intervals, major-scale; batch 2: minor-scales, triads, diatonic, seventh-chords, ii-v-i; batch 3: modes, extensions, substitution, forms; all 609-821 words)
-  - [ ] 7b Add the 21 new topics
+  - [x] 7b Add the 21 new topics
+    - [x] Batch 1: dynamics, pentatonic-blues, inversions, function, cadences (866-984 words)
+    - [x] Batch 2: modulation, accompaniment, melody, sight-reading, swing (975-989 words, trimmed)
+    - [x] Batch 3: voicings, comping, guide-tones, bebop, symmetric (967-985 words, trimmed)
+    - [x] Batch 4: altered, secondary, borrowed, upper-structures, jazz-blues, tune-analysis (widget roots as note names)
   - [ ] 7c Checked written exercises + links to lessons, drills, tunes
 - [ ] 8 Jazz standards: 15-20, chord progressions only, easy to hard, analysis + improv + voicing exercise each
 - [ ] 9 Analysis drills (skill: analysis), checked by the engine with explanations
@@ -76,9 +80,10 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## Current step
-Step 7b: add the 21 new theory topics (batches of 5).
+Step 7c: checked written exercises + links to lessons, drills, tunes.
 
 ## Last completed
+Step 7b: 21 new theory topics added (35 total, 600-1000 words each); widget roots must be note-name strings.
 Step 7a: all 14 existing theory topics rewritten to 600-1000 words (concepts, worked example, common mistakes, practice); every widget, table and preset kept.
 Step 6: recording panel on every lesson and drill (optional band mix-in, bpm, title and note per take), #recordings page grouped by source with storage used, compare (reference then take), per-take download with descriptive file names, 10-minute cap and large-file warning; takes stay on the device. Old takes read via `withDefaults`, no DB upgrade.
 Step 5: mic permission flow (secure-context message, EC/NS/AGC off), steadied `stable` note (majority vote + octave fold), chroma chords with disclaimer, play-along check under every staff (lessons, drills), note reader and echo use the steadied note, honest accuracy note.
@@ -106,8 +111,8 @@ Steps 2-3 (e1db70a): Practice section on every lesson, honest times, drill libra
 ## Files added or changed
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
-- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); `.trail/` (trail index and learnings).
+- Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); `.trail/` (trail index and learnings).
 
 ## Next actions
-Step 7b: add 21 new topics to data-theory.js in batches of 5, recording each batch here. Then 7c (written exercises + links).
+Step 7c: add checked written exercises to theory topics plus links to lessons, drills and tunes (tunes arrive in step 8). Then step 8.
 Dev notes: serve with `python -m http.server 8000`; run tests with `node --test tests/*.test.mjs`; the local sync dev server is `node sync-server/dev-server.mjs 8787`.
