@@ -45,7 +45,7 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 Phase 1 (not started; waiting for its prompt).
 
 ## Last completed
-Phase 0, all 6 steps (UI redesign, instruments, practice session timing, sweep). Not deployed.
+Phase 0, all 6 steps (UI redesign, instruments, practice session timing, sweep). Deployed 2026-12-01 as sw v12 (see Log).
 
 ## Decisions made
 - Phase 0: the piano Drills tab shows the "Coming soon" page the prompt asks for, with a link to the existing 84-drill library kept at #drills-all; #drill-<id> routes, lesson Practice links and drill stats keep working. Phase 2 replaces this.
@@ -78,7 +78,7 @@ Phase 0, all 6 steps (UI redesign, instruments, practice session timing, sweep).
 - Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
 
 ## Next actions
-Start Phase 1 (content fixes) when its prompt arrives. Phase 0 is done (sw v12) and not deployed; the two Open questions above still need answers.
+Start Phase 1 (content fixes) when its prompt arrives. Phase 0 is done and deployed (sw v12); the two Open questions above still need answers.
 Release notes (deploy only with the user's yes):
 To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
 Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d -Exclude ui_rework_all_devices_side_by_side_fixed.html; Copy-Item icons,fonts $d -Recurse
@@ -161,6 +161,7 @@ Per-step check (every step): headless browser, visit every route, no JS errors, 
 Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## History: Rounds 1 and 2 step log
+Phase 0 (v12) deployed 2026-12-01 with the user's yes: wrangler version 4916ec23, 19 files uploaded (21 unchanged); live sw.js reports v12; session.js, shape.js and shell.js 404ed for about a minute (edge lag), then returned 200 with the local sizes; PROGRESS.md and ui-check/ return 404. Not pushed: the repo has no git remote.
 v3 deployed 2026-12-01 with the user's yes: wrangler version bbaa8e21, 3 changed files uploaded (sw.js, ui.js, data-theory.js); live sw.js reports v3; PROGRESS.md and the untracked UI-redesign html return 404.
 Step 12 (2026-12-01): final verification. tests/content.test.mjs (new) checks every theory exercise and answer key against the music engine; one question reworded (D7 is the V7 of G, not a pivot). ui.js store hardened: normalize() resets any non-object section, so junk or unparseable saves load as defaults. sw.js VERSION v3. Headless Chrome at 390px: 214 routes (nav plus every in-app link), no JS errors, no overflow, dark theme fine; drill logging writes the log; 7 junk/old saves load cleanly; SW controls the page with 32 files cached (= FILES, no PROGRESS/README/tests); manifest and installability report no errors; offline reload renders routes with fonts. README and CLAUDE.md rewritten for round 2. 99 Node tests pass. Deployed as v3 (see above).
 Step 11c deployed 2026-12-01 at the user's request with wrangler: 32 files, version 358e00d9; the live sw.js is v2 and the fonts are served.
