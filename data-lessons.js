@@ -329,11 +329,18 @@ PP.STAGES = [
         id: '4.1', title: 'The circle of fifths and all twelve keys', mins: 35,
         goals: ['Use the circle of fifths to find any key signature', 'Plan one new major scale per week', 'Play the C, G, D, A and E scales in two octaves'],
         warm: 'G, D and F major scales.',
-        learn: [
-          'Move up a fifth (clockwise) and you add a sharp. Move up a fourth (counter-clockwise) and you add a flat. Seven sharps or flats is the limit. The circle also lists each key’s relative minor.',
-          'Learn a scale in this order: the notes, then right hand, then left hand, then hands together, then two octaves. Fingering for B, F♯ and D♭ has the thumb on a white key and the long fingers on black.',
-          'A weekly plan: C and G week one, D and A week two, E and B week three, F and B♭ week four, then the remaining flat keys.'
+        why: 'The circle of fifths puts all twelve keys in one picture. It tells you any key signature at a glance and gives you an order for learning every scale.',
+        chunks: [
+          { t: 'Clockwise adds sharps', d: 'Each step clockwise moves up a fifth and adds one sharp. Each step counter-clockwise moves up a fourth (down a fifth) and adds one flat. Seven is the most a key can have.', eg: 'C (none), G (1♯), D (2♯), A (3♯). The other way: F (1♭), B♭ (2♭), E♭ (3♭).' },
+          { t: 'Relative minors', d: 'Each major key on the circle shares its signature with a relative minor, a minor third below.', eg: 'G major and E minor both have one sharp.' },
+          { t: 'Learning order', d: 'For each new scale: say the notes, then right hand, left hand, hands together, then two octaves.', eg: 'D major: say D E F♯ G A B C♯ D before you touch the keys.' },
+          { t: 'Black-key scales', d: 'In B, F♯ and D♭ the thumb plays white keys and the long fingers play black keys. The hand sits further in, towards the fallboard.', eg: 'D♭ major right hand: the thumb takes only F and C.' },
+          { t: 'A weekly plan', d: 'Two keys a week keeps it steady without overload.', eg: 'Week 1: C and G. Week 2: D and A. Week 3: E and B. Week 4: F and B♭. Then the remaining flat keys.' }
         ],
+        more: {
+          works: 'Each step round the circle changes just one note of the scale, so neighbouring keys feel closely related. That is also why music most often moves to a key next door on the circle.',
+          mistakes: ['Learning the circle as a list to recite. Fix: work it out from the fifths each time until it sticks.']
+        },
         ex: [{ t: 'Explore the circle', d: 'Click a key to hear its scale and see its chords and key signature.', play: 'C4 G4 D5', bpm: 90 }],
         check: ['I can name the key signature of any major key', 'I have played a new scale this week', 'I can name each key’s relative minor'],
         links: { theory: 'major-scale' },
@@ -343,11 +350,17 @@ PP.STAGES = [
         id: '4.2', title: 'A sight-reading routine', mins: 25,
         goals: ['Build a 5-minute daily reading habit', 'Keep going through mistakes', 'Scan the key, time signature and range first'],
         warm: 'Note flashcards, both clefs, one octave.',
-        learn: [
-          'Sight-reading is a separate skill from learning a piece. Use easy material, two or three levels below your level, every day for five minutes.',
-          'Before you play: check the key signature, time signature, rhythm patterns and the range of each hand. Set a tempo slow enough that you will not stop. Count one bar before you start.',
-          'Never go back. The goal is to keep the pulse and recover. If you miss a note, skip to the next beat.'
+        why: 'Reading new music fluently opens up far more pieces than you could ever memorise. Five minutes a day builds it faster than an occasional long session.',
+        chunks: [
+          { t: 'A separate skill', d: 'Sight-reading is not the same as learning a piece. Use easy material, two or three levels below what you can learn, for five minutes every day.', eg: 'If you are working on lesson 4 pieces, sight-read first-year material.' },
+          { t: 'Scan first', d: 'Before playing, check the key signature, time signature, rhythm patterns and the range of each hand.', eg: 'One sharp, 3/4, mostly quarters, right hand stays in G position.' },
+          { t: 'Slow enough not to stop', d: 'Choose a tempo you can keep from start to finish, and count one bar in before you begin.', eg: 'Count "1 2 3" aloud at 60 bpm, then start.' },
+          { t: 'Never go back', d: 'Keep the pulse no matter what. If you miss a note, drop it and come in on the next beat.', eg: 'A wrong note in bar 3? Carry on and play bar 4 on time.' }
         ],
+        more: {
+          works: 'Reading ahead is what makes sight-reading fluent: your eyes move on to the next notes while your hands play the current ones. Keeping the pulse forces that habit.',
+          mistakes: ['Stopping to fix every error. Fix: switch on the metronome; it will not wait for you.', 'Looking down at the hands. Fix: feel for the black-key groups instead.']
+        },
         ex: [{ t: 'Daily flashcards', d: 'Use mixed clefs and the full-staff range until every card is instant.', play: 'C4 E4 G4', bpm: 90 }],
         check: ['I have a daily sight-reading slot', 'I can read the notes in a five-finger position without looking', 'I can keep going after a mistake'],
         links: { theory: 'reading' },
@@ -357,11 +370,16 @@ PP.STAGES = [
         id: '4.3', title: 'Dynamics, articulation and pedal', mins: 30,
         goals: ['Control soft and loud (p, mf, f) and crescendo', 'Play legato and staccato on purpose', 'Use the sustain pedal cleanly'],
         warm: 'Scales with exaggerated dynamics: very soft going up, loud coming down.',
-        learn: [
-          'Dynamics are the weight of the arm, not a faster finger. Practise a C major scale getting louder going up and softer coming down.',
-          'Legato means connected, staccato means short. Play a scale legato, then staccato, then one hand of each.',
-          'For legato pedal, lift the pedal at the same moment you play the new chord, then press it down again just after the chord sounds. Lifting clears the old chord; pressing a fraction late catches the new one, so the sound joins up without two chords blurring together.'
+        why: 'Expression is what makes playing sound musical rather than mechanical. Volume, touch and pedal give you three ways to shape every phrase.',
+        chunks: [
+          { t: 'Dynamics', d: 'Loud and soft come from the weight of the arm, not from faster fingers. Marks run p (soft), mf (moderately loud) and f (loud); a crescendo grows louder.', eg: 'C major scale: soft at the bottom, growing louder to the top, softer coming back down.' },
+          { t: 'Legato and staccato', d: 'Legato means smooth and connected. Staccato means short and detached; let the key spring back up.', eg: 'Play a scale legato, then staccato, then one hand legato against the other staccato.' },
+          { t: 'Legato pedal', d: 'Lift the pedal as the new chord is played, then press it down again just after the chord sounds. Lifting clears the old chord; pressing a fraction late catches the new one.', eg: 'C to F: play F, lift on the same moment, press down just after F sounds.' }
         ],
+        more: {
+          works: 'Pressing the pedal just after the chord means the dampers come down on the old sound briefly, so the chords join without blurring.',
+          mistakes: ['Pressing the pedal at the same time as the new chord, which blurs both chords together. Fix: lift on the chord, press just after.', 'Banging for loud. Fix: let the arm drop into the keys rather than pushing with the fingers.']
+        },
         ex: [
           { t: 'Crescendo and diminuendo', d: 'Listen: soft to loud on the way up.', play: 'C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4', bpm: 140 },
           { t: 'Staccato scale', d: 'Short notes with silence between.', play: 'C4:0.5 _:0.5 D4:0.5 _:0.5 E4:0.5 _:0.5 F4:0.5 _:0.5 G4:0.5', bpm: 120 }
@@ -373,11 +391,17 @@ PP.STAGES = [
         id: '4.4', title: 'Accompaniment patterns and chord symbols', mins: 35,
         goals: ['Read chord symbols (C, Am, G7, Cmaj7)', 'Play four accompaniment patterns', 'Play a lead sheet'],
         warm: 'I–IV–V–I in C, G and F.',
-        learn: [
-          'A lead sheet gives you the melody and chord symbols but not the left hand. You decide how to play the chords. Letters name the root; "m" means minor; "7" adds a flat seventh; "maj7" adds a major seventh.',
-          'Four patterns to learn: block chords, broken chords, Alberti and the ballad arpeggio (root, 5th, octave, 3rd, 5th, 3rd, octave, 5th: up through the chord and back down). Choose by tempo and mood.',
-          'Chord symbols are the bridge to jazz. In Stage 5 they get a fourth note.'
+        why: 'Lead sheets give you a melody and chord symbols and leave the accompaniment to you. Knowing a few patterns lets you play almost any song from one.',
+        chunks: [
+          { t: 'Chord symbols', d: 'The letter names the root. "m" means minor, "7" adds a flat seventh, "maj7" adds a major seventh.', eg: 'C = C E G. Am = A C E. G7 = G B D F. Cmaj7 = C E G B.' },
+          { t: 'Block and broken', d: 'Block chords play all the notes together. Broken chords play them one at a time.', eg: 'For C: C+E+G on beat 1, or C E G E as four quarters.' },
+          { t: 'Alberti bass', d: 'Low, high, middle, high, repeated evenly. It suits lighter, faster music.', eg: 'For C: C G E G.' },
+          { t: 'Ballad arpeggio', d: 'Root, 5th, octave, 3rd, 5th, 3rd, octave, 5th: up through the chord and back down, in eight even notes. It suits slow songs.', eg: 'For C: C G C E G E C G.' }
         ],
+        more: {
+          jazz: 'Chord symbols are the bridge to jazz. In Stage 5 every chord gets a seventh as standard.',
+          mistakes: ['Using one pattern for everything. Fix: choose by tempo and mood; block or arpeggio for slow songs, Alberti or off-beat chords for faster ones.']
+        },
         ex: [
           { t: 'Ballad arpeggio', d: 'Root, 5th, octave, 3rd, 5th, 3rd, octave, 5th: eight even notes, up and back down.', play: 'C3 G3 C4 E4 G4 E4 C4 G3', bpm: 110 },
           { t: 'Pop pattern', d: 'Hold the root, play chords on the off-beats.', play: 'C3 _:0.5 E3+G3:0.5 _ E3+G3 C3 _:0.5 E3+G3:0.5 _ E3+G3', bpm: 100 }
@@ -389,11 +413,18 @@ PP.STAGES = [
         id: '4.5', title: 'How to learn a piece well', mins: 25,
         goals: ['Use a repeatable practice method', 'Record and review yourself', 'Choose repertoire at the right level'],
         warm: 'Your usual scales.',
-        learn: [
-          'The practice method: listen to the piece, mark the sections, then work two bars at a time. Hands alone first. Slow tempo with the metronome. Loop only the hard bars. Raise the tempo in small steps (about 4 bpm) and only after three clean repetitions.',
-          'Record yourself once a week. The recording hears what you cannot hear while playing. It also shows progress.',
-          'Repertoire ideas that are in the public domain: the Minuet in G by Christian Petzold (long credited to Bach because it appears in the Notebook for Anna Magdalena Bach), Satie’s Gymnopédie No. 1 and simplified Chopin preludes. Choose pieces where you can play 80% at tempo.'
+        why: 'A good method turns practice time into progress. The same steps work for every piece, from a first minuet to a jazz standard.',
+        chunks: [
+          { t: 'Map the piece', d: 'Listen to it, then mark the sections so you know where the repeats and hard passages are.', eg: 'Mark A, A, B, A, and circle the two hardest bars.' },
+          { t: 'Two bars at a time', d: 'Work in two-bar chunks, hands alone first, slowly with the metronome. Loop only the bars that fail.', eg: 'Bars 5–6 right hand at 60 bpm until clean, then left hand, then together.' },
+          { t: 'Raise the tempo slowly', d: 'Go up about 4 bpm at a time, and only after three clean repetitions in a row.', eg: '60, 64, 68 bpm, each one after three clean runs.' },
+          { t: 'Record yourself weekly', d: 'A recording hears what you miss while playing, and over the weeks it shows your progress.', eg: 'Record the same piece every Sunday and listen back before your next session.' },
+          { t: 'Choose the right level', d: 'Pick pieces where you can already play about 80% at tempo.', eg: 'Public-domain ideas: the Minuet in G by Christian Petzold, Satie’s Gymnopédie No. 1, simplified Chopin preludes.' }
         ],
+        more: {
+          deeper: 'The Minuet in G was long credited to J. S. Bach because it appears in the Notebook for Anna Magdalena Bach. Scholars now attribute it to Christian Petzold.',
+          mistakes: ['Always starting from bar 1. Fix: start at the hardest section while you are fresh.']
+        },
         ex: [],
         check: ['I have a piece I am learning with this method', 'I recorded myself this week', 'I know my slowest bar and how I will fix it'],
         links: {}
