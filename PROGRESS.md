@@ -6,19 +6,19 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
 ## Phases
 - [x] Phase 0: UI redesign, instruments, PP.session time tracking, headless sweep (sw v12)
 - [x] Phase 1: content fixes a-n, tests/content-check.js (sw v15, deployed)
-- [~] Phase 2: drills and lessons (prompt: phase2.md)
+- [x] Phase 2: drills and lessons (prompt: phase2.md, sw v26)
   - [x] 1 Drill system: instrument field + fretboard/caged skills, "No time record" still logs bpm and stats, play strings checked by script
   - [x] 2 Lesson Practice section, read/practice times, Today "Drills for today" (least-practised skills), sw v17
   - [x] 3 Drills tab: real library on piano (pills, search, rows, random, group by skill); guitar stays Coming soon, sw v18
-  - [ ] 4 Rewrite 39 lessons short-on-top, one stage per commit: [x]1 [x]2 [x]3 [x]4 [x]5 [x]6 [x]7 [x]8
-  - [ ] 5 Finish: full headless sweep, README/CLAUDE.md, report
+  - [x] 4 Rewrite 39 lessons short-on-top, one stage per commit: [x]1 [x]2 [x]3 [x]4 [x]5 [x]6 [x]7 [x]8
+  - [x] 5 Finish: sweep 1857 routes x 4 sizes x 2 themes, 0 JS errors; drill logging in all 3 modes checked; docs updated
 - [ ] Phase 3: notation, tab and guitar
 - [ ] Phase 4: microphone and recording
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 2 step 5 Finish: headless sweep, README/CLAUDE.md, report.
+Start Phase 3.
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.

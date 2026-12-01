@@ -17,6 +17,8 @@ Audio needs a user click before it plays (browser rule).
 - Progress is stored in localStorage under `scratchToChanges.v1` (`PP.store`) as a v2 root `{v, pref, inst: {piano, guitar}}`. `PP.shape.toRoot` (shape.js) migrates v1 saves into piano and resets damaged sections; `PP.store.s` is a view onto the current instrument. Keep shape.js and `normalize()` in ui.js in step when adding a store key.
 - Practice timing goes through `PP.session` (session.js); it logs minutes into the `log` section.
 - Lesson exercises use a sequence syntax: `C4 D4:2 E4+G4+B4 _:1` (note, `:beats`, `+` for chords, `_` for rest).
+- Lessons use `why`, `chunks` [{t, d, eg}] and `more` {deeper, works, example, mistakes[], jazz}, with `more` in dropdowns closed by default. `ex`, `check` and `warm` are unchanged.
+- Drill sessions (`PP.session`) have three modes: 'stopwatch', 'timer' and 'none'. All of them log through `PP.drills.log`, and 'none' logs 0 minutes but keeps the bpm.
 - Content lives in `data-lessons.js`, `data-theory.js`, `data-drills.js` and `data-standards.js`; edit those to change the course.
 
 ## Conventions

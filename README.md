@@ -5,8 +5,8 @@ A piano course from first note to jazz improvisation, with guitar on the way (it
 Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000. The service worker, mic and install prompt need http://localhost or HTTPS, so opening `index.html` as a file only gives you the basics.
 
 ## What's in it
-- **Course**: 8 stages and 39 lessons. Each lesson has staff notation, playable examples, a Practice section with drills, and a recording panel.
-- **Drills**: 92 short, repeatable drills across 12 skills and 3 levels. They have a metronome, a bpm stepper, a timer, and logging. Analysis drills come with engine-checked quizzes.
+- **Course**: 8 stages and 39 lessons. Each lesson opens with a short why and a few short chunks with examples. Deeper notes, common mistakes and jazz links sit in closed dropdowns. Lessons also have staff notation, playable examples, a Practice section with drills, and a recording panel.
+- **Drills**: 92 short, repeatable drills across 12 skills and 3 levels. The Drills tab is a searchable library with skill pills, grouping and a random pick. Each session runs as a stopwatch, a timer or with no time record. Every mode still logs bpm and stats; only the first two log minutes. Analysis drills come with engine-checked quizzes.
 - **Reading**: note, interval, chord, and rhythm readers (`#read`).
 - **Theory**: 35 topics, each with widgets, 3 checked exercises, and Related links.
 - **Ear training**: several modes, including melody echo and a tuner. Answers come from the keyboard, the computer keys, or the mic.
