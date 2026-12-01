@@ -571,7 +571,7 @@ window.PP = window.PP || {};
     else if (v === 'drills') PP.drills.view(el, r.id, cleanup);
     else if (v === 'recordings') PP.rec.page(el, cleanup);
     else if (v === 'read') PP.reading.view(el, r.id, cleanup);
-    else if (v === 'keys') keysView(el);
+    else if (v === 'keys') (PP.shell && PP.shell.instrument() === 'guitar' ? PP.fretboardPage.view(el, cleanup) : keysView(el));
     else if (v === 'settings') settingsView(el);
     else homeView(el);
     PP.shell.mark(['path', 'lesson'].indexOf(v) >= 0 ? 'path' : v === 'read' ? 'drills' : v);
