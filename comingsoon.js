@@ -10,9 +10,6 @@ window.PP = window.PP || {};
       drills: ['Guitar drills', 'Short daily drills for chord changes, scales across the neck and picking, with tempo tracking.', 'barbell'],
       jazz: ['Guitar Jazz lab', 'Shell voicings, drop 2 chords and improvising over changes, with a backing band.', 'music'],
       keys: ['Fretboard', 'An interactive fretboard that shows notes, scales and chord shapes, and plays what you tap.', 'grid']
-    },
-    piano: {
-      drills: ['Piano drills', 'A library of short daily drills for technique, reading and voicings, picked for you on Today.', 'barbell']
     }
   };
   function page(inst, v) { return (PLAN[inst] && PLAN[inst][v]) || null; }

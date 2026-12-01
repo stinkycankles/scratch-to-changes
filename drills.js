@@ -215,19 +215,45 @@
   }
 
   // ---------- library ----------
-  const filt = { level: 'all', skill: 'all', q: '' };
+  // Level and skill pills combine: pick any number of each (none picked = all). Search matches
+  // title, skill and instructions. Rows are grouped by skill.
+  const filt = { levels: [], skills: [], q: '' };
+  function row(d) {
+    return h('a', { class: 'row drill-row', href: '#drill-' + d.id },
+      h('span', { class: 'row-main' },
+        h('span', { class: 'row-title', text: d.title }),
+        h('span', { class: 'row-sub', text: (LEVEL_NAMES[d.level] || d.level) + ' · ' + (SKILL_NAMES[d.skill] || d.skill) + ' · ' + d.minutes + ' min' }),
+        h('span', { class: 'row-sub drill-done', text: doneLine(d.id) })),
+      PP.iconEl ? PP.iconEl('chevron-right', 18) : null);
+  }
+  function pillGroup(label, opts, chosen, paint) {
+    const wrap = h('div', { class: 'pills wrap', role: 'group', 'aria-label': label });
+    function draw() {
+      wrap.innerHTML = '';
+      wrap.appendChild(h('button', { type: 'button', class: 'pill', 'aria-pressed': String(!chosen.length), text: 'All',
+        onclick: function () { chosen.length = 0; draw(); paint(); } }));
+      opts.forEach(function (o) {
+        const on = chosen.indexOf(o[0]) >= 0;
+        wrap.appendChild(h('button', { type: 'button', class: 'pill', 'aria-pressed': String(on), text: o[1],
+          onclick: function () { const i = chosen.indexOf(o[0]); if (i >= 0) chosen.splice(i, 1); else chosen.push(o[0]); draw(); paint(); } }));
+      });
+    }
+    draw();
+    return wrap;
+  }
   function library(el) {
+    const all = forInst();
     el.appendChild(h('header', { class: 'page-head' }, h('p', { class: 'eyebrow', text: 'Practice' }), h('h1', { text: 'Drills' }),
-      h('p', { class: 'lead', text: 'Short, repeatable practice tasks. Pick one, set the metronome, play for a few minutes and log it. Every drill is open; start wherever you like.' })));
-    const list = h('div');
+      h('p', { class: 'lead', text: 'Short, repeatable practice tasks. Pick one, set the metronome, play for a few minutes and log it. Every drill is open.' })));
+    const list = h('div', { class: 'drill-list' });
     const search = h('input', { type: 'search', id: 'drill-q', placeholder: 'Search drills', value: filt.q, oninput: function (e) { filt.q = e.target.value; paint(); } });
     const count = h('p', { class: 'muted small', 'aria-live': 'polite' });
     function current() {
       const q = filt.q.trim().toLowerCase();
-      return PP.DRILLS.filter(function (d) {
-        if (filt.level !== 'all' && d.level !== filt.level) return false;
-        if (filt.skill !== 'all' && d.skill !== filt.skill) return false;
-        if (q && (d.title + ' ' + d.skill + ' ' + d.instructions.join(' ')).toLowerCase().indexOf(q) < 0) return false;
+      return all.filter(function (d) {
+        if (filt.levels.length && filt.levels.indexOf(d.level) < 0) return false;
+        if (filt.skills.length && filt.skills.indexOf(d.skill) < 0) return false;
+        if (q && (d.title + ' ' + (SKILL_NAMES[d.skill] || d.skill) + ' ' + (d.instructions || []).join(' ')).toLowerCase().indexOf(q) < 0) return false;
         return true;
       });
     }
@@ -236,30 +262,26 @@
       const ds = current();
       count.textContent = ds.length + (ds.length === 1 ? ' drill' : ' drills');
       if (!ds.length) { list.appendChild(h('p', { class: 'muted', text: 'No drills match. Clear the search or a filter.' })); return; }
-      PP.DRILL_LEVELS.forEach(function (lv) {
-        const inLv = ds.filter(function (d) { return d.level === lv; });
-        if (!inLv.length) return;
-        list.appendChild(h('h2', { class: 'group', text: LEVEL_NAMES[lv] }));
-        PP.DRILL_SKILLS.forEach(function (sk) {
-          const g = inLv.filter(function (d) { return d.skill === sk; });
-          if (!g.length) return;
-          list.appendChild(h('h3', { class: 'subgroup', text: SKILL_NAMES[sk] }));
-          list.appendChild(h('div', { class: 'cards' }, g.map(card)));
-        });
+      PP.DRILL_SKILLS.forEach(function (sk) {
+        const g = ds.filter(function (d) { return d.skill === sk; });
+        if (!g.length) return;
+        g.sort(function (x, y) { return PP.DRILL_LEVELS.indexOf(x.level) - PP.DRILL_LEVELS.indexOf(y.level); });
+        list.appendChild(h('section', { class: 'card drill-group' },
+          h('h2', { class: 'group', text: SKILL_NAMES[sk] || sk }),
+          h('div', { class: 'rows' }, g.map(row))));
       });
     }
-    const levelOpts = [['all', 'All levels']].concat(PP.DRILL_LEVELS.map(function (l) { return [l, LEVEL_NAMES[l]]; }));
-    const skillOpts = [['all', 'All skills']].concat(PP.DRILL_SKILLS.filter(function (s) { return PP.DRILLS.some(function (d) { return d.skill === s; }); }).map(function (s) { return [s, SKILL_NAMES[s]]; }));
-    el.appendChild(h('section', { class: 'panel' },
+    const levelOpts = PP.DRILL_LEVELS.filter(function (l) { return all.some(function (d) { return d.level === l; }); }).map(function (l) { return [l, LEVEL_NAMES[l]]; });
+    const skillOpts = PP.DRILL_SKILLS.filter(function (s) { return all.some(function (d) { return d.skill === s; }); }).map(function (s) { return [s, SKILL_NAMES[s]]; });
+    el.appendChild(h('section', { class: 'panel drill-filters' },
+      h('div', { class: 'field' }, h('label', { for: 'drill-q', text: 'Search' }), search),
+      h('p', { class: 'card-cap', text: 'Level' }), pillGroup('Level', levelOpts, filt.levels, paint),
+      h('p', { class: 'card-cap', text: 'Skill' }), pillGroup('Skill', skillOpts, filt.skills, paint),
       h('div', { class: 'controls' },
-        PP.select('Level', levelOpts, filt.level, function (v) { filt.level = v; paint(); }),
-        PP.select('Skill', skillOpts, filt.skill, function (v) { filt.skill = v; paint(); }),
-        h('div', { class: 'field' }, h('label', { for: 'drill-q', text: 'Search' }), search),
         PP.btn('Random drill', function () {
-          const ds = current().length ? current() : PP.DRILLS;
-          location.hash = '#drill-' + ds[Math.floor(Math.random() * ds.length)].id;
-        }, 'primary')),
-      count));
+          const ds = current().length ? current() : all;
+          if (ds.length) location.hash = '#drill-' + ds[Math.floor(Math.random() * ds.length)].id;
+        }, 'primary'), count)));
     el.appendChild(h('a', { class: 'card link read-entry', href: '#read' },
       h('h3', { text: 'Reading trainers' }),
       h('p', { text: 'Name notes on the staff, read intervals and chords, and tap rhythms back. Answers on the keyboard, computer keys or the mic.' })));

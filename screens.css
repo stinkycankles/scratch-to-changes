@@ -153,3 +153,9 @@ input[type="file"] { min-height: var(--tap); padding: 8px 0; }
 .sync summary { min-height: var(--tap); display: flex; align-items: center; }
 .linkbtn { min-height: var(--tap); }
 .lesson-head a.caption { min-height: var(--tap); display: inline-flex; align-items: center; }
+.pills.wrap { flex-wrap: wrap; overflow: visible; }
+.drill-filters .card-cap { margin: var(--s3) 0 4px; }
+.drill-group { margin: 0 0 var(--s4); }
+.drill-group .group { margin: 0 0 4px; }
+.drill-row .row-title, .drill-row .row-sub { display: block; }
+.drill-row .row-title { overflow-wrap: anywhere; }
