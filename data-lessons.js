@@ -109,11 +109,16 @@ PP.STAGES = [
         id: '2.1', title: 'Whole steps, half steps and five-finger patterns', mins: 25,
         goals: ['Tell a half step from a whole step', 'Build a major five-finger pattern from any note', 'Play patterns in C, G and F'],
         warm: 'Play C-position up and down with each hand. Then play every key from C to the next C with one finger.',
-        learn: [
-          'A half step is the distance to the very next key, black or white. A whole step skips one key. E to F and B to C are half steps because no black key sits between them.',
-          'A major five-finger pattern is whole, whole, half, whole (W W H W). C position fits this. In G position you play G A B C D, and in F position F G A B♭ C. Finger 4 plays the black key in F.',
-          'You are already thinking in intervals. The same shape works from any starting note.'
+        why: 'Every scale and chord is built from two distances, the half step and the whole step. Learn them once and one hand shape works from any starting note.',
+        chunks: [
+          { t: 'Half step', d: 'A half step is the distance to the very next key, black or white. It is the smallest step on the keyboard.', eg: 'E to F and B to C are half steps, because no black key sits between them. C to C♯ is a half step too.' },
+          { t: 'Whole step', d: 'A whole step is two half steps: it skips exactly one key on the way.', eg: 'C to D is a whole step (it skips C♯). E to F♯ is a whole step (it skips F).' },
+          { t: 'The major five-finger pattern', d: 'Five notes in the pattern whole, whole, half, whole (W W H W). C position already fits it. Start the same pattern on another note and it sounds the same, just higher or lower.', eg: 'G position: G A B C D. F position: F G A B♭ C, with finger 4 on the black key.' }
         ],
+        more: {
+          works: 'Our ears hear the pattern of distances, not the letter names. Keep W W H W and the tune stays recognisable from any key.',
+          mistakes: ['Playing B instead of B♭ in F position. Fix: say the pattern W W H W as you place each finger; A to B♭ is the half step.']
+        },
         ex: [
           { t: 'G position', d: 'Right hand: 1 on G. Left hand: 5 on G, an octave lower.', play: 'G4 A4 B4 C5 D5 C5 B4 A4 G4:2', bpm: 90 },
           { t: 'F position', d: 'Finger 4 reaches the black key B♭.', play: 'F4 G4 A4 Bb4 C5 Bb4 A4 G4 F4:2', bpm: 90 },
@@ -126,11 +131,17 @@ PP.STAGES = [
         id: '2.2', title: 'The C major scale', mins: 30,
         goals: ['Play one octave of C major with the correct fingering', 'Cross the thumb under smoothly', 'Play hands separately, then together'],
         warm: 'Play C and G five-finger patterns with each hand.',
-        learn: [
-          'A major scale is W W H W W W H. For C major that is all the white keys. Right-hand fingering is 1 2 3 1 2 3 4 5. Left-hand fingering is 5 4 3 2 1 3 2 1.',
-          'The thumb passes under the hand, not the hand over the thumb. Keep the wrist level and the elbow slightly forward as you cross.',
-          'Practice hands separately first. Then play the two hands together an octave apart at a slow tempo, with the metronome.'
+        why: 'The major scale is the home base of most music you will play. Its notes give you melodies, chords and keys, and its fingering trains the thumb to pass smoothly.',
+        chunks: [
+          { t: 'The pattern', d: 'A major scale climbs W W H W W W H. Starting on C, that lands on every white key and no black ones.', eg: 'C D E F G A B C: the half steps fall between E–F and B–C.' },
+          { t: 'Fingering', d: 'Right hand: 1 2 3 1 2 3 4 5. Left hand going up: 5 4 3 2 1 3 2 1. Each hand has one thumb crossing.', eg: 'In the right hand the thumb passes under to F after finger 3 plays E.' },
+          { t: 'The thumb crossing', d: 'The thumb moves under the hand; the hand does not hop over the thumb. Keep the wrist level and the elbow slightly forward as you cross.', eg: 'Practise just E F G with fingers 3 1 2 until the crossing makes no bump in the sound.' },
+          { t: 'Hands separately, then together', d: 'Learn each hand alone first. Then play both hands an octave apart, slowly, with the metronome.', eg: 'Hands together at 60 bpm, one note per beat, before trying the 80 bpm exercise below.' }
         ],
+        more: {
+          deeper: 'The scale degrees are numbered 1 to 7. Degree 7 (B in C major) sits a half step below the top note and pulls up to it, which is why a scale sounds finished when it reaches the octave.',
+          mistakes: ['Twisting the wrist sideways on the crossing. Fix: let the thumb travel early, while finger 3 still holds its note.', 'Running out of fingers. Fix: check the fingering before you start; the thumb always takes C and F in the right hand.']
+        },
         ex: [
           { t: 'One octave up and down', d: 'Right hand only. Fingers 1 2 3 1 2 3 4 5, then back.', play: 'C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4:2', bpm: 100 },
           { t: 'Left hand', d: 'Fingers 5 4 3 2 1 3 2 1. Same notes, an octave lower.', play: 'C3 D3 E3 F3 G3 A3 B3 C4 B3 A3 G3 F3 E3 D3 C3:2', bpm: 100 },
@@ -143,11 +154,17 @@ PP.STAGES = [
         id: '2.3', title: 'Left-hand chords and broken patterns', mins: 30,
         goals: ['Build C, F and G chords', 'Play a block-chord I–IV–V–I', 'Play a broken-chord and Alberti pattern'],
         warm: 'C major scale with each hand, then 1-3-5 in C position.',
-        learn: [
-          'A triad stacks two thirds: root, third, fifth. C major is C E G, F major is F A C, G major is G B D. These are the three chords that carry most simple songs: I, IV and V.',
-          'Keep the left hand compact. Play F as C F A (second inversion) and G as B D G (first inversion) so your hand barely moves between chords.',
-          'Breaking a chord into notes gives you accompaniment patterns. The Alberti pattern is low, high, middle, high.'
+        why: 'Chords give a melody its backing. Three chords in compact shapes are enough to accompany many simple songs.',
+        chunks: [
+          { t: 'Triads', d: 'A triad stacks two thirds: a root, the third above it and the fifth above that.', eg: 'C major is C E G, F major is F A C and G major is G B D.' },
+          { t: 'I, IV and V', d: 'In a key, chords are numbered by the scale degree they start on. In C major, C is I, F is IV and G is V. Those three carry a great many simple songs.', eg: 'C–F–G–C is I–IV–V–I.' },
+          { t: 'Compact shapes', d: 'Keep the left hand close by reordering the notes. Play F as C F A and G as B D G, so the hand barely moves between chords.', eg: 'From C E G to C F A only two fingers move, and C stays put.' },
+          { t: 'Broken chords', d: 'Play the chord notes one at a time to make an accompaniment pattern. The Alberti bass goes low, high, middle, high.', eg: 'For C: C G E G, repeated evenly.' }
         ],
+        more: {
+          deeper: 'A reordered chord is called an inversion. C F A is F major in second inversion (fifth at the bottom); B D G is G major in first inversion (third at the bottom). Lesson 3.2 covers them fully.',
+          mistakes: ['Loud thumb in the Alberti bass. Fix: let the bottom note speak and keep the repeated top note light.']
+        },
         ex: [
           { t: 'Block chords I–IV–V–I', d: 'Left hand only, close position.', play: 'C3+E3+G3:2 C3+F3+A3:2 B2+D3+G3:2 C3+E3+G3:2', bpm: 90 },
           { t: 'Broken chord', d: 'Bottom to top and back down. Keep it even.', play: 'C3 E3 G3 E3 C3 E3 G3 E3', bpm: 110 },
@@ -160,11 +177,17 @@ PP.STAGES = [
         id: '2.4', title: 'Your first piece: melody with accompaniment', mins: 35,
         goals: ['Play a short melody with the right hand', 'Add simple left-hand chords', 'Practise with the learning method: chunk, slow, join'],
         warm: 'C major scale hands together, then C–F–G–C block chords.',
-        learn: [
-          'The melody of Ode to Joy (Beethoven, public domain) fits C position almost entirely. It is a perfect first piece.',
-          'Method: split into two-bar chunks, practise each hand alone, then hands together at half speed. Loop any bar that fails. Join the chunks last.',
-          'Add the left hand on beat 1 of each bar: a C chord under the first three bars (bar 3 is C C D E, all C-chord notes or steps between them), then G under bar 4 (E D D), where the phrase pauses on D. Stay quiet in the left hand so the melody sings.'
+        why: 'Putting melody and chords together is the moment the keyboard starts to sound like music. A clear learning method makes any piece manageable.',
+        chunks: [
+          { t: 'The melody', d: 'Ode to Joy (Beethoven, public domain) sits almost entirely in C position, so it makes a good first piece.', eg: 'The first phrase starts E E F G G F E D: steps up, then steps back down.' },
+          { t: 'Chunk, slow, join', d: 'Split the piece into two-bar chunks. Practise each hand alone, then hands together at half speed. Loop any bar that fails. Join the chunks last.', eg: 'Bars 1–2 hands together at 50 bpm, three clean times, then bars 3–4.' },
+          { t: 'Add the left hand', d: 'Play a chord on beat 1 of each bar and hold it. A C chord sits under the first three bars; bar 3 (C C D E) uses C-chord notes or steps between them. Under bar 4 (E D D), where the phrase pauses on D, play G.', eg: 'Left hand: C, C, C, then B D G under the last bar.' },
+          { t: 'Balance', d: 'Keep the left hand quiet so the melody sings above it.', eg: 'Play the chords softly enough that you can hear every right-hand note clearly.' }
         ],
+        more: {
+          works: 'Short chunks keep each practice loop small enough to fix, and slow tempo gives the hands time to learn the right movements instead of rehearsing mistakes.',
+          mistakes: ['Stopping to fix a mistake and restarting from the top. Fix: loop only the bar that failed, then rejoin from the bar before it.', 'Rushing the dotted rhythm near the end. Fix: count "1 and 2" and let the dotted note take one and a half beats.']
+        },
         ex: [
           { t: 'Melody (right hand)', d: 'First phrase, then the second. Watch the dotted rhythm near the end.', play: 'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:0.5 D4:2', bpm: 100 },
           { t: 'Left-hand chords', d: 'Hold each chord for a bar of four beats: C, C, C, then G under the last bar.', play: 'C3+E3+G3:4 C3+E3+G3:4 C3+E3+G3:4 B2+D3+G3:4', bpm: 100 }

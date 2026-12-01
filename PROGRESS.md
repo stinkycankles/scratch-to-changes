@@ -10,7 +10,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] 1 Drill system: instrument field + fretboard/caged skills, "No time record" still logs bpm and stats, play strings checked by script
   - [x] 2 Lesson Practice section, read/practice times, Today "Drills for today" (least-practised skills), sw v17
   - [x] 3 Drills tab: real library on piano (pills, search, rows, random, group by skill); guitar stays Coming soon, sw v18
-  - [ ] 4 Rewrite 39 lessons short-on-top, one stage per commit: [x]1 [ ]2 [ ]3 [ ]4 [ ]5 [ ]6 [ ]7 [ ]8
+  - [ ] 4 Rewrite 39 lessons short-on-top, one stage per commit: [x]1 [x]2 [ ]3 [ ]4 [ ]5 [ ]6 [ ]7 [ ]8
   - [ ] 5 Finish: full headless sweep, README/CLAUDE.md, report
 - [ ] Phase 3: notation, tab and guitar
 - [ ] Phase 4: microphone and recording
@@ -18,7 +18,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 2 step 4, stage 2: rewrite lessons 2.x in data-lessons.js to why/chunks/more (keep 2.4 ex C3+E3+G3). Then stages 3-8.
+Phase 2 step 4, stage 3: rewrite lessons 3.x in data-lessons.js to why/chunks/more. Then stages 4-8.
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.
