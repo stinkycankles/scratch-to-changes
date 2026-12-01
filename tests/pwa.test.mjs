@@ -17,7 +17,9 @@ test('every script, stylesheet and icon the page uses is precached', () => {
 });
 
 test('every root app file, icon and font is precached, and each listed file exists', () => {
-  const app = fs.readdirSync(root).filter((f) => /\.(js|css|html|webmanifest)$/.test(f) && f !== 'sw.js');
+  // Design mock-ups (ui_*.html, ui-reference/) sit beside the app but are not app files.
+  const isScratch = (f) => /^ui[_ -]/i.test(f);
+  const app = fs.readdirSync(root).filter((f) => /\.(js|css|html|webmanifest)$/.test(f) && f !== 'sw.js' && !isScratch(f));
   for (const f of app) assert.ok(files.includes(f), f + ' missing from sw.js FILES');
   for (const f of fs.readdirSync(path.join(root, 'icons'))) assert.ok(files.includes('icons/' + f), f);
   for (const f of fs.readdirSync(path.join(root, 'fonts'))) assert.ok(files.includes('fonts/' + f), f);

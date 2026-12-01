@@ -7,11 +7,11 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 ## Checklist: the 7 phases
 
 ### Phase 0: UI redesign and instrument structure (prompt: "ui redesign prompt.md")
-- [~] Set-up: PROGRESS.md phases, CLAUDE.md rules, CONTENT-REVIEW.md
-- [ ] 1 Design system
-  - [ ] 1a Tokens (light/dark, accent, ink, line, line-strong, selected), type scale, spacing, radii
-  - [ ] 1b Shared components: app bar + switch, rail, bottom tabs, card, list row, pill, chip, buttons, segmented, dropdown + expand/collapse all, sheet, empty state
-  - [ ] 1c Inline SVG icon helper; focus rings, labels on icon buttons, safe areas
+- [x] Set-up: PROGRESS.md phases, CLAUDE.md rules, CONTENT-REVIEW.md
+- [x] 1 Design system
+  - [x] 1a Tokens (light/dark, accent, ink, line, line-strong, selected), type scale, spacing, radii
+  - [x] 1b Shared components: app bar + switch, rail, bottom tabs, card, list row, pill, chip, buttons, segmented, dropdown + expand/collapse all, sheet, empty state
+  - [x] 1c Inline SVG icon helper; focus rings, labels on icon buttons, safe areas
 - [ ] 2 Responsive layouts: phone tabs + More, slim rail 700-1100, labelled rail 1100+, no page scroll sideways 320-1600, new routes
 - [ ] 3 Restyle every screen
   - [ ] 3a Today, Course, Theory, Keyboard, Settings, Recordings, Read
@@ -77,7 +77,7 @@ Round 2 (12 steps) and the v3 deploy; see the history sections at the end.
 - Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
 
 ## Next actions
-Phase 0 set-up, then Step 1 (design system).
+Phase 0 Step 2 (responsive layouts). Step 1 done: tokens in style.css, components in components.css, icons in icons.js (PP.icon), sw v4.
 Release notes (deploy only with the user's yes):
 To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
 Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d -Exclude ui_rework_all_devices_side_by_side_fixed.html; Copy-Item icons,fonts $d -Recurse
