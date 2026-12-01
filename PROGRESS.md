@@ -50,7 +50,7 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 Phase 1 done. Phase 2 not started.
 
 ## Last completed
-Phase 1, content fixes a to n with tests/content-check.js, sw v15 (2026-12-01, committed, not deployed).
+Phase 1, content fixes a to n with tests/content-check.js, sw v15 (2026-12-01, committed, pushed and deployed).
 
 ## Decisions made
 - Phase 0: the piano Drills tab shows the "Coming soon" page the prompt asks for, with a link to the existing 84-drill library kept at #drills-all; #drill-<id> routes, lesson Practice links and drill stats keep working. Phase 2 replaces this.
@@ -84,7 +84,7 @@ Phase 1, content fixes a to n with tests/content-check.js, sw v15 (2026-12-01, c
 - Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
 
 ## Next actions
-Start Phase 2. (sw v15 is committed but not deployed or pushed; ask before doing either.) The two Open questions above still need answers.
+Start Phase 2. The two Open questions above still need answers.
 Release notes (deploy only with the user's yes):
 To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
 Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d -Exclude ui_rework_all_devices_side_by_side_fixed.html; Copy-Item icons,fonts $d -Recurse
@@ -168,6 +168,7 @@ Total: 84 drills, tests in tests/drills.test.mjs pass.
 
 ## History: Rounds 1 and 2 step log
 - 2026-12-01 Typography (sw v14): self-hosted Inter variable font (100-900, swap), Inter stack on all text and form controls, type tokens (title 28/700, card 20/600, numbers 32-48/700 tabular, body 16/400 lh 1.5, captions 13-14/500, buttons 16/600, nav 12/500). Checked pick, Today, Course, Lesson, Drills at 390x844 light and dark: no overflow, no JS errors (ui-check/type/). Deployed 2026-12-01 (version 0efe9a20); live sw.js reports v14 and the Inter font serves 200.
+- 2026-12-01 Phase 1 (sw v15): pushed main (bcb89d5..936fb08) and deployed (version e6b32527). Live sw.js reports v15, data-theory.js and data-lessons.js serve the Phase 1 fixes, PROGRESS.md, phase1.md and the ui_rework html return 404.
 Phase 0 (v12) deployed 2026-12-01 with the user's yes: wrangler version 4916ec23, 19 files uploaded (21 unchanged); live sw.js reports v12; session.js, shape.js and shell.js 404ed for about a minute (edge lag), then returned 200 with the local sizes; PROGRESS.md and ui-check/ return 404. Pushed 2026-12-01 to the new public GitHub repo stinkycankles/scratch-to-changes (branch renamed master to main).
 sw v13 (2026-12-01, deployed: version dc3bad93; live sw.js says v13, manifest start_url ./): fixes the phone error "Response served by service worker has redirections". Cloudflare redirects /index.html to / (307), v12 precached that redirected response, and Safari refuses it for a page load. sw.js now fetches each file itself and stores a clean copy of any redirected response (also on the fetch path); the manifest start_url is now ./; a phone still holding stc-v12 takes over at once instead of waiting for Reload. Tests 112/112; headless check: stc-v13 caches 40 files, 0 redirected, page controlled, no JS errors.
 v3 deployed 2026-12-01 with the user's yes: wrangler version bbaa8e21, 3 changed files uploaded (sw.js, ui.js, data-theory.js); live sw.js reports v3; PROGRESS.md and the untracked UI-redesign html return 404.
