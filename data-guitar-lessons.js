@@ -685,3 +685,138 @@ PP.GSTAGES.push(
     ]
   });
 })();
+
+/* Stage 6: triads on string sets, arpeggios, seventh chords. */
+(function () {
+  const run = (arr, b) => arr.map((x) => x + ':' + (b || 0.5)).join(' ');
+  const back = (arr) => arr.slice(0, -1).reverse();
+  const st = (c, b) => c + '!st:' + (b || 4);
+  const T1 = { r: '3/5+2/5+1/3', i1: '3/9+2/8+1/8', i2: '3/0+2/1+1/0', m: '3/5+2/4+1/3' };
+  const T2 = { r: '4/10+3/9+2/8', i1: '4/2+3/0+2/1', i2: '4/5+3/5+2/5' };
+  const T3 = { r: '5/3+4/2+3/0', i1: '5/7+4/5+3/5', i2: '5/10+4/10+3/9' };
+  const S = {
+    Cmaj7: '5/3+4/2+3/0+2/0+1/0', Dm7: '4/0+3/2+2/1+1/1', G7: '6/3+5/2+4/0+3/0+2/0+1/1',
+    Am7: '5/0+4/2+3/0+2/1+1/0', Fmaj7: '4/3+3/2+2/1+1/0', Cm7: '5/3+4/5+3/3+2/4+1/3', E7: '6/0+5/2+4/0+3/1+2/0+1/0'
+  };
+  const CARP = ['5/3', '4/2', '3/0', '2/1', '1/0'];
+  const AARP = ['5/0', '4/2', '3/2', '2/1', '1/0'];
+  const CARP8 = ['6/8', '5/7', '4/5', '3/5', '2/5', '1/3'];
+
+  PP.GSTAGES.push({
+    id: 6, title: 'Triads, Arpeggios and Seventh Chords', weeks: 'Weeks 19–24', level: 'Intermediate',
+    blurb: 'Small chords on three strings, the same notes played one at a time, and the four-note chords that jazz is built from.',
+    lessons: [
+      {
+        id: 'g6.1', title: 'Triads on three strings', mins: 25,
+        goals: ['Play C major on the top three strings in all three inversions', 'Say which note is the lowest in each', 'Hear that the inversions are the same chord'],
+        warm: 'Play open C, then the barre C at fret 8, and listen to the difference.',
+        why: 'A triad on three adjacent strings is a small, clear chord that is easy to move. Jazz and funk guitar use them all the time because they leave room for the band.',
+        chunks: [
+          { t: 'Root position', d: 'The root is the lowest note. On the G, B and top E strings C major sits at the fifth fret, with the top E at the third fret. The notes, from the bottom, are C, E, G.', eg: 'C major, root position, strings 3-2-1.', play: st(T1.r) },
+          { t: 'First inversion', d: 'Put the third in the bass. The lowest note is now E, then G, then C. Move up to fret 8 or 9 on the same three strings.', eg: 'C major, first inversion.', play: st(T1.i1) },
+          { t: 'Second inversion', d: 'Put the fifth in the bass. The lowest note is G, then C, then E. This one is open: G string open, B string first fret, top E open.', eg: 'C major, second inversion.', play: st(T1.i2) },
+          { t: 'Going up', d: 'Play root position, first inversion, then second inversion. The chord climbs the neck while staying the same chord. You will use this to move around a chord instead of jumping.', eg: 'All three in a row.', play: st(T1.r, 2) + ' ' + st(T1.i1, 2) + ' ' + st(T1.i2, 2) },
+          { t: 'Minor too', d: 'To change C major to C minor, lower the third by one fret. On this string set the B string moves from the fifth fret to the fourth.', eg: 'C major, then C minor.', play: st(T1.r, 2) + ' ' + st(T1.m, 2) }
+        ],
+        more: {
+          deeper: 'Each inversion has a different top note, which is the note a listener hears as the melody of the chord. Choose the inversion that puts the note you want on top.',
+          works: 'Inversions rearrange the same notes. The chord name stays the same because the notes are still C, E and G.',
+          example: 'Play a C chord, then an F chord, then a G chord, each as the nearest inversion on these three strings. The top note moves very little.',
+          mistakes: ['Strumming past the three strings. Fix: pluck with fingers or mute with the picking hand.', 'Ignoring the bass note. Fix: say it aloud as you play.', 'Learning only one inversion. Fix: always practise all three.'],
+          jazz: 'Three-string triads are the basis of jazz comping on guitar, with the seventh added later.'
+        },
+        ex: [
+          { t: 'Three inversions', d: 'Play each as a block chord.', play: st(T1.r) + ' ' + st(T1.i1) + ' ' + st(T1.i2), bpm: 50 },
+          { t: 'Arpeggiate each', d: 'Lowest to highest, one note at a time.', play: run(T1.r.split('+'), 1) + ' ' + run(T1.i1.split('+'), 1) + ' ' + run(T1.i2.split('+'), 1), bpm: 60 },
+          { t: 'Up and down', d: 'Climb and come back.', play: st(T1.i2, 2) + ' ' + st(T1.r, 2) + ' ' + st(T1.i1, 2) + ' ' + st(T1.r, 2), bpm: 50 },
+          { t: 'Major to minor', d: 'Change the third.', play: st(T1.r, 2) + ' ' + st(T1.m, 2) + ' ' + st(T1.r, 2) + ' ' + st(T1.m, 2), bpm: 50 }
+        ],
+        check: ['I can play a triad in three inversions on one string set', 'I know which note is in the bass', 'I can change major to minor'],
+        links: { theory: 'inversions', ear: 'triads' }
+      },
+      {
+        id: 'g6.2', title: 'Other string sets', mins: 25,
+        goals: ['Play C major on strings 4-3-2 and 5-4-3', 'Pick the nearest voicing for the next chord', 'See the same shapes repeat on each set'],
+        warm: 'Play your three top-string C triads, up and down.',
+        why: 'Each set of three strings gives a different register. Knowing two or three sets lets you play a chord in the low, middle or high part of the neck without changing its name.',
+        chunks: [
+          { t: 'Strings 4-3-2', d: 'The D, G and B strings. Root position C sits at fret 10 on the D string, a high position, while the first inversion is open and low.', eg: 'C major, root position, strings 4-3-2.', play: st(T2.r) },
+          { t: 'Three inversions here', d: 'The inversions on this set are open, near fret 5, and near fret 10. Play all three in a row and listen for the chord rising.', eg: 'First inversion, second inversion, root position.', play: st(T2.i1, 2) + ' ' + st(T2.i2, 2) + ' ' + st(T2.r, 2) },
+          { t: 'Strings 5-4-3', d: 'The A, D and G strings. This set is lower and warmer. Root position is the open C chord without its top two strings.', eg: 'C major, strings 5-4-3.', play: st(T3.r) },
+          { t: 'Three inversions here', d: 'First inversion at fret 7, second at fret 10. Again they are the same chord in different places.', eg: 'Root, first, second.', play: st(T3.r, 2) + ' ' + st(T3.i1, 2) + ' ' + st(T3.i2, 2) },
+          { t: 'Choosing the set', d: 'For a bright sound take the top set. For a fuller sound take the middle sets. Moving between sets lets you keep your hand near the same fret.', eg: 'Top set, then middle set, then low set.', play: st(T1.r, 2) + ' ' + st(T2.i2, 2) + ' ' + st(T3.i1, 2) }
+        ],
+        more: {
+          deeper: 'The shapes on the G and B strings shift because that pair is tuned a major third apart, unlike the other pairs, which are a fourth. Each set has its own shapes for this reason.',
+          works: 'Four string sets cover the neck. Knowing all four gives you every inversion in every register.',
+          example: 'Play C, F and G in root position on one string set, then in the nearest inversions on the same set.',
+          mistakes: ['Learning one set only. Fix: add a new set each week.', 'Forgetting the root. Fix: name the root, then the third, then the fifth.', 'Letting the open strings ring unintentionally. Fix: mute with the fretting hand.'],
+          jazz: 'Comping often alternates between two string sets so the bass note stays steady while the top changes.'
+        },
+        ex: [
+          { t: 'Set 4-3-2', d: 'Three inversions, one bar each.', play: st(T2.i1) + ' ' + st(T2.i2) + ' ' + st(T2.r), bpm: 50 },
+          { t: 'Set 5-4-3', d: 'Three inversions, one bar each.', play: st(T3.r) + ' ' + st(T3.i1) + ' ' + st(T3.i2), bpm: 50 },
+          { t: 'Across sets', d: 'Top set, middle set, low set.', play: st(T1.r, 2) + ' ' + st(T2.i2, 2) + ' ' + st(T3.i1, 2) + ' ' + st(T3.i2, 2), bpm: 50 },
+          { t: 'Arpeggio the middle set', d: 'One note at a time, root position.', play: run(T2.r.split('+'), 1) + ' ' + run(T2.i2.split('+'), 1), bpm: 60 }
+        ],
+        check: ['I can play C major on three string sets', 'I can name the inversion I am playing', 'I can move between sets'],
+        links: { theory: 'inversions', ear: 'triads' }
+      },
+      {
+        id: 'g6.3', title: 'Arpeggios across the neck', mins: 25,
+        goals: ['Play C major and A minor arpeggios in open position', 'Play a C arpeggio at fret 5', 'Use alternate picking cleanly'],
+        warm: 'Play a C major chord, then its notes one at a time.',
+        why: 'An arpeggio is a chord played one note at a time. It is the quickest way to make a solo sound like it follows the chord.',
+        chunks: [
+          { t: 'C major in open position', d: 'The notes of the open C chord from the A string up: C, E, G, C, E. Pick them evenly, down and up.', eg: 'C major arpeggio.', play: run(CARP) },
+          { t: 'A minor in open position', d: 'The same idea with Am: A, E, A, C, E. The only difference from C major is the bass note and the third, so listen for the change.', eg: 'A minor arpeggio.', play: run(AARP) },
+          { t: 'A longer shape', d: 'Starting on the low E string at the eighth fret covers six strings: C, E, G, C, E, G. Slide your hand into position so the notes stay under your fingers.', eg: 'C major, six strings, fret 5 to 8.', play: run(CARP8) },
+          { t: 'Up and back', d: 'Play the arpeggio up, then back down without repeating the top note. This gives a smooth, even line.', eg: 'C major up and down.', play: run(CARP.concat(back(CARP))) }
+        ],
+        more: {
+          deeper: 'An arpeggio is just the chord tones in order. Once you know the chord tones you can start on any of them and move in any direction.',
+          works: 'The ear hears the chord when the root, third and fifth are played in order, even at speed. That is why arpeggios work over chord changes.',
+          example: 'Play a Cmaj arpeggio over a C chord, then an Am arpeggio over an Am chord, changing at each bar.',
+          mistakes: ['Rushing the notes. Fix: use a metronome at 60 and speed up slowly.', 'Letting notes ring into each other. Fix: lift the fretting finger as soon as you move on.', 'Using only one shape. Fix: learn at least two per chord.'],
+          jazz: 'Bebop lines are largely arpeggios with passing notes between them.'
+        },
+        ex: [
+          { t: 'C major, up and down', d: 'Even eighths.', play: run(CARP.concat(back(CARP))), bpm: 60 },
+          { t: 'A minor, up and down', d: 'Even eighths.', play: run(AARP.concat(back(AARP))), bpm: 60 },
+          { t: 'C to Am', d: 'One arpeggio per bar, alternating.', play: run(CARP) + ' ' + run(AARP), bpm: 60 },
+          { t: 'Six-string C', d: 'The long shape at fret 5 to 8.', play: run(CARP8.concat(back(CARP8))), bpm: 60 }
+        ],
+        check: ['I can play a major and a minor arpeggio', 'I can play them evenly', 'I can change from one chord to the next'],
+        links: { theory: 'triads', ear: 'triads' }
+      },
+      {
+        id: 'g6.4', title: 'Seventh chords', mins: 25,
+        goals: ['Play Cmaj7, Dm7, G7, Am7 and Fmaj7 shapes', 'Hear major, minor and dominant sevenths', 'Play the ii V I in C'],
+        warm: 'Play open C and G chords, then add the seventh by changing one note.',
+        why: 'A seventh chord adds a fourth note and a richer sound. Jazz is built on them: major seventh for rest, minor seventh for movement, dominant seventh for tension.',
+        chunks: [
+          { t: 'Major seventh', d: 'Cmaj7 is C, E, G, B. The open shape is the C chord with the first finger lifted, so the B string rings open. It sounds calm and a little dreamy.', eg: 'Cmaj7, open.', play: st(S.Cmaj7) },
+          { t: 'Minor seventh', d: 'Dm7 is D, F, A, C. It is a small shape on the top four strings. It sounds soft and a little sad.', eg: 'Dm7, open.', play: st(S.Dm7) },
+          { t: 'Dominant seventh', d: 'G7 is G, B, D, F. It is the open G chord with the top note changed to F. It sounds tense and wants to resolve to C.', eg: 'G7, open.', play: st(S.G7) },
+          { t: 'ii V I', d: 'Play Dm7, G7, Cmaj7 in turn. This is the most common progression in jazz. The tension builds on G7 and is released on Cmaj7.', eg: 'Dm7, G7, Cmaj7.', play: st(S.Dm7) + ' ' + st(S.G7) + ' ' + st(S.Cmaj7) },
+          { t: 'More shapes', d: 'Am7 is the open Am with the third finger lifted. Fmaj7 is a small shape on the top four strings. Cm7 is a barre shape at fret 3 and is useful in minor keys.', eg: 'Am7, Fmaj7, Cm7.', play: st(S.Am7, 2) + ' ' + st(S.Fmaj7, 2) + ' ' + st(S.Cm7, 2) }
+        ],
+        more: {
+          deeper: 'Each seventh chord is a triad with one more note a third above the fifth. The kind of seventh sets the chord quality.',
+          works: 'The dominant seventh contains a tritone between its third and its seventh. That is the source of its tension, and it resolves when both notes move a step.',
+          example: 'Play E7 and then Am7. The G sharp in E7 pulls toward the A, and the D drops to C.',
+          mistakes: ['Muting the seventh. Fix: check every string rings.', 'Playing them all the same way. Fix: listen for the difference between major, minor and dominant.', 'Skipping the bass note. Fix: say the root as you play.'],
+          jazz: 'In jazz you often drop the fifth and play only root, third and seventh, which makes the chord lighter.'
+        },
+        ex: [
+          { t: 'Five shapes', d: 'Each for one bar.', play: st(S.Cmaj7) + ' ' + st(S.Dm7) + ' ' + st(S.G7) + ' ' + st(S.Am7) + ' ' + st(S.Fmaj7), bpm: 50 },
+          { t: 'ii V I in C', d: 'Dm7, G7, Cmaj7, two beats each then a full bar.', play: st(S.Dm7, 2) + ' ' + st(S.G7, 2) + ' ' + st(S.Cmaj7, 4), bpm: 50 },
+          { t: 'Arpeggiate G7', d: 'G, B, D, F one note at a time.', play: run(['6/3', '5/2', '4/0', '1/1', '4/0', '5/2', '6/3'], 1), bpm: 60 },
+          { t: 'Arpeggiate Dm7', d: 'D, A, C, F.', play: run(['4/0', '3/2', '2/1', '1/1', '2/1', '3/2', '4/0'], 1), bpm: 60 }
+        ],
+        check: ['I can play major, minor and dominant sevenths', 'I can play a ii V I', 'I can hear the difference between them'],
+        links: { theory: 'seventh-chords', ear: 'sevenths' }
+      }
+    ]
+  });
+})();
