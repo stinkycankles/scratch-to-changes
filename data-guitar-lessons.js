@@ -512,3 +512,176 @@ PP.GSTAGES.push(
     ]
   });
 })();
+
+/* Stage 5: CAGED and scale positions. */
+(function () {
+  const run = (arr, b) => arr.map((x) => x + ':' + (b || 0.5)).join(' ');
+  const back = (arr) => arr.slice(0, -1).reverse();
+  const st = (c, b) => c + '!st:' + (b || 4);
+  const C = {
+    C: '5/3+4/2+3/0+2/1+1/0',
+    A: '5/3+4/5+3/5+2/5+1/3',
+    G: '6/8+5/7+4/5+3/5+2/5+1/8',
+    E: '6/8+5/10+4/10+3/9+2/8+1/8',
+    D: '4/10+3/12+2/13+1/12'
+  };
+  const GG = {
+    G: '6/3+5/2+4/0+3/0+2/0+1/3',
+    E: '6/3+5/5+4/5+3/4+2/3+1/3',
+    D: '4/5+3/7+2/8+1/7',
+    C: '5/10+4/9+3/7+2/8+1/7',
+    A: '5/10+4/12+3/12+2/12+1/10'
+  };
+  const P1 = ['6/1', '6/3', '6/5', '5/2', '5/3', '5/5', '4/2', '4/3', '4/5', '3/2', '3/4', '3/5', '2/1', '2/3', '2/5', '1/1', '1/3', '1/5'];
+  const P5 = ['6/5', '6/7', '6/8', '5/5', '5/7', '5/8', '4/5', '4/7', '4/9', '3/5', '3/7', '3/9', '2/5', '2/6', '2/8', '1/5', '1/7', '1/8'];
+  const P7 = ['6/7', '6/8', '6/10', '5/7', '5/8', '5/10', '4/7', '4/9', '4/10', '3/7', '3/9', '3/10', '2/8', '2/10', '1/7', '1/8', '1/10'];
+  const B1 = ['6/5', '6/8', '5/5', '5/7', '4/5', '4/7', '3/5', '3/7', '2/5', '2/8', '1/5', '1/8'];
+  const B2 = ['6/8', '6/10', '5/7', '5/10', '4/7', '4/10', '3/7', '3/9', '2/8', '2/10', '1/8', '1/10'];
+  const B3 = ['6/10', '6/12', '5/10', '5/12', '4/10', '4/12', '3/9', '3/12', '2/10', '2/13', '1/10', '1/12'];
+  const DOR = ['5/5', '5/7', '5/8', '4/5', '4/7', '4/9', '3/5', '3/7'];
+  const MIX = ['6/3', '6/5', '5/2', '5/3', '5/5', '4/2', '4/3', '4/5'];
+  const LYD = ['6/1', '6/3', '6/5', '5/2', '5/3', '5/5', '4/2', '4/3'];
+
+  PP.GSTAGES.push({
+    id: 5, title: 'CAGED and Scale Positions', weeks: 'Weeks 13–18', level: 'Intermediate',
+    blurb: 'Five chord shapes that tile the whole neck, and the scale positions that grow out of them. This is where the neck becomes one map.',
+    lessons: [
+      {
+        id: 'g5.1', title: 'Five shapes, one chord', mins: 25,
+        goals: ['Play C major in all five open-chord shapes', 'Say where the root sits in each shape', 'Hear that the five shapes are the same chord'],
+        warm: 'Play open C, A, G, E and D chords once each, slowly and cleanly.',
+        why: 'The open chords you already know are the five shapes that cover the neck. Each one can be moved up as a barre, so one chord can be played in five places. CAGED is the name for that system, from the letters C, A, G, E and D.',
+        chunks: [
+          { t: 'C shape', d: 'The open C chord with the root on the A string. It is the lowest of the five C voicings, so we start here.', eg: 'Open C.', play: st(C.C) },
+          { t: 'A shape', d: 'The A chord shape moved to the third fret with a barre. The root is on the A string again, fifth fret fingers over the barre. Same notes as open C, higher up.', eg: 'C major, A shape, third fret.', play: st(C.A) },
+          { t: 'G shape', d: 'The open G chord shape moved up to the fifth fret. The root is on the low E string. It is a stretch, so use only the shape and play four strings at first if you need to.', eg: 'C major, G shape, fifth fret.', play: st(C.G) },
+          { t: 'E shape', d: 'The familiar E barre chord at the eighth fret. The root is on the low E string. You already know this one from stage 3.', eg: 'C major, E shape, eighth fret.', play: st(C.E) },
+          { t: 'D shape', d: 'The D chord shape at the tenth fret, played on the top four strings. The root is on the D string. The result is a small bright voicing.', eg: 'C major, D shape, tenth fret.', play: st(C.D) }
+        ],
+        more: {
+          deeper: 'The order C, A, G, E, D is also the order the shapes appear as you go up the neck. After D comes C again, an octave higher.',
+          works: 'Each shape holds the notes C, E and G in a different arrangement. Because each is a chord with the same three notes, any of them works over a C chord in a song.',
+          example: 'Play the C shape, then the A shape, then the G shape, listening for the same chord getting higher in pitch.',
+          mistakes: ['Learning the shapes without finding the root. Fix: say the name of the root note in each shape.', 'Skipping the D shape because it has only four strings. Fix: it is the one that helps with melody.', 'Playing buzzy barres. Fix: use less pressure and roll the barre finger slightly onto its side.'],
+          jazz: 'Jazz guitarists use small grips from every shape so they can find any chord near where they are.'
+        },
+        ex: [
+          { t: 'Up the neck', d: 'C shape, A shape, G shape, E shape, D shape, one bar each.', play: st(C.C) + ' ' + st(C.A) + ' ' + st(C.G) + ' ' + st(C.E) + ' ' + st(C.D), bpm: 50 },
+          { t: 'Down the neck', d: 'The same five shapes in reverse.', play: st(C.D) + ' ' + st(C.E) + ' ' + st(C.G) + ' ' + st(C.A) + ' ' + st(C.C), bpm: 50 },
+          { t: 'Two neighbours', d: 'Move between the A shape and the G shape, then back.', play: st(C.A) + ' ' + st(C.G) + ' ' + st(C.A) + ' ' + st(C.G), bpm: 50 },
+          { t: 'Pick the shape', d: 'Arpeggiate the E shape one note at a time.', play: run(C.E.split('+')), bpm: 60 }
+        ],
+        check: ['I can play C major in all five shapes', 'I can name the root in each shape', 'I understand that they are the same chord'],
+        links: { theory: 'triads', ear: 'triads' }
+      },
+      {
+        id: 'g5.2', title: 'CAGED in other keys', mins: 25,
+        goals: ['Play G major in all five shapes', 'Move between shapes in a progression', 'Choose the nearest shape for the next chord'],
+        warm: 'Play your five C shapes up the neck once, then back.',
+        why: 'The system is the same in every key. Shift the shapes and the chord name changes. Knowing five places for each chord means the next chord is almost always nearby.',
+        chunks: [
+          { t: 'G major, five shapes', d: 'Here is the same system with G. The G shape is open, the E shape is at the third fret, the D shape is at the fifth, the C shape is at the seventh and the A shape is at the tenth.', eg: 'G major from the open shape up to the A shape.', play: st(GG.G) + ' ' + st(GG.E) + ' ' + st(GG.D) + ' ' + st(GG.C) + ' ' + st(GG.A) },
+          { t: 'Shapes follow the cycle', d: 'The order never changes: G shape, E shape, D shape, C shape, A shape. They always appear in the order C, A, G, E, D, wrapping around, whatever the key.', eg: 'The cycle applied to G.', play: st(GG.E, 2) + ' ' + st(GG.D, 2) + ' ' + st(GG.C, 2) + ' ' + st(GG.A, 2) },
+          { t: 'Same area, new chord', d: 'To play a different chord nearby, find the chord shape in the same area of the neck. C major at the fifth fret in the G shape sits next to G major in the D shape at the fifth fret. Work in one area instead of jumping.', eg: 'G in the D shape, then C in the G shape.', play: st(GG.D) + ' ' + st(C.G) },
+          { t: 'A progression in one area', d: 'Play G, C and D in one spot on the neck, where the notes are close together. This sounds smoother than jumping to the open chords, and it shows why the shapes are useful.', eg: 'G (E shape), C (A shape), D (shape at the fifth fret).', play: st(GG.E) + ' ' + st(C.A) + ' ' + st('6/5+5/5+4/7+3/7+2/7+1/5') }
+        ],
+        more: {
+          deeper: 'Each shape is a fingering of the same three notes. When you choose the shape, you also choose which note is on top, which changes how bright the chord sounds.',
+          works: 'The shapes tile the neck: the top of one shape touches the bottom of the next. After the five, the pattern repeats an octave higher.',
+          example: 'Play G, Em, C, D in the same area of the neck by using E shape, D shape and so on, rather than the open chords.',
+          mistakes: ['Jumping up and down the neck for each chord. Fix: stay in one area.', 'Forgetting the root. Fix: say it as you play.', 'Trying all keys at once. Fix: master two keys first.'],
+          jazz: 'Comping in jazz is often just choosing the nearest small shape for the next chord.'
+        },
+        ex: [
+          { t: 'G in five places', d: 'Play each G shape for one bar.', play: st(GG.G) + ' ' + st(GG.E) + ' ' + st(GG.D) + ' ' + st(GG.C) + ' ' + st(GG.A), bpm: 50 },
+          { t: 'Cycle in reverse', d: 'Come back down through the shapes.', play: st(GG.A) + ' ' + st(GG.C) + ' ' + st(GG.D) + ' ' + st(GG.E) + ' ' + st(GG.G), bpm: 50 },
+          { t: 'G to C, close', d: 'G in the D shape, then C in the G shape.', play: st(GG.D) + ' ' + st(C.G) + ' ' + st(GG.D) + ' ' + st(C.G), bpm: 50 },
+          { t: 'Three chords in one area', d: 'G, C, then D, with little movement.', play: st(GG.E) + ' ' + st(C.A) + ' ' + st('6/5+5/5+4/7+3/7+2/7+1/5') + ' ' + st(GG.E), bpm: 50 }
+        ],
+        check: ['I can play G major in five shapes', 'I know the shapes follow the same order in every key', 'I can play a progression staying in one area'],
+        links: { theory: 'triads', ear: 'progressions' }
+      },
+      {
+        id: 'g5.3', title: 'Major scale positions', mins: 25,
+        goals: ['Play C major in three positions', 'Use three notes per string', 'Link two positions by a shared note'],
+        warm: 'Play C major in open position, up and down, in even eighths.',
+        why: 'A position keeps your hand in one place so you can play the whole scale without jumping. Three notes per string is smooth and fast, and it is the base for most lines.',
+        chunks: [
+          { t: 'Position at fret 1', d: 'Your first finger sits on the first fret. This version of C major begins on F on the low E string and uses three notes on each string, so it spans six strings.', eg: 'C major with first finger at fret 1.', play: run(P1) },
+          { t: 'Position at fret 5', d: 'Slide the hand up so your first finger is on the fifth fret. The same notes, in a new shape, from A on the low E string.', eg: 'C major with first finger at fret 5.', play: run(P5) },
+          { t: 'Position at fret 7', d: 'Move up again to the seventh fret. This one has a stretch for your fourth finger on the fourth string. The notes are still C major, now higher.', eg: 'C major with first finger at fret 7.', play: run(P7) },
+          { t: 'Linking positions', d: 'Neighbouring positions share notes. Play the fret 5 position up, then shift on a shared note into the fret 7 position. Shifting with the first finger lets you move without a break.', eg: 'Fret 5 position up, fret 7 position on the way back.', play: run(P5.slice(0, 9)) + ' ' + run(P7.slice(6).reverse()) }
+        ],
+        more: {
+          deeper: 'Seven positions cover the neck, one starting on each note of the scale. The three here are a start; the others fill the gaps. Learn them as neighbours, not as isolated shapes.',
+          works: 'All positions use the same notes of the scale, so any of them works over C major. The one you choose depends on where your hand is already.',
+          example: 'Play the first three notes of each string in the fret 5 position, then play a simple melody that goes up and down.',
+          mistakes: ['Memorising the shape and not the notes. Fix: say the note names in one position.', 'Using the same finger to shift every time. Fix: practise shifting on both first and third fingers.', 'Stopping between positions. Fix: shift on a shared note.'],
+          jazz: 'Jazz players use three-notes-per-string positions because they are even and fast under the fingers.'
+        },
+        ex: [
+          { t: 'Position 1, up and down', d: 'First finger at fret 1.', play: run(P1.concat(back(P1))), bpm: 60 },
+          { t: 'Position at 5, up and down', d: 'Even eighths.', play: run(P5.concat(back(P5))), bpm: 60 },
+          { t: 'Position at 7, up and down', d: 'Watch the stretch on the D string.', play: run(P7.concat(back(P7))), bpm: 60 },
+          { t: 'Groups of three', d: 'Play each string as three notes, then move to the next string.', play: '6/5:0.5 6/7:0.5 6/8:0.5 5/5:0.5 5/7:0.5 5/8:0.5 4/5:0.5 4/7:0.5 4/9:0.5 3/5:0.5 3/7:0.5 3/9:0.5', bpm: 60 }
+        ],
+        check: ['I can play C major in three positions', 'I can play three notes per string', 'I can shift from one position to the next'],
+        links: { theory: 'major-scale', ear: 'scales' }
+      },
+      {
+        id: 'g5.4', title: 'Pentatonic boxes and the blue note', mins: 25,
+        goals: ['Play three A minor pentatonic boxes', 'Link boxes along the neck', 'Add the blue note'],
+        warm: 'Play the fret 5 pentatonic box up and down in even eighths.',
+        why: 'The pentatonic scale has five boxes that cover the neck. Knowing three of them lets you solo in any area, and the blue note adds the classic bluesy bend.',
+        chunks: [
+          { t: 'Box 1', d: 'The one you know, at the fifth fret. It is the home box for A minor pentatonic because the root is on the low E string, under your first finger.', eg: 'A minor pentatonic, box 1.', play: run(B1) },
+          { t: 'Box 2', d: 'Slide up to the seventh fret. The shape is different, but the notes are the same five. It begins on C and ends on D.', eg: 'Box 2, around fret 7.', play: run(B2) },
+          { t: 'Box 3', d: 'Move up again to around the tenth fret. This one starts on D. Together the three boxes cover almost two octaves of the scale.', eg: 'Box 3, around fret 10.', play: run(B3) },
+          { t: 'The blue note', d: 'Add one note to the scale: the flat fifth. In A that is E flat, on the sixth fret of the A string. Passing through it gives the blues sound. Do not rest on it; slide through it.', eg: 'D, E flat, E in box 1.', play: '5/5:0.5 5/6:0.5 5/7:1 4/5:0.5 4/7:0.5 4/5:0.5 5/7:0.5 5/6:0.5 5/5:1' }
+        ],
+        more: {
+          deeper: 'The pentatonic scale is a major scale with two notes left out, or a natural minor scale with two notes left out. The same five notes are a major pentatonic in the relative major, so the boxes are shared.',
+          works: 'Each box has two notes on every string, and the boxes join end to end. The last two notes of one box are the first two of the next.',
+          example: 'Play a four-note phrase in box 1, then repeat it in box 2 and box 3. The idea sounds the same in a new register.',
+          mistakes: ['Staying in box 1 for ever. Fix: make yourself move once every few minutes.', 'Resting on the blue note. Fix: use it as a passing tone.', 'Playing the scale up and down only. Fix: use skips and repeated notes.'],
+          jazz: 'In jazz you will use pentatonic ideas as a way to outline chords, with chromatic notes between them.'
+        },
+        ex: [
+          { t: 'Box 1', d: 'Up and down.', play: run(B1.concat(back(B1))), bpm: 60 },
+          { t: 'Box 2', d: 'Up and down, fret 7.', play: run(B2.concat(back(B2))), bpm: 60 },
+          { t: 'Box 3', d: 'Up and down, fret 10.', play: run(B3.concat(back(B3))), bpm: 60 },
+          { t: 'Blue note walk', d: 'Pass through E flat and carry on.', play: '5/5:0.5 5/6:0.5 5/7:0.5 4/5:0.5 4/7:0.5 4/5:0.5 5/7:0.5 5/6:0.5 5/5:1', bpm: 60 }
+        ],
+        check: ['I can play three pentatonic boxes', 'I know the root of each box', 'I can play the blue note as a passing tone'],
+        links: { theory: 'pentatonic-blues', ear: 'scales' }
+      },
+      {
+        id: 'g5.5', title: 'Modes on the neck', mins: 25,
+        goals: ['Play D Dorian, G Mixolydian and F Lydian', 'Hear what is special about each mode', 'See they use the C major notes'],
+        warm: 'Play C major in the fret 5 position, up and down.',
+        why: 'A mode is a scale that uses the notes of a major scale but starts on a different note. Each has its own sound, and jazz uses them as the scales for chords.',
+        chunks: [
+          { t: 'Dorian', d: 'Start C major on its second note. D Dorian is D E F G A B C D. It sounds minor, with a brighter sixth than natural minor. Play it over a D minor chord.', eg: 'D Dorian on the A string.', play: run(DOR) },
+          { t: 'Mixolydian', d: 'Start on the fifth note. G Mixolydian is G A B C D E F G. It is a major scale with a flat seventh, so it sounds like a dominant chord. Play it over G7.', eg: 'G Mixolydian from the low E string.', play: run(MIX) },
+          { t: 'Lydian', d: 'Start on the fourth note. F Lydian is F G A B C D E F. It is major with a raised fourth, a bright dreamy sound. Play it over Fmaj7.', eg: 'F Lydian from the low E string.', play: run(LYD) },
+          { t: 'Same notes, different home', d: 'All three use the notes of C major. What changes is which note feels like home, which depends on the chord underneath. Listen for the colour each one gives.', eg: 'C major, then D Dorian, then G Mixolydian.', play: run(['5/3', '5/5', '4/2', '4/3']) + ' ' + run(DOR.slice(0, 4)) + ' ' + run(MIX.slice(0, 4)) }
+        ],
+        more: {
+          deeper: 'Modes are best learned by their sound and what chord they fit. Dorian fits minor seventh chords, Mixolydian fits dominant seventh chords and Lydian fits major seventh chords.',
+          works: 'A mode is made by changing the home note. The step pattern shifts around, which gives each mode its character: Dorian has a major sixth, Mixolydian a flat seventh, Lydian a sharp fourth.',
+          example: 'Play D Dorian over a D minor seventh chord, then switch to G Mixolydian over G7, then C major over Cmaj7. This is the sound of a ii V I.',
+          mistakes: ['Thinking of modes as new shapes. Fix: think of them as the same notes with a new home.', 'Practising without a chord. Fix: strum the chord first and play the scale over it.', 'Trying all seven modes at once. Fix: learn Dorian, Mixolydian and Lydian first.'],
+          jazz: 'Jazz teachers describe each chord quality by a mode. Dorian for m7, Mixolydian for 7 and Lydian for maj7 gets you through a lot of tunes.'
+        },
+        ex: [
+          { t: 'D Dorian, up and down', d: 'A string to G string.', play: run(DOR.concat(back(DOR))), bpm: 60 },
+          { t: 'G Mixolydian', d: 'From the low E string.', play: run(MIX.concat(back(MIX))), bpm: 60 },
+          { t: 'F Lydian', d: 'From the low E string; listen for the raised fourth, B.', play: run(LYD.concat(back(LYD))), bpm: 60 },
+          { t: 'Chord, then scale', d: 'A short Dm7 shape then D Dorian.', play: st('5/5+4/7+3/5+2/6', 2) + ' ' + run(DOR.slice(0, 5)), bpm: 60 }
+        ],
+        check: ['I can play Dorian, Mixolydian and Lydian', 'I know each one uses the notes of a major scale', 'I can say which chord each one fits'],
+        links: { theory: 'modes', ear: 'scales' }
+      }
+    ]
+  });
+})();
