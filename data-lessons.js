@@ -205,11 +205,17 @@ PP.STAGES = [
         id: '3.1', title: 'Sharps, flats and key signatures', mins: 35,
         goals: ['Play G, D and F major scales', 'Read a key signature', 'Know which notes are altered in each key'],
         warm: 'C major scale, then G position and F position five-finger patterns.',
-        learn: [
-          'Every major scale uses the same pattern W W H W W W H. Starting on a different note means some notes must be raised or lowered to keep the pattern. A key signature lists those changes once, at the start of the line.',
-          'G major has one sharp (F♯). D major has two (F♯ C♯). F major has one flat (B♭). Right-hand fingering for G and D is the same as C (1 2 3 1 2 3 4 5). F major uses 1 2 3 4 1 2 3 4.',
-          'Learn one new scale a week and always play it in two ways: hands separately, then together. Check yourself against the scale explorer below.'
+        why: 'Most music is not in C. Key signatures tell you which notes change for the whole piece, so you can read and play in any key without thinking note by note.',
+        chunks: [
+          { t: 'Same pattern, new start', d: 'Every major scale follows W W H W W W H. Start on another note and some notes must be raised or lowered to keep that pattern.', eg: 'From G, the seventh note must be F♯ so that F♯ to G is the closing half step.' },
+          { t: 'Key signatures', d: 'Instead of marking every changed note, a key signature lists the sharps or flats once, at the start of each line. They apply to every octave.', eg: 'G major: one sharp (F♯). D major: two (F♯, C♯). F major: one flat (B♭).' },
+          { t: 'Fingering', d: 'G and D major use the C major fingering in the right hand, 1 2 3 1 2 3 4 5. F major is different: 1 2 3 4 1 2 3 4, so the thumb crosses after B♭.', eg: 'In F, finger 4 plays B♭ and the thumb passes under to C.' },
+          { t: 'One key a week', d: 'Add one new scale a week. Play it hands separately, then together, and check yourself against the scale explorer below.', eg: 'Week 1: G. Week 2: D. Week 3: F.' }
         ],
+        more: {
+          deeper: 'Sharps always enter a key signature in the order F C G D A E B, and flats in the reverse order B E A D G C F. Lesson 4.1 shows why, using the circle of fifths.',
+          mistakes: ['Forgetting the sharp in the second octave. Fix: the key signature covers every F, not just the one on its line.', 'Using C fingering for F major and running out of fingers. Fix: thumb on F and C, finger 4 on B♭.']
+        },
         ex: [
           { t: 'G major', d: 'One sharp: F♯.', play: 'G3 A3 B3 C4 D4 E4 F#4 G4 F#4 E4 D4 C4 B3 A3 G3:2', bpm: 110 },
           { t: 'D major', d: 'Two sharps: F♯ and C♯.', play: 'D4 E4 F#4 G4 A4 B4 C#5 D5 C#5 B4 A4 G4 F#4 E4 D4:2', bpm: 110 },
@@ -223,11 +229,17 @@ PP.STAGES = [
         id: '3.2', title: 'Triads and inversions', mins: 30,
         goals: ['Build major and minor triads on any note', 'Play three positions of a triad', 'Hear the difference between major and minor'],
         warm: 'G, D and F major scales.',
-        learn: [
-          'A major triad is root, major third (4 half steps), perfect fifth (7). A minor triad lowers the third by a half step. That one note changes the colour.',
-          'Inversions put a different note on the bottom. C major: C E G (root position), E G C (first inversion), G C E (second inversion). Same chord, three voicings.',
-          'Practise moving through the three inversions smoothly in both hands, then across several keys.'
+        why: 'Triads are the basic chords of almost all Western music. Knowing how to build them and move between their inversions lets you play smoothly from chord to chord.',
+        chunks: [
+          { t: 'Major triad', d: 'Root, then a major third (4 half steps up), then a perfect fifth (7 half steps above the root).', eg: 'C major: C, E (4 half steps up), G (7 half steps up).' },
+          { t: 'Minor triad', d: 'Lower the third by one half step. The root and fifth stay the same, but the colour turns darker.', eg: 'C minor: C E♭ G. F minor: F A♭ C.' },
+          { t: 'Inversions', d: 'An inversion puts a different chord note at the bottom. The chord is the same; only the voicing changes.', eg: 'C major: C E G (root position), E G C (first inversion), G C E (second inversion).' },
+          { t: 'Move smoothly', d: 'Walk up through the three inversions in each hand, then try it in several keys. Keep the hand shape and let the fingers find the new notes.', eg: 'C E G, E G C, G C E, C E G, using fingers 1 3 5 or 1 2 5.' }
         ],
+        more: {
+          deeper: 'There are also diminished triads (minor third plus diminished fifth, such as B D F) and augmented triads (two major thirds, such as C E G♯). Both appear later in the course.',
+          mistakes: ['Counting half steps on white keys only. Fix: count every key, black and white, from the root.']
+        },
         ex: [
           { t: 'C major inversions', d: 'Root, first, second, then back to root an octave up.', play: 'C4+E4+G4:2 E4+G4+C5:2 G4+C5+E5:2 C5+E5+G5:2', bpm: 90 },
           { t: 'Major then minor', d: 'Only the third moves.', play: 'C4+E4+G4:2 C4+Eb4+G4:2 F4+A4+C5:2 F4+Ab4+C5:2', bpm: 90 }
@@ -240,11 +252,17 @@ PP.STAGES = [
         id: '3.3', title: 'Progressions that carry songs', mins: 35,
         goals: ['Play I–IV–V–I and I–V–vi–IV in C and G', 'Use Roman numerals to think in any key', 'Coordinate chords in the left hand with a melody on top'],
         warm: 'Triad inversions in C, F and G.',
-        learn: [
-          'Roman numerals name chords by their place in the scale. In C, I = C, IV = F, V = G and vi = Am. Because numerals work in any key, you can transpose a whole song by thinking in numbers.',
-          'Two progressions cover a remarkable amount of music: I–IV–V–I and I–V–vi–IV (C–G–Am–F). Learn both until you can play them in C, G, F and D without reading.',
-          'Try singing or playing a simple melody on the right while the left plays the chords.'
+        why: 'Most songs reuse a handful of chord patterns. Learning them by number means you learn each one once and can play it in any key.',
+        chunks: [
+          { t: 'Roman numerals', d: 'A Roman numeral names a chord by the scale degree it is built on. Upper case is major, lower case is minor.', eg: 'In C: I = C, IV = F, V = G and vi = Am.' },
+          { t: 'Two workhorse progressions', d: 'I–IV–V–I and I–V–vi–IV turn up in a huge range of pop and folk songs.', eg: 'I–V–vi–IV in C is C–G–Am–F; in G it is G–D–Em–C.' },
+          { t: 'Transpose by number', d: 'Think in numerals and moving a song to a new key just means finding the same degrees in that scale.', eg: 'I–IV–V in F is F–B♭–C. In D it is D–G–A.' },
+          { t: 'Melody over chords', d: 'Hold the chords in the left hand while the right hand plays or improvises a simple tune from the scale.', eg: 'Left hand C–G–Am–F, one per bar; right hand plays E D C D, one note per beat.' }
         ],
+        more: {
+          jazz: 'ii–V–I (Dm–G–C in C major) is the core of jazz harmony. Stage 5 starts there.',
+          mistakes: ['Jumping the whole hand between chords. Fix: use inversions so common notes stay put, as in the exercise below.']
+        },
         ex: [
           { t: 'I–V–vi–IV in C', d: 'Hold each chord for a bar, right hand on a close inversion.', play: 'C4+E4+G4:4 B3+D4+G4:4 C4+E4+A4:4 C4+F4+A4:4', bpm: 90 },
           { t: 'ii–V–I preview', d: 'This progression is the core of jazz. We return to it in Stage 5.', play: 'D4+F4+A4:4 B3+D4+G4:4 C4+E4+G4:4', bpm: 90 }
@@ -257,11 +275,16 @@ PP.STAGES = [
         id: '3.4', title: 'Rhythm: eighths, dots, ties and 3/4', mins: 30,
         goals: ['Count eighth notes with "and"', 'Play dotted rhythms and ties', 'Feel the difference between 4/4 and 3/4'],
         warm: 'Clap quarter notes with the metronome at 70.',
-        learn: [
-          'Eighth notes are two per beat. Count 1-and-2-and-3-and-4-and, tapping your foot on the numbers. A dot adds half the note’s value, so a dotted quarter lasts one and a half beats. A tie joins two notes into one longer sound.',
-          'In 3/4 time (waltz) there are three beats per bar and the first is strongest: oom-pah-pah, in the left hand.',
-          'Rhythm errors hide behind correct notes. Clap the rhythm on its own before you play it.'
+        why: 'Correct notes in the wrong rhythm do not sound like the music. Counting subdivisions keeps you steady and makes tricky rhythms easy to read.',
+        chunks: [
+          { t: 'Eighth notes', d: 'Eighth notes are two per beat. Count "1 and 2 and 3 and 4 and", with your foot tapping on the numbers.', eg: 'Four eighths and two quarters fill one bar of 4/4: 1 and 2 and 3 4.' },
+          { t: 'Dots and ties', d: 'A dot adds half the note’s value. A tie joins two notes of the same pitch into one longer sound; you play only the first.', eg: 'A dotted quarter lasts one and a half beats, often followed by an eighth to complete two beats.' },
+          { t: '3/4 time', d: 'Three beats per bar, with the first the strongest. In the left hand it sounds oom-pah-pah.', eg: 'Bass note on beat 1, a chord on beats 2 and 3.' },
+          { t: 'Clap first', d: 'Rhythm mistakes hide behind correct notes. Clap and count the rhythm before you play it.', eg: 'Clap the first exercise below while counting aloud, then play it.' }
         ],
+        more: {
+          mistakes: ['Rushing eighth notes. Fix: say "and" out loud; it fills the space and keeps each eighth even.', 'Playing a tied note twice. Fix: hold through the tie and count both values.']
+        },
         ex: [
           { t: 'Eighths and quarters', d: 'Count 1-and-2-and aloud.', play: 'C4:0.5 D4:0.5 E4:0.5 F4:0.5 G4 G4 A4:0.5 G4:0.5 F4:0.5 E4:0.5 C4:2', bpm: 90 },
           { t: 'Waltz accompaniment', d: 'Low note, then two chords. Strong-weak-weak.', play: 'C3 E3+G3 E3+G3 G2 D3+F3 D3+F3 C3 E3+G3 E3+G3', bpm: 130, meter: 3 }
@@ -274,11 +297,18 @@ PP.STAGES = [
         id: '3.5', title: 'Minor keys', mins: 30,
         goals: ['Play A minor in natural, harmonic and melodic forms', 'Know that each major key has a relative minor', 'Play a minor progression'],
         warm: 'C major scale and I–V–vi–IV.',
-        learn: [
-          'The relative minor starts on the sixth note of the major scale and shares its key signature. A minor is the relative of C major, so it has no sharps or flats.',
-          'Natural minor is the plain scale. Harmonic minor raises the seventh by a half step (G♯ in A minor) to make a stronger pull to the tonic. Melodic minor raises the sixth and seventh going up.',
-          'A minor progression: Am–Dm–E–Am. E major uses the raised G♯, which is the harmonic minor sound.'
+        why: 'Minor keys give music its darker colours. Each one shares notes with a major key, so you already know most of what you need.',
+        chunks: [
+          { t: 'Relative minor', d: 'The relative minor starts on the sixth note of a major scale and shares its key signature.', eg: 'A minor is the relative of C major: no sharps or flats.' },
+          { t: 'Natural minor', d: 'The plain form, using only the notes of the key signature.', eg: 'A B C D E F G A.' },
+          { t: 'Harmonic minor', d: 'Raise the seventh by a half step. That gives a leading note with a strong pull up to the tonic, and turns the V chord major.', eg: 'A minor with G♯: A B C D E F G♯ A.' },
+          { t: 'Melodic minor', d: 'Raise both the sixth and seventh going up. In classical practice it returns to natural minor coming down.', eg: 'Going up: A B C D E F♯ G♯ A. Coming down: A G F E D C B A.' }
         ],
+        more: {
+          example: 'A minor progression: Am–Dm–E–Am. The E chord uses G♯ from harmonic minor, which makes the return to Am sound final.',
+          jazz: 'Jazz players usually use the raised (ascending) form of melodic minor in both directions and treat it as a scale in its own right. Stage 7 uses its modes.',
+          mistakes: ['Playing G instead of G♯ in the E chord. Fix: the V chord in minor almost always takes the raised seventh.']
+        },
         ex: [
           { t: 'Natural minor', d: 'A B C D E F G A.', play: 'A3 B3 C4 D4 E4 F4 G4 A4', bpm: 120 },
           { t: 'Harmonic minor', d: 'The G♯ leaves a gap of a step and a half.', play: 'A3 B3 C4 D4 E4 F4 G#4 A4', bpm: 120 },
