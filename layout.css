@@ -35,7 +35,7 @@ body.picking .tabbar, body.picking .appbar { display: none; }
   .rail { display: flex; align-items: center; padding: max(14px, env(safe-area-inset-top)) 6px 14px max(6px, env(safe-area-inset-left)); }
   .rail .brand-name, .rail-foot { display: none; }
   .rail .navrail { width: 100%; gap: 4px; }
-  .rail .navrail a { flex-direction: column; justify-content: center; gap: 4px; padding: 8px 2px; min-height: 56px; font-size: 11px; text-align: center; line-height: 1.15; }
+  .rail .navrail a { flex-direction: column; justify-content: center; gap: 4px; padding: 8px 2px; min-height: 56px; font-size: var(--fs-nav); font-weight: 500; text-align: center; line-height: 1.15; }
   .tabbar { display: none; }
   main { padding: 28px clamp(20px, 4vw, 40px) 48px; }
   body.picking .app { grid-template-columns: minmax(0, 1fr); }
@@ -46,8 +46,8 @@ body.picking .tabbar, body.picking .appbar { display: none; }
   .rail { align-items: stretch; padding: max(20px, env(safe-area-inset-top)) 12px 20px max(12px, env(safe-area-inset-left)); }
   .rail .brand { padding: 0 6px; }
   .rail .brand-name { display: block; font-size: 17px; }
-  .rail .rail-foot { display: block; margin-top: auto; padding: 0 6px; font-size: 12px; color: var(--text-muted); }
-  .rail .navrail a { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 0 12px; min-height: var(--tap); font-size: 14px; text-align: left; }
+  .rail .rail-foot { display: block; margin-top: auto; padding: 0 6px; font-size: var(--fs-caption); color: var(--text-muted); }
+  .rail .navrail a { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 0 12px; min-height: var(--tap); font-size: var(--fs-label); font-weight: 500; text-align: left; }
   .rail .navrail a .ic { width: 20px; height: 20px; }
   main { padding: 32px 48px 56px; }
 }

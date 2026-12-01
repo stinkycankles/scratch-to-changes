@@ -45,7 +45,7 @@ test('fonts are self-hosted: no Google Fonts requests, every @font-face file exi
   const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
   assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(html + css));
   const urls = [...css.matchAll(/url\((fonts\/[^)]+)\)/g)].map((m) => m[1]);
-  assert.equal(urls.length, 4);
+  assert.equal(urls.length, 3); // Inter variable + Plex Mono 400 and 500
   for (const u of urls) assert.ok(fs.existsSync(path.join(root, u)) && files.includes(u), u);
 });
 

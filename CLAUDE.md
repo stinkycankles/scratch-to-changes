@@ -29,7 +29,7 @@ Audio needs a user click before it plays (browser rule).
 - Check the UI in headless Chrome over CDP (the in-app browser refuses localhost): every route at 390x844, 820x1180, 1180x820 and 1440x900, light and dark, no JS errors, no sideways scroll, 44px tap targets. Screenshots go in `ui-check/`.
 
 ## Rules (Phase 0 onward)
-- `ui-reference/` is the visual target: its tokens, type scale, 44px touch targets, one primary button per screen, light and dark.
+- `ui-reference/` is the visual target: its tokens, type scale (Inter; weights 400, 500, 600 and 700 as defined in the type tokens), 44px touch targets, one primary button per screen, light and dark.
 - Never leave the app broken: every commit loads with no JS errors.
 - Never break saved progress: any store change needs a migration with defaults.
 - No tests, quizzes or gating anywhere. Nothing is locked.
