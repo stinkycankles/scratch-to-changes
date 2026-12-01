@@ -820,3 +820,131 @@ PP.GSTAGES.push(
     ]
   });
 })();
+
+/* Stage 7: drop 2 and drop 3 voicings, ii-V-I, comping. */
+(function () {
+  const st = (c, b) => c + '!st:' + (b || 4);
+  const run = (arr, b) => arr.map((x) => x + ':' + (b || 0.5)).join(' ');
+  // Drop 2 on strings 4-3-2-1 (Cmaj7)
+  const D2 = { root: '4/10+3/12+2/12+1/12', i1: '4/2+3/4+2/1+1/3', i2: '4/5+3/5+2/5+1/7', i3: '4/9+3/9+2/8+1/8' };
+  // ii V I on strings 5-4-3-2, voice-led (C)
+  const C = { ii: '5/3+4/3+3/2+2/3', V: '5/2+4/3+3/0+2/3', I: '5/2+4/2+3/0+2/1' };
+  // same shapes two frets up (key of D)
+  const Dk = { ii: '5/5+4/5+3/4+2/5', V: '5/4+4/5+3/2+2/5', I: '5/4+4/4+3/2+2/3' };
+  // Drop 3 on strings 6-4-3-2
+  const D3 = { Cmaj7: '6/8+4/9+3/9+2/8', Dm7: '6/10+4/10+3/10+2/10', G7: '6/3+4/3+3/4+2/3' };
+  const parts = (s) => s.split('+');
+
+  PP.GSTAGES.push({
+    id: 7, title: 'Drop 2, Drop 3, ii-V-I and Comping', weeks: 'Weeks 25–30', level: 'Advanced',
+    blurb: 'Four-note chords that sit well under a melody, how they connect, and how to play them in a rhythm that supports a band.',
+    lessons: [
+      {
+        id: 'g7.1', title: 'Drop 2 voicings', mins: 30,
+        goals: ['Explain what drop 2 means', 'Play Cmaj7 in four inversions on strings 4-3-2-1', 'Find the root in each shape'],
+        warm: 'Play your Cmaj7, Dm7 and G7 open shapes from the seventh-chord lesson.',
+        why: 'Drop 2 voicings squeeze a seventh chord onto four adjacent strings. They are compact, they sound clear and they are the standard jazz guitar chord.',
+        chunks: [
+          { t: 'What drop 2 means', d: 'Start with a seventh chord stacked close together, such as C E G B. Take the second note from the top, G, and move it down an octave. You get G C E B. The same four notes, spread over a wider range.', eg: 'Cmaj7, with G in the bass.', play: st(D2.i2) },
+          { t: 'Root in the bass', d: 'Played with the root lowest the notes read C, G, B, E. On strings 4-3-2-1 this is high on the neck, with every note at fret 12 except the root at fret 10.', eg: 'Cmaj7, root in the bass.', play: st(D2.root) },
+          { t: 'First inversion', d: 'The third is lowest: E, B, C, G. It sits near the nut, around frets 1 to 4.', eg: 'Cmaj7, third in the bass.', play: st(D2.i1) },
+          { t: 'Third inversion', d: 'The seventh is lowest: B, E, G, C. It lies near fret 8 and 9. Together with the others this gives four places to play the chord.', eg: 'Cmaj7, seventh in the bass.', play: st(D2.i3) },
+          { t: 'All four', d: 'Play them from low to high, as one chord climbing the neck: first inversion, second, third, and then root position.', eg: 'The four inversions in order.', play: st(D2.i1, 2) + ' ' + st(D2.i2, 2) + ' ' + st(D2.i3, 2) + ' ' + st(D2.root, 2) }
+        ],
+        more: {
+          deeper: 'Each inversion has a different note on top. The top note carries the melody of the chord, so choose the inversion by the note you want the listener to follow.',
+          works: 'Moving the second voice down an octave opens the gap between the middle notes. That avoids the crowded sound of close seventh chords.',
+          example: 'Play Cmaj7 first inversion, then Fmaj7 in the nearest inversion on the same four strings. Two or three notes stay in place.',
+          mistakes: ['Strumming across the string set. Fix: use fingers or mute the strings outside it.', 'Learning the shape without the root. Fix: say the root before you play.', 'Using only one inversion. Fix: practise all four on one chord.'],
+          jazz: 'Most jazz guitarists play drop 2 chords on strings 5-4-3-2 and 4-3-2-1 for nearly everything.'
+        },
+        ex: [
+          { t: 'Four inversions', d: 'One bar each, lowest to highest.', play: st(D2.i1) + ' ' + st(D2.i2) + ' ' + st(D2.i3) + ' ' + st(D2.root), bpm: 50 },
+          { t: 'Arpeggiate each', d: 'Bottom to top, one note at a time.', play: run(parts(D2.i1), 1) + ' ' + run(parts(D2.i2), 1) + ' ' + run(parts(D2.i3), 1), bpm: 60 },
+          { t: 'Up and back', d: 'Climb and come down.', play: st(D2.i1, 2) + ' ' + st(D2.i2, 2) + ' ' + st(D2.i3, 2) + ' ' + st(D2.i2, 2) + ' ' + st(D2.i1, 4), bpm: 50 }
+        ],
+        check: ['I can explain drop 2', 'I can play a seventh chord in four inversions', 'I know the root of each'],
+        links: { theory: 'voicings', ear: 'sevenths' }
+      },
+      {
+        id: 'g7.2', title: 'Drop 3 voicings', mins: 25,
+        goals: ['Explain what drop 3 means', 'Play Cmaj7, Dm7 and G7 with a root on the sixth string', 'Hear the bass line they create'],
+        warm: 'Play the four Cmaj7 drop 2 inversions.',
+        why: 'Drop 3 chords put the root on a low string and skip one string, which gives a fuller sound and a clear bass line. They suit solo guitar and playing without a bass player.',
+        chunks: [
+          { t: 'What drop 3 means', d: 'Take the third note from the top of a close seventh chord and drop it an octave. For C E G B that note is E, giving E C G B. Rearranged with the root lowest, the notes read C, B, E, G.', eg: 'Cmaj7 with the root on the sixth string.', play: st(D3.Cmaj7) },
+          { t: 'Skipping a string', d: 'The shape uses strings 6, 4, 3 and 2. The fifth string is left out. Mute it with the side of the fretting finger that plays the sixth string.', eg: 'Dm7: all fingers on fret 10.', play: st(D3.Dm7) },
+          { t: 'Dominant seventh', d: 'G7 reads G, F, B, D. The seventh F and the third B are the notes that make it dominant, and they sit next to each other.', eg: 'G7 near the nut.', play: st(D3.G7) },
+          { t: 'ii V I bass line', d: 'Play Dm7, G7 and Cmaj7 in turn. The bass walks D, G, C, the roots of the chords, and the top voices move only a little.', eg: 'Dm7, G7, Cmaj7.', play: st(D3.Dm7, 2) + ' ' + st(D3.G7, 2) + ' ' + st(D3.Cmaj7, 4) }
+        ],
+        more: {
+          deeper: 'Drop 3 chords have a larger gap between the bass and the next note than drop 2. This is why they ring like a piano chord with the left hand low.',
+          works: 'The low root anchors the chord, and the upper three notes form a drop 2 style cluster. Together they cover the full range of the instrument.',
+          example: 'Play a bass note on the sixth string, then a drop 3 chord above it, and listen for the two layers.',
+          mistakes: ['Hitting the muted fifth string. Fix: lightly touch it with the fretting finger.', 'Playing it too loudly. Fix: pluck, do not strum.', 'Reaching for fret 10 shapes too early. Fix: start with the G7 shape near the nut.'],
+          jazz: 'Used for ballads and solo guitar when there is no bass player.'
+        },
+        ex: [
+          { t: 'Three shapes', d: 'One bar each.', play: st(D3.Dm7) + ' ' + st(D3.G7) + ' ' + st(D3.Cmaj7), bpm: 50 },
+          { t: 'Arpeggiate', d: 'Bottom to top, one note at a time.', play: run(parts(D3.Cmaj7), 1) + ' ' + run(parts(D3.Dm7), 1) + ' ' + run(parts(D3.G7), 1), bpm: 60 },
+          { t: 'Bass then chord', d: 'Play the bass note, then the chord.', play: '6/8:1 ' + st(D3.Cmaj7, 3) + ' 6/10:1 ' + st(D3.Dm7, 3), bpm: 50 }
+        ],
+        check: ['I can explain drop 3', 'I can play three chords with a sixth-string root', 'I hear the bass line'],
+        links: { theory: 'voicings', ear: 'sevenths' }
+      },
+      {
+        id: 'g7.3', title: 'ii-V-I on the guitar', mins: 30,
+        goals: ['Play Dm7, G7 and Cmaj7 with the smallest possible moves', 'Name the guide tones', 'Move the pattern to the key of D'],
+        warm: 'Play the three drop 3 chords from the last lesson.',
+        why: 'The ii V I is the most common sequence in jazz. If you can play it smoothly in one place on the neck, you can move it into every key.',
+        chunks: [
+          { t: 'Three chords, one place', d: 'Use strings 5-4-3-2. Dm7 is C F A D, G7 is B F G D and Cmaj7 is B E G C. All three sit between frets 0 and 3.', eg: 'Dm7, G7, Cmaj7 on strings 5-4-3-2.', play: st(C.ii, 2) + ' ' + st(C.V, 2) + ' ' + st(C.I, 4) },
+          { t: 'Smallest possible moves', d: 'From Dm7 to G7 the C falls to B and the A falls to G. The F and D do not move. From G7 to Cmaj7 the F falls to E and the D falls to C. Only two notes move each time.', eg: 'Watch the top and bottom notes.', play: st(C.ii, 2) + ' ' + st(C.V, 2) + ' ' + st(C.I, 2) + ' ' + st(C.V, 2) },
+          { t: 'Guide tones', d: 'The third and seventh of each chord define it. In Dm7 they are F and C, in G7 B and F, in Cmaj7 E and B. The seventh of one chord falls to the third of the next: C to B, then F to E.', eg: 'Play only the guide tones.', play: '4/3:1 5/3:1 4/3:1 5/2:1 4/2:1 5/2:1' },
+          { t: 'Another key', d: 'Slide every shape up two frets. Now you are playing Em7, A7 and Dmaj7, a ii V I in D. The shapes stay the same and only the position changes.', eg: 'ii V I in D.', play: st(Dk.ii, 2) + ' ' + st(Dk.V, 2) + ' ' + st(Dk.I, 4) }
+        ],
+        more: {
+          deeper: 'The voice-leading rule is that each note moves by the smallest step to reach the next chord. When a note can stay, it stays.',
+          works: 'Common tones hold the harmony together and the stepwise moves make the change sound inevitable.',
+          example: 'Play the ii V I while humming the top note. It moves D, D, C.',
+          mistakes: ['Jumping to a new place on the neck for each chord. Fix: look for the nearest shape.', 'Ignoring which note is the root. Fix: name each chord as you play it.', 'Playing all chords at the same volume. Fix: let the Cmaj7 be softer, as it is the point of rest.'],
+          jazz: 'Most standards are chains of ii V I progressions in different keys.'
+        },
+        ex: [
+          { t: 'ii V I in C', d: 'Two beats, two beats, then a full bar.', play: st(C.ii, 2) + ' ' + st(C.V, 2) + ' ' + st(C.I, 4), bpm: 50 },
+          { t: 'ii V I in D', d: 'The same shapes two frets up.', play: st(Dk.ii, 2) + ' ' + st(Dk.V, 2) + ' ' + st(Dk.I, 4), bpm: 50 },
+          { t: 'Both keys', d: 'C then D, back to back.', play: st(C.ii, 2) + ' ' + st(C.V, 2) + ' ' + st(C.I, 4) + ' ' + st(Dk.ii, 2) + ' ' + st(Dk.V, 2) + ' ' + st(Dk.I, 4), bpm: 50 },
+          { t: 'Arpeggiate the line', d: 'Each chord bottom to top.', play: run(parts(C.ii), 1) + ' ' + run(parts(C.V), 1) + ' ' + run(parts(C.I), 1), bpm: 60 }
+        ],
+        check: ['I can play a ii V I with small moves', 'I can name the guide tones', 'I can move it to another key'],
+        links: { theory: 'ii-v-i', ear: 'progressions' }
+      },
+      {
+        id: 'g7.4', title: 'Comping rhythms', mins: 25,
+        goals: ['Play the Charleston rhythm', 'Anticipate the next chord by an eighth note', 'Comp a ii V I over four bars'],
+        warm: 'Play the ii V I in C, one chord per bar.',
+        why: 'Comping is how a guitar supports a band. A short, offbeat chord leaves space for the soloist and the bass, and makes the groove swing.',
+        chunks: [
+          { t: 'Charleston', d: 'Play on beat 1 for a beat and a half, then again on the and of 2, then rest for two beats. It is the classic jazz comping rhythm.', eg: 'G7 in the Charleston rhythm.', play: st(C.V, 1.5) + ' ' + st(C.V, 0.5) + ' _:2' },
+          { t: 'Keep it short', d: 'Lift the fretting fingers a little after each hit so the chord stops and the rest is silent. Space is part of the rhythm.', eg: 'Dm7, with a rest.', play: st(C.ii, 1.5) + ' ' + st(C.ii, 0.5) + ' _:2' },
+          { t: 'Anticipation', d: 'Play the next chord an eighth note early, on the and of 4. It pushes the music forward.', eg: 'Dm7, then G7 on the and of 4.', play: st(C.ii, 1.5) + ' _:2 ' + st(C.ii, 0.5) + ' ' + st(C.V, 0.5) + ' _:3.5' },
+          { t: 'Four bars', d: 'Comp Dm7, G7, Cmaj7 and a bar of rest. Use the Charleston in each bar and vary it, such as a chord on beat 2 instead.', eg: 'ii V I with Charleston.', play: st(C.ii, 1.5) + ' ' + st(C.ii, 0.5) + ' _:2 ' + st(C.V, 1.5) + ' ' + st(C.V, 0.5) + ' _:2 ' + st(C.I, 1.5) + ' ' + st(C.I, 0.5) + ' _:2' }
+        ],
+        more: {
+          deeper: 'The rhythm matters as much as the notes. Many players use only two or three rhythms and change them subtly, so the effect is a conversation with the soloist.',
+          works: 'A short chord on an offbeat leaves the downbeat to the bass and the drums. Together they give the band a layered pulse.',
+          example: 'Play the Charleston on a G7 for four bars and move one hit later each time.',
+          mistakes: ['Letting chords ring. Fix: release the pressure quickly.', 'Playing every beat. Fix: count the rests aloud.', 'Rushing. Fix: use a metronome on beats 2 and 4.'],
+          jazz: 'Freddie Green played one chord on every beat; most others mix Charleston, anticipation and rests.'
+        },
+        ex: [
+          { t: 'Charleston on G7', d: 'Two bars.', play: st(C.V, 1.5) + ' ' + st(C.V, 0.5) + ' _:2 ' + st(C.V, 1.5) + ' ' + st(C.V, 0.5) + ' _:2', bpm: 70 },
+          { t: 'Comp the ii V I', d: 'One bar each.', play: st(C.ii, 1.5) + ' ' + st(C.ii, 0.5) + ' _:2 ' + st(C.V, 1.5) + ' ' + st(C.V, 0.5) + ' _:2 ' + st(C.I, 1.5) + ' ' + st(C.I, 0.5) + ' _:2', bpm: 70 },
+          { t: 'Anticipated change', d: 'Land on G7 an eighth early.', play: st(C.ii, 1.5) + ' _:2 ' + st(C.ii, 0.5) + ' ' + st(C.V, 0.5) + ' _:3.5', bpm: 70 }
+        ],
+        check: ['I can play the Charleston', 'I can anticipate a change', 'I can leave space'],
+        links: { theory: 'comping', ear: 'progressions' }
+      }
+    ]
+  });
+})();
