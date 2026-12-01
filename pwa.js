@@ -75,13 +75,16 @@
   // Ask once there is something worth keeping: a completed lesson or a logged practice.
   const st = navigator.storage;
   if (st && st.persisted) st.persisted().then(function (p) { api.persisted = p; }).catch(function () {});
-  function worthKeeping(s) {
+  function worthKeeping(root) {
+    return Object.keys(root.inst).some(function (i) { return worthKeepingNs(root.inst[i]); });
+  }
+  function worthKeepingNs(s) {
     return Object.keys(s.done).some(function (k) { return s.done[k]; }) ||
       Object.keys(s.log).some(function (k) { return s.log[k] > 0; });
   }
   let asked = false;
   PP.store.onSave(function () {
-    if (asked || api.persisted || !st || !st.persist || !worthKeeping(PP.store.s)) return;
+    if (asked || api.persisted || !st || !st.persist || !worthKeeping(PP.store.root)) return;
     asked = true;
     st.persist().then(function (p) { api.persisted = p; }).catch(function () {});
   });

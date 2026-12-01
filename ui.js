@@ -45,34 +45,37 @@ window.PP = window.PP || {};
   // ---------- storage ----------
   const store = (function () {
     const KEY = 'scratchToChanges.v1';
-    let s = {};
+    const shape = PP.shape;
+    let root = shape.toRoot({});
     const listeners = [];
-    function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
-    // Old or damaged saves load with defaults: every section must be a plain object.
-    function normalize() {
-      ['done', 'checks', 'notes', 'ear', 'log', 'pref', 'drills', 'reading'].forEach(function (k) { if (!isObj(s[k])) s[k] = {}; });
-      if (!isObj(s.tune)) s.tune = null;
-    }
+    // Old or damaged saves load with defaults (shape.toRoot), and version 1 saves move under inst.piano.
+    function current() { const i = root.pref.instrument; return shape.INSTRUMENTS.indexOf(i) >= 0 ? i : 'piano'; }
+    // PP.store.s is a stable view: sections read and write the current instrument's namespace,
+    // pref reads and writes the shared root. Views holding PP.store.s keep working after replace().
+    const view = {};
+    shape.SECTIONS.concat('tune').forEach(function (k) {
+      Object.defineProperty(view, k, { enumerable: true,
+        get: function () { return root.inst[current()][k]; },
+        set: function (v) { root.inst[current()][k] = v; } });
+    });
+    Object.defineProperty(view, 'pref', { enumerable: true, get: function () { return root.pref; }, set: function (v) { root.pref = shape.isObj(v) ? v : {}; } });
     function load() {
-      try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
-      if (!isObj(s)) s = {};
-      normalize();
+      let d = null;
+      try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) { d = null; }
+      root = shape.toRoot(d);
     }
-    function write() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+    function write() { try { localStorage.setItem(KEY, JSON.stringify(root)); } catch (e) {} }
     function save() { write(); listeners.forEach(function (f) { try { f(); } catch (e) {} }); }
-    // Swap in new data (from sync) without telling save listeners. Mutates in place so views
-    // holding a reference to PP.store.s keep writing to the live object.
-    function replace(obj) {
-      Object.keys(s).forEach(function (k) { delete s[k]; });
-      const copy = JSON.parse(JSON.stringify(obj || {}));
-      if (isObj(copy)) Object.assign(s, copy);
-      normalize(); write();
-    }
+    // Swap in new data (from sync or backup) without telling save listeners. Accepts v1 or v2 shapes.
+    function replace(obj) { root = shape.toRoot(JSON.parse(JSON.stringify(obj || {}))); write(); }
     load();
+    write();
     return {
-      get s() { return s; }, save: save, replace: replace,
+      get s() { return view; }, get root() { return root; },
+      inst: function (name) { return root.inst[name] || null; },
+      current: current, save: save, replace: replace,
       onSave: function (f) { listeners.push(f); },
-      reset: function () { Object.keys(s).forEach(function (k) { delete s[k]; }); normalize(); save(); }
+      reset: function () { root = shape.toRoot({}); save(); }
     };
   })();
 

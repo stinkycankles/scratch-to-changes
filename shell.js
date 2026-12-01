@@ -76,17 +76,18 @@ window.PP = window.PP || {};
       });
     el.appendChild(rows);
   }
-  // Placeholder picker; Step 4 adds "Last used" and the full instrument split.
+  // Home: choose an instrument. Each card goes to #piano or #guitar, which sets it and opens Today.
   function pickView(el) {
     const wrap = h('div', { class: 'picker' });
     wrap.appendChild(h('h1', { class: 't-title', text: 'What are you playing today?' }));
     const cards = h('div', { class: 'picker-cards' });
-    [['guitar', 'pick', 'Fretboard, scales, jazz chords'], ['piano', 'piano', 'Keys, reading, voicings, comping']].forEach(function (c) {
+    [['guitar', 'pick', 'Chords, fretboard and jazz comping.'], ['piano', 'piano', 'Reading, technique, voicings and jazz.']].forEach(function (c) {
       const a = h('a', { class: 'card link picker-card', href: '#' + c[0] });
       a.innerHTML = PP.icon(c[1], 28) + '<span class="t-card">' + INSTR[c[0]] + '</span><span class="caption">' + c[2] + '</span>';
       cards.appendChild(a);
     });
-    wrap.append(cards, h('p', { class: 'caption', text: 'Each instrument keeps its own progress.' }));
+    const last = INSTR[PP.store.s.pref.lastInstrument];
+    wrap.append(cards, h('p', { class: 'caption', text: (last ? 'Last used: ' + last + '. ' : '') + 'Each instrument keeps its own progress.' }));
     el.appendChild(wrap);
   }
   // Returns true when the shell handled the route.
@@ -94,6 +95,8 @@ window.PP = window.PP || {};
     if (v === 'piano' || v === 'guitar') { setInstrument(v); build(); location.replace('#home'); return true; }
     if (v === 'more') { moreView(el); return true; }
     if (v === 'pick') { pickView(el); return true; }
+    const soon = PP.soon && PP.soon.page(instrument(), v);
+    if (soon) { PP.soon.view(el, soon); return true; }
     return false;
   }
   PP.shell = { build: build, mark: mark, route: route, instrument: instrument, setInstrument: setInstrument, INSTR: INSTR };

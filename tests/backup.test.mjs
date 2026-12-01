@@ -23,8 +23,10 @@ test('make then read round-trips the data', () => {
   const r = B.read(JSON.stringify(file));
   assert.equal(r.ok, true);
   assert.equal(r.exportedAt, '2026-12-01T10:00:00.000Z');
-  assert.deepEqual(r.data.done, state.done);
-  assert.deepEqual(r.data.drills, state.drills);
+  assert.deepEqual(r.data.inst.piano.done, state.done);
+  assert.deepEqual(r.data.inst.piano.drills, state.drills);
+  assert.deepEqual(r.data.inst.guitar.done, {});
+  assert.equal(r.data.pref.theme, 'dark');
 });
 
 test('read rejects bad files with a message', () => {
@@ -43,24 +45,39 @@ test('a raw store copy is read as format 0', () => {
   const r = B.read(JSON.stringify(state));
   assert.equal(r.ok, true);
   assert.equal(r.format, 0);
-  assert.deepEqual(r.data.log, state.log);
+  assert.deepEqual(r.data.inst.piano.log, state.log);
 });
 
 test('clean drops unknown keys and wrong types', () => {
   const c = B.clean({ done: { a: true, b: 'yes' }, log: { d: -1, e: 5, f: 'x' }, tune: { bars: 'no' }, evil: 1 });
-  assert.deepEqual(c.done, { a: true });
-  assert.deepEqual(c.log, { e: 5 });
-  assert.equal(c.tune, null);
+  assert.deepEqual(c.inst.piano.done, { a: true });
+  assert.deepEqual(c.inst.piano.log, { e: 5 });
+  assert.equal(c.inst.piano.tune, null);
   assert.equal('evil' in c, false);
+  assert.equal('evil' in c.inst.piano, false);
 });
 
 test('mergeInto never removes local progress and labels notes', () => {
   const local = { done: { '1.2': true }, notes: { '1.1': 'mine' }, log: { '2026-11-30': 20 }, pref: { theme: 'light' } };
   const m = B.mergeInto(local, state);
-  assert.deepEqual(m.done, { '1.1': true, '1.2': true });
-  assert.equal(m.log['2026-11-30'], 20);
+  assert.deepEqual(m.inst.piano.done, { '1.1': true, '1.2': true });
+  assert.equal(m.inst.piano.log['2026-11-30'], 20);
   assert.equal(m.pref.theme, 'light');
-  assert.match(m.notes['1.1'], /mine\n\n\[From backup\]\nslow hands/);
+  assert.match(m.inst.piano.notes['1.1'], /mine\n\n\[From backup\]\nslow hands/);
+});
+
+test('a format 1 backup file migrates into the piano namespace', () => {
+  const r = B.read(JSON.stringify({ app: 'scratch-to-changes', format: 1, exportedAt: 'x', data: state }));
+  assert.equal(r.ok, true);
+  assert.equal(r.format, 1);
+  assert.deepEqual(r.data.inst.piano.notes, state.notes);
+  assert.deepEqual(r.data.inst.piano.reading, { treble: { n: 2 } });
+  assert.deepEqual(r.data.inst.guitar.log, {});
+});
+
+test('summary adds up both instruments', () => {
+  const s = B.summary({ v: 2, pref: {}, inst: { piano: { done: { a: true } }, guitar: { done: { b: true }, log: { d: 5 } } } });
+  assert.equal(s.lessons, 2); assert.equal(s.minutes, 5);
 });
 
 test('summary and describe', () => {

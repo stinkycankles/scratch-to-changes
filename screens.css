@@ -104,3 +104,9 @@ input[type="checkbox"], input[type="radio"], input[type="range"], .check input {
 .stats { color: var(--text-secondary); font-size: var(--fs-caption); }
 .tabs a, .tabs button { color: var(--text-secondary); text-decoration: none; }
 .tabs [aria-selected="true"], .tabs .on { color: var(--text-primary); }
+
+/* ---- Coming soon (Step 4) ---- */
+.soon { max-width: 640px; padding: var(--s5); }
+.soon > svg { color: var(--text-secondary); margin-bottom: var(--s3); }
+.soon .t-title { margin: 2px 0 var(--s2); }
+.soon .controls { margin-top: var(--s4); }

@@ -63,7 +63,7 @@
   }
   // Takes from before step 6 have no title, note, bpm or band flag: read them with defaults (no DB upgrade).
   function withDefaults(t) {
-    return Object.assign({}, t, { title: t.title || '', note: t.note || '', bpm: t.bpm || 0, band: !!t.band });
+    return Object.assign({}, t, { title: t.title || '', note: t.note || '', bpm: t.bpm || 0, band: !!t.band, instrument: t.instrument || 'piano' });
   }
   // Number takes within each source (lesson or drill), oldest first.
   function numberBySource(takes) {
@@ -116,11 +116,13 @@
   }
   const list = function (lessonId) {
     return run('readonly', function (s) { return s.index('lessonId').getAll(lessonId); })
-      .then(function (ts) { return numberTakes(ts.map(withDefaults)); });
+      .then(function (ts) { return numberTakes(mine(ts.map(withDefaults))); });
   };
+  // Takes belong to the instrument they were recorded on; takes from before Phase 0 are piano.
+  function mine(ts) { const i = PP.shell ? PP.shell.instrument() : 'piano'; return ts.filter(function (t) { return t.instrument === i; }); }
   const all = function () {
     return run('readonly', function (s) { return s.getAll(); })
-      .then(function (ts) { return numberBySource(ts.map(withDefaults)); });
+      .then(function (ts) { return numberBySource(mine(ts.map(withDefaults))); });
   };
   const add = function (take) { return run('readwrite', function (s) { return s.add(take); }); };
   const remove = function (id) { return run('readwrite', function (s) { return s.delete(id); }); };
@@ -351,7 +353,7 @@
       return r.stop().then(function (take) {
         if (!take) { if (alive) say('Nothing was recorded.'); return; }
         const bpm = opts.bpm ? Math.round(Number(opts.bpm()) || 0) : 0;
-        return add({ lessonId: lessonId, created: Date.now(), duration: take.duration, mime: take.mime, blob: take.blob, bpm: bpm, band: band, title: '', note: '' })
+        return add({ lessonId: lessonId, created: Date.now(), duration: take.duration, mime: take.mime, blob: take.blob, bpm: bpm, band: band, title: '', note: '', instrument: PP.shell ? PP.shell.instrument() : 'piano' })
           .then(function () { if (alive) { say(''); refresh(); } }, function () { if (alive) say('Could not save the take (the browser storage may be full).'); });
       });
     }

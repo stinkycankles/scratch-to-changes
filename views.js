@@ -58,10 +58,14 @@ window.PP = window.PP || {};
     const all = PP.allLessons();
     const doneN = all.filter(function (l) { return S().done[l.id]; }).length;
     el.appendChild(h('h1', { class: 't-title', text: 'Today' }));
+    const guitar = PP.shell && PP.shell.instrument() === 'guitar';
 
     const t = nl ? lessonTimes(nl) : null;
     const nextCard = h('section', { class: 'card today-next' },
-      nl ? [h('p', { class: 'card-cap', text: doneN ? 'Next lesson' : 'First lesson' }),
+      guitar ? [h('p', { class: 'card-cap', text: 'Guitar course' }), h('h2', { class: 't-card', text: 'Coming soon' }),
+        h('p', { class: 'caption', text: 'The guitar course is on its way. Theory and Ear training already work for guitar.' }),
+        h('a', { class: 'btn primary big', href: '#theory', text: 'Open Theory' })]
+      : nl ? [h('p', { class: 'card-cap', text: doneN ? 'Next lesson' : 'First lesson' }),
         h('h2', { class: 't-card', text: nl.title }),
         h('p', { class: 'caption', text: 'Lesson ' + nl.id + ' · Stage ' + nl.stage.id + ', ' + nl.stage.title }),
         h('div', { class: 'today-pills' }, h('span', { class: 'chip', text: t.read + ' min read' }), h('span', { class: 'chip', text: t.practice + ' min practice' })),
@@ -70,16 +74,9 @@ window.PP = window.PP || {};
           h('p', { class: 'caption', text: 'You have finished every lesson. Keep writing, transcribing and playing.' })]);
     el.appendChild(nextCard);
 
-    if (PP.drills && PP.drills.forToday) {
-      el.appendChild(h('section', { class: 'card' },
-        h('p', { class: 'card-cap', text: 'Drills for today' }),
-        h('div', { class: 'rows' }, PP.drills.forToday(3).map(function (d) {
-          return h('a', { class: 'row', href: '#drill-' + d.id },
-            h('span', { class: 'row-main' }, h('span', { class: 'row-title', text: d.title }),
-              h('span', { class: 'row-sub', text: (PP.drills.SKILL_NAMES[d.skill] || d.skill) + ' · ' + d.minutes + ' min' })),
-            PP.iconEl('chevron-right', 18));
-        }))));
-    }
+    // Drills for today arrive in Phase 2, with the drill library.
+    el.appendChild(h('section', { class: 'card' }, h('p', { class: 'card-cap', text: 'Drills for today' }),
+      h('p', { class: 'caption', text: 'Coming in Phase 2: three short drills picked for you each day.' })));
 
     const ws = weakestSkill();
     el.appendChild(h('div', { class: 'today-stats' },
@@ -100,7 +97,7 @@ window.PP = window.PP || {};
         return h('a', { class: 'row', href: '#ear-' + m.id }, h('span', { class: 'row-title', text: m.title }), h('span', { class: 'row-sub num', text: Math.round(st.ok / st.n * 100) + '%' }));
       })) : h('p', { class: 'caption', text: 'No answers yet. Five minutes a day builds the skill quickly.' }),
       h('a', { class: 'btn', href: '#ear', text: 'Open ear training' }));
-    el.appendChild(h('div', { class: 'today-more' }, stageCard, earCard));
+    el.appendChild(h('div', { class: 'today-more' }, guitar ? null : stageCard, earCard));
     el.appendChild(h('p', { class: 'caption' }, savedNote(), ' ', h('a', { href: '#settings', text: 'Back it up in Settings' }), '.'));
   }
 
@@ -526,14 +523,14 @@ window.PP = window.PP || {};
   // ---------- router ----------
   const NAV = [['home', 'Today'], ['path', 'Course'], ['drills', 'Drills'], ['theory', 'Theory'], ['ear', 'Ear training'], ['jazz', 'Jazz Lab'], ['keys', 'Keyboard'], ['settings', 'Settings']];
   function parse() {
-    const raw = (location.hash || '#home').slice(1);
+    const raw = (location.hash || '#pick').slice(1);
     if (raw.indexOf('lesson-') === 0) return { v: 'lesson', id: raw.slice(7).replace('-', '.') };
     if (raw.indexOf('theory-') === 0) return { v: 'theory', id: raw.slice(7) };
     if (raw.indexOf('ear-') === 0) return { v: 'ear', id: raw.slice(4) };
     if (raw.indexOf('jazz-') === 0) return { v: 'jazz', id: raw.slice(5) };
     if (raw.indexOf('drill-') === 0) return { v: 'drills', id: raw.slice(6) };
     if (raw.indexOf('read-') === 0) return { v: 'read', id: raw.slice(5) };
-    return { v: raw.split('-')[0] || 'home' };
+    return { v: raw.split('-')[0] || 'pick' };
   }
   PP.cleanup = cleanup;
   PP.render = function () {

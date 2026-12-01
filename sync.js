@@ -100,7 +100,29 @@
   function cleanCode(c) { return String(c || '').toLowerCase().replace(/[^a-z2-7]/g, ''); }
   function cleanUrl(u) { return String(u || '').trim().replace(/\/+$/, ''); }
 
-  PP.sync = { merge: merge, newCode: newCode, cleanCode: cleanCode, CODE_RE: CODE_RE };
+  // Saved data version 2 keeps each instrument under inst.<name>. A side without inst is version 1,
+  // where everything was piano data. Legacy top-level sections next to inst also count as piano.
+  const LEGACY = ['done', 'checks', 'notes', 'ear', 'log', 'drills', 'reading', 'tune'];
+  function asRoot(d) {
+    d = isObj(d) ? d : {};
+    const inst = isObj(d.inst) ? Object.assign({}, d.inst) : {};
+    const legacy = {};
+    LEGACY.forEach(function (k) { if (k in d) legacy[k] = d[k]; });
+    if (Object.keys(legacy).length) inst.piano = isObj(d.inst) ? merge(inst.piano, legacy) : legacy;
+    return { pref: isObj(d.pref) ? d.pref : {}, inst: inst };
+  }
+  function mergeRoot(local, remote, opts) {
+    const a = asRoot(local), b = asRoot(remote);
+    const inst = {};
+    Object.keys(Object.assign({}, b.inst, a.inst)).forEach(function (i) {
+      const m = merge(a.inst[i], b.inst[i], opts);
+      delete m.pref;
+      inst[i] = m;
+    });
+    return { v: 2, pref: Object.assign({}, b.pref, a.pref), inst: inst };
+  }
+
+  PP.sync = { merge: merge, mergeRoot: mergeRoot, newCode: newCode, cleanCode: cleanCode, CODE_RE: CODE_RE };
   if (typeof document === 'undefined' || !PP.store) return; // Node: pure helpers only
 
   // ---------- client ----------
@@ -138,7 +160,7 @@
   async function push() {
     for (let i = 0; i < 4; i++) {
       const tick = editTick;
-      const r = await req('PUT', { base: cfg.rev, data: PP.store.s });
+      const r = await req('PUT', { base: cfg.rev, data: PP.store.root });
       if (r.status === 200) {
         const j = await r.json();
         cfg.rev = j.rev; cfg.syncedAt = new Date().toISOString();
@@ -149,7 +171,7 @@
       if (r.status === 409) {
         const j = await r.json();
         cfg.rev = j.rev || 0; saveCfg();
-        if (j.data) { PP.store.replace(merge(PP.store.s, j.data)); }
+        if (j.data) { PP.store.replace(mergeRoot(PP.store.root, j.data)); }
         continue; // retry with the merged data and the new base
       }
       throw httpErr(r);
@@ -165,7 +187,7 @@
     if (j.rev !== cfg.rev && j.data) {
       // No local edits since the last sync: take the server copy as is (so un-marking on another
       // device carries over). If something was edited while this request ran, merge so it isn't lost.
-      PP.store.replace(editTick === tick ? j.data : merge(PP.store.s, j.data));
+      PP.store.replace(editTick === tick ? j.data : mergeRoot(PP.store.root, j.data));
       cfg.rev = j.rev;
       cfg.syncedAt = new Date().toISOString(); saveCfg();
       return true;
@@ -236,7 +258,7 @@
       if (r.status === 404) { cfg = prev; throw new Error('No progress found for that code on this server.'); }
       if (r.status !== 200) { cfg = prev; throw httpErr(r); }
       const j = await r.json();
-      PP.store.replace(merge(PP.store.s, j.data));
+      PP.store.replace(mergeRoot(PP.store.root, j.data));
       cfg.rev = j.rev; cfg.dirty = true; saveCfg();
       await syncNow();
       return code;
