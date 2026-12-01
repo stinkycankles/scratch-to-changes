@@ -21,7 +21,7 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
   - [x] 4a Store: per-instrument namespaces, migration of the old save into piano, tested with an old-format copy
   - [x] 4b Picker (Last used), Guitar/Piano switch, per-instrument nav, Coming soon pages (comingsoon.js), Today contents (Drills spot is a Phase 2 placeholder), recordings tagged per instrument
 - [x] 5 Time tracking: PP.session (session.js), start sheet (stopwatch/timer/none, last choice in pref.sessionMode/sessionMins), session screen, timestamp timing (tests/session.test.mjs), manual minutes field removed from drills. Log shape unchanged ({date: minutes}), so no migration needed; new pref keys read with defaults. Fixed old style.css .sheet grid squeezing dialog.sheet. sw v11
-- [ ] 6 Verify: headless sweep (4 sizes, light/dark), ui-check/ screenshots, docs, report
+- [x] 6 Verify: headless sweep of every route at 390x844, 820x1180, 1180x820 and 1440x900, light and dark: no JS errors, no sideways scroll. Tap targets under 44px fixed (screens.css sweep block; seg buttons keep the reference's 36px with a 44px hit area). ui-check/ screenshots, README and CLAUDE.md updated. sw v12
 
 ### Phase 1: content fixes
 - [ ] Not started (prompt to come)
@@ -42,10 +42,10 @@ PROGRESS.md is not an app file and never goes in the service worker precache.
 - [ ] Not started
 
 ## Current step
-Phase 0, set-up.
+Phase 1 (not started; waiting for its prompt).
 
 ## Last completed
-Round 2 (12 steps) and the v3 deploy; see the history sections at the end.
+Phase 0, all 6 steps (UI redesign, instruments, practice session timing, sweep). Not deployed.
 
 ## Decisions made
 - Phase 0: the piano Drills tab shows the "Coming soon" page the prompt asks for, with a link to the existing 84-drill library kept at #drills-all; #drill-<id> routes, lesson Practice links and drill stats keep working. Phase 2 replaces this.
@@ -71,13 +71,14 @@ Round 2 (12 steps) and the v3 deploy; see the history sections at the end.
 
 ## Files added or changed
 - Phase 0 set-up: PROGRESS.md, CLAUDE.md, CONTENT-REVIEW.md (new).
+- Phase 0 steps 1-6: shell.js, shape.js, icons.js, comingsoon.js, session.js, components.css, layout.css, screens.css, ui-check/ (new); index.html, style.css, ui.js, views.js, ear.js, jazz.js, drills.js, recorder.js, sync.js, backup.js, sw.js, tests/migration.test.mjs, tests/session.test.mjs, README.md, CLAUDE.md.
 - Round 1 touched: index.html, music.js, audio.js, notation.js, mic.js, recorder.js, sync.js, views.js, ui.js, main.js, style.css, data-lessons.js, sync-server/*, tests/*.
 - This setup: PROGRESS.md (new), CLAUDE.md (rules added).
 - Round 2: data-drills.js, drills.js (step 1-3); reading.js (step 4, new); mic.js, views.js, ear.js, reading.js, drills.js, style.css (step 5); recorder.js, views.js, drills.js, style.css, tests/recorder.test.mjs (step 6); data-theory.js (step 7); data-standards.js (new), jazz.js, views.js, style.css, index.html, tests/standards.test.mjs (step 8); analysis.js (new), drills.js, data-drills.js, index.html, style.css, tests/analysis.test.mjs (step 9); backup.js (new), sync.js, views.js, index.html, style.css, tests/backup.test.mjs (step 10a); sync.js, views.js, sync-server/README.md (step 10b); `.trail/` (trail index and learnings); manifest.webmanifest, icons/, sw.js, pwa.js, tests/pwa.test.mjs (new), index.html, style.css, views.js (step 11); fonts/ (new), style.css, index.html, sw.js, tests/pwa.test.mjs (step 11c).
 - Step 12: tests/content.test.mjs (new), data-theory.js, ui.js, sw.js, README.md, CLAUDE.md, PROGRESS.md.
 
 ## Next actions
-Phase 0 Step 6: full headless sweep (390x844, 820x1180, 1180x820, 1440x900, light and dark), ui-check/ screenshots, README/CLAUDE.md, report. Step 5 done (PP.session; sw v11).
+Start Phase 1 (content fixes) when its prompt arrives. Phase 0 is done (sw v12) and not deployed; the two Open questions above still need answers.
 Release notes (deploy only with the user's yes):
 To release an update: bump VERSION in sw.js, run the copy command below, then deploy the stc-upload folder, either by dashboard upload or (only with the user's yes) from any folder outside the repo: npx --yes wrangler@4.169.1 deploy --name scratches-to-changes --assets "$USERPROFILE/Desktop/stc-upload" --compatibility-date 2026-12-01. Cloudflare's edge may serve the old sw.js for a minute after a deploy.
 Copy command (PowerShell, from the repo folder): $d="$HOME\Desktop\stc-upload"; Remove-Item $d -Recurse -Force -EA 0; New-Item -ItemType Directory $d | Out-Null; Copy-Item *.html,*.css,*.js,manifest.webmanifest $d -Exclude ui_rework_all_devices_side_by_side_fixed.html; Copy-Item icons,fonts $d -Recurse

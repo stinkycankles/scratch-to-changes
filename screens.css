@@ -135,3 +135,14 @@ dialog.session::backdrop { background: var(--surface-1); }
 .sess-sum { color: var(--text-secondary); }
 /* style.css has an older .sheet grid (scale sheet); keep the dialog a block. */
 dialog.sheet[open] { display: block; gap: 0; }
+
+/* ---- 44px tap targets (Step 6 sweep) ---- */
+.skip { min-height: var(--tap); display: inline-flex; align-items: center; }
+label.check, .field.check, label.rec-band { min-height: var(--tap); align-items: center; }
+label.check input { margin-top: 0; }
+label.rec-band { display: inline-flex; gap: 6px; cursor: pointer; }
+input[type="range"] { min-height: var(--tap); }
+input[type="file"] { min-height: var(--tap); padding: 8px 0; }
+.sync summary { min-height: var(--tap); display: flex; align-items: center; }
+.linkbtn { min-height: var(--tap); }
+.lesson-head a.caption { min-height: var(--tap); display: inline-flex; align-items: center; }

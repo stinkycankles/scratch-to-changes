@@ -1,6 +1,6 @@
 # Scratch to Changes
 
-A piano course from first note to jazz improvisation. Plain HTML, CSS and JavaScript. No build step, no dependencies. It works offline and installs as an app (PWA).
+A piano course from first note to jazz improvisation, with guitar on the way (its pages say Coming soon for now). Plain HTML, CSS and JavaScript. No build step, no dependencies. It works offline and installs as an app (PWA).
 
 Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000. The service worker, mic and install prompt need http://localhost or HTTPS, so opening `index.html` as a file only gives you the basics.
 
@@ -26,13 +26,17 @@ Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000.
 - `backup.js`, `sync.js`  export/import and sync
 - `pwa.js`, `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/`  offline app shell
 - `views.js`  Today, Course, Lesson, Theory, Keyboard and Settings views, plus the hash router
+- `shell.js`  app bar, Guitar/Piano switch, rail and bottom tabs, instrument picker, More page
+- `shape.js`  save shape (per-instrument sections) and migration of old saves
+- `icons.js`, `comingsoon.js`  inline SVG icons and the Coming soon page
+- `session.js`  practice session timing (stopwatch, timer or none)
 - `main.js`   navigation and computer-keyboard piano
-- `style.css` all styling, light and dark themes
+- `style.css` design tokens (light and dark) and base styles; `components.css`, `layout.css` and `screens.css` build on them
 
 Scripts share one global namespace, `PP`, and load in the order listed in `index.html`.
 
 ## Tests
-`node --test tests/*.test.mjs` runs the music engine, content (lessons, drills, theory answer keys, standards), analysis, backup, sync, mic, recorder and PWA precache tests.
+`node --test tests/*.test.mjs` runs the music engine, content (lessons, drills, theory answer keys, standards), analysis, backup, sync, save migration, practice session timing, mic, recorder and PWA precache tests.
 
 ## Releasing
 Bump `VERSION` in `sw.js` whenever an app file changes, and list any new app file in `FILES`. Deploy only the app files: the root html/css/js, the manifest, `icons/` and `fonts/`. `PROGRESS.md` has the copy command.
