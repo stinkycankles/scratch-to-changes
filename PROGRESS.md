@@ -23,12 +23,12 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
 - [~] Phase 4: microphone and recording (prompt: phase4.md; mic.js, recorder.js already existed from Round 2, so each step is a gap-fill)
   - [x] 1 mic.js: remembered permission/device (pref.mic), device choice + fallback, mic-panel.js (PP.micPanel), sw v43
   - [x] 2 pitch.js (PP.pitch ranges, guitar written note, chord guess, tests/pitch.test.mjs, accuracy in CONTENT-REVIEW.md, sw v44)
-  - [x] 3 use in app: #listen (mic-practice.js: note/scale drills, in-time check, on-screen fallback, sw v46, #listen loads clean on both instruments) done; echo ear + reader already play-answerable  [x] 4 recorder audit (already had mime, IndexedDB, list, rename, notes, compare, band mix; added chosen-input device + quota message, sw v47)  [ ] 5 help page  [ ] finish sweep + docs
+  - [x] 3 use in app: #listen (mic-practice.js: note/scale drills, in-time check, on-screen fallback, sw v46, #listen loads clean on both instruments) done; echo ear + reader already play-answerable  [x] 4 recorder audit (already had mime, IndexedDB, list, rename, notes, compare, band mix; added chosen-input device + quota message, sw v47)  [x] 5 help page (mic-help.js, PP.micHelp: dropdown in Settings and the mic panel, sw v48)  [ ] finish sweep + docs
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 4 step 5: "How well does listening work?" help page (new file, in sw FILES, link from settings and mic panel). Then finish sweep + docs.
+Phase 4 finish: full headless sweep with fake-device flags (every route, 4 sizes, light+dark, mic release, recording save/play/rename/delete, no-mic and denied paths, old saved data), then docs (PROGRESS, README, CLAUDE) and report.
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.

@@ -151,6 +151,10 @@ label.rec-band { display: inline-flex; gap: 6px; cursor: pointer; }
 input[type="range"] { min-height: var(--tap); }
 input[type="file"] { min-height: var(--tap); padding: 8px 0; }
 .sync summary { min-height: var(--tap); display: flex; align-items: center; }
+.mic-help { margin-top: 12px; }
+.mic-help summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; }
+.mic-help-body { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.mic-help-body ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 .linkbtn { min-height: var(--tap); }
 .lesson-head a.caption { min-height: var(--tap); display: inline-flex; align-items: center; }
 .pills.wrap { flex-wrap: wrap; overflow: visible; }

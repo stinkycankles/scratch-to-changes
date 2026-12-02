@@ -158,6 +158,7 @@ window.PP = window.PP || {};
 
     el.appendChild(h('div', { class: 'two' }, exp, imp));
     el.appendChild(syncPanel());
+    if (PP.micHelp) { const mh = PP.micHelp(); mh.classList.add('panel'); el.appendChild(mh); }
     el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'On a phone or tablet' }),
       h('ul', {},
         h('li', { text: 'Install it: on iPhone or iPad tap Share, then Add to Home Screen. On Android or desktop Chrome, use Install app in the browser menu. It then works offline.' }),

@@ -40,7 +40,7 @@
     devSel.addEventListener('change', function () { m.setDevice(devSel.value); });
     const blocked = m.memory().perm === 'denied'
       ? h('p', { class: 'small muted', text: 'Last time the microphone was blocked. If you want it now, allow it in the browser\'s site settings, then press the button.' }) : null;
-    const el = h('div', { class: 'mic-panel' }, why, blocked, t.el, devRow, live, opts.hint ? h('p', { class: 'small muted', text: opts.hint }) : null);
+    const el = h('div', { class: 'mic-panel' }, why, blocked, t.el, devRow, live, opts.hint ? h('p', { class: 'small muted', text: opts.hint }) : null, PP.micHelp ? PP.micHelp() : null);
     return { el: el, stop: t.stop, get on() { return t.on; } };
   };
 })();
