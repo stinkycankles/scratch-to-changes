@@ -29,8 +29,8 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] 2 drills: stable `order` per instrument/level/skill (57/57/43), no drill lacked a level, sw v51  [x] 3 rebuild #theory and #drills (levels.js PP.levelsUI: level seg, Start here, details groups, search, deep links; sw v56; sweep of 375 checks passed, 0 JS errors)  [x] 4 docs, report
 - [~] Phase 5 (phase5.md, two parts). The Theory tab already had 35 topics, so Part A = new short-on-top renderer + deepen + about 10 new topics
   - [x] Part A infra: topic page = 3 open sections, rest in `<details>` with Expand/Collapse all, Related as a dropdown, section `play` (notation + Play), exercise `why`; data-theory-deeper.js patches topics by id (PATCH + PP.applyTheoryPatches); tests/theory-deeper.test.mjs checks every added answer against the engine; sw v58
-  - [~] A2 deepen existing: [x] notes reading rhythm intervals major-scale [x] minor-scales triads diatonic seventh-chords ii-v-i [ ] modes extensions substitution forms inversions
-  - [ ] A3 new topics (data-theory-new.js): lead-sheets transposition slash-chords minor-ii-v-i dim-chords counterpoint polyrhythm song-form reharmonize-melody write-tune, plus minor/16-bar blues sections in jazz-blues
+  - [x] A2 deepen existing (all 14 plus inversions and jazz-blues blues sections; sw v59)
+  - [~] A3 new topics (data-theory-new.js, tests/theory-new.test.mjs): [x] lead-sheets transposition slash-chords minor-ii-v-i dim-chords [ ] counterpoint polyrhythm song-form reharmonize-melody write-tune, plus minor/16-bar blues sections in jazz-blues
   - [ ] A4 Sources and credits page  [ ] A5 finish (sweep of theory routes, CONTENT-REVIEW.md)
   - [ ] Part B: standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification

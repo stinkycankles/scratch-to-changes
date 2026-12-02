@@ -10,7 +10,7 @@ const GROUPS = {
 };
 function load() {
   const w = { PP: {} }; w.window = w;
-  vm.runInNewContext(fs.readFileSync(new URL('../data-theory.js', import.meta.url), 'utf8'), w);
+  ['data-theory.js', 'data-theory-deeper.js', 'data-theory-new.js'].forEach(f => vm.runInNewContext(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), w));
   return w.PP.THEORY;
 }
 test('every theory topic has a valid level, group and order', () => {

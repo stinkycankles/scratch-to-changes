@@ -22,7 +22,7 @@ function run(root) {
   global.PP = { shell: { instrument: function () { return inst; } } };
   const load = function (f) { const p = path.join(root, f); if (fs.existsSync(p)) { delete require.cache[require.resolve(p)]; try { require(p); } catch (e) { return false; } } return true; };
   ['music.js', 'gtr-engine.js', 'audio.js'].forEach(load);
-  ['data-lessons.js', 'data-guitar-lessons.js', 'data-theory.js', 'data-theory-deeper.js', 'data-drills.js', 'data-guitar-drills.js', 'data-guitar-drills-2.js', 'data-guitar-drills-3.js', 'data-standards.js', 'ear.js'].forEach(load);
+  ['data-lessons.js', 'data-guitar-lessons.js', 'data-theory.js', 'data-theory-deeper.js', 'data-theory-new.js', 'data-drills.js', 'data-guitar-drills.js', 'data-guitar-drills-2.js', 'data-guitar-drills-3.js', 'data-standards.js', 'ear.js'].forEach(load);
   const A = PP.audio;
 
   // Every string that is a playable sequence: lesson ex, drill play, guitar tabs, theory examples.
