@@ -2,7 +2,7 @@
 window.PP = window.PP || {};
 PP.THEORY = [
   {
-    id: 'notes', group: 'Foundations', title: 'The keyboard and note names',
+    id: 'notes', level: 'beginner', group: 'Notes and the staff', order: 10, title: 'The keyboard and note names',
     exercises: [{ q: 'Which white key is just right of E?', a: 'F' }, { q: 'Name the black key between C and D as a flat.', a: ['D♭', 'Db'] }, { q: 'How many half steps are in one octave?', a: ['12', 'twelve'] }], links: { lessons: ['1.1'], drills: ['black-key-groups', 'find-every-c', 'white-key-walk'] },
     intro: 'Twelve keys repeat all the way up the piano. Once you know the pattern, you can find any note from any other, without counting from the bottom of the keyboard.',
     sections: [
@@ -20,7 +20,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'reading', group: 'Foundations', title: 'Reading the staff',
+    id: 'reading', level: 'beginner', group: 'Notes and the staff', order: 20, title: 'Reading the staff',
     exercises: [{ q: 'Which note sits on the second line of the treble clef?', a: 'G' }, { q: 'Which note sits on the fourth line of the bass clef?', a: 'F' }, { q: 'Middle C sits on a ledger line between the two staves. Which note is it?', a: 'C' }], links: { lessons: ['1.4'], drills: ['staff-landmarks', 'bass-clef-landmarks', 'ledger-lines-treble', 'note-reader-daily'] },
     intro: 'Notation is a graph: height on the staff is pitch, left to right is time. Reading well means seeing patterns, not decoding single notes.',
     sections: [
@@ -33,7 +33,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'rhythm', group: 'Foundations', title: 'Rhythm and meter',
+    id: 'rhythm', level: 'beginner', group: 'Rhythm', order: 40, title: 'Rhythm and meter',
     exercises: [{ q: 'How many eighth notes fill one half note?', a: ['4', 'four'] }, { q: 'A dotted quarter lasts how many beats in 4/4?', a: ['1.5', 'one and a half', '1 1/2'] }, { q: 'How many beats are in one bar of 3/4?', a: ['3', 'three'] }], links: { lessons: ['1.3', '3.4'], drills: ['steady-quarters', 'eighth-notes-count', 'dotted-quarter-feel', 'rhythm-reader-tap'] },
     intro: 'Rhythm is when notes start and how long they last, measured against a steady pulse. A wrong note in good time sounds better than a right note in bad time.',
     sections: [
@@ -53,7 +53,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'dynamics', group: 'Foundations', title: 'Dynamics, articulation and touch',
+    id: 'dynamics', level: 'beginner', group: 'Rhythm', order: 50, title: 'Dynamics, articulation and touch',
     exercises: [{ q: 'Which marking means very soft: pp or ff?', a: 'pp' }, { q: 'Which word means gradually louder?', a: 'crescendo' }, { q: 'A dot over a note asks for which articulation?', a: 'staccato' }], links: { lessons: ['4.3'], drills: ['dynamics-five', 'legato-staccato', 'pedal-legato', 'voice-the-melody'] },
     intro: 'The same notes can sound gentle, urgent, dry or singing. Dynamics and articulation are how you choose, and on the piano both come from how the key goes down and how it comes up.',
     sections: [
@@ -72,7 +72,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'intervals', group: 'Foundations', title: 'Intervals',
+    id: 'intervals', level: 'beginner', group: 'Scales and keys', order: 70, title: 'Intervals',
     exercises: [{ q: 'Name the interval from C up to G.', a: ['perfect 5th', 'P5', 'perfect fifth', '5th'] }, { q: 'How many half steps are in a major 3rd?', a: ['4', 'four'] }, { q: 'Name the note a minor 3rd above A.', a: 'C' }], links: { lessons: ['2.1'], drills: ['whole-half-steps', 'read-intervals-shape', 'interval-reader-sizes', 'ear-intervals-daily'] },
     intro: 'An interval is the distance between two notes. Every scale, chord and melody is built from them, so naming and hearing intervals is the core skill of theory.',
     sections: [
@@ -92,7 +92,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'major-scale', group: 'Foundations', title: 'Major scales and key signatures',
+    id: 'major-scale', level: 'beginner', group: 'Scales and keys', order: 80, title: 'Major scales and key signatures',
     exercises: [{ q: 'Which note is sharp in G major?', a: ['F♯', 'F#'] }, { q: 'Which note is flat in F major?', a: ['B♭', 'Bb'] }, { q: 'Give the step pattern of a major scale, W for whole and H for half.', a: ['W W H W W W H', 'WWHWWWH'] }], links: { lessons: ['2.2', '4.1'], drills: ['c-major-scale-rh', 'g-major-scale-ht', 'f-major-scale', 'scales-circle-sharps'] },
     intro: 'The major scale is the reference for almost everything else: you describe other scales and chords by how they differ from it.',
     sections: [
@@ -110,7 +110,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'minor-scales', group: 'Foundations', title: 'Minor scales',
+    id: 'minor-scales', level: 'beginner', group: 'Scales and keys', order: 90, title: 'Minor scales',
     exercises: [{ q: 'What is the relative minor of C major?', a: ['A minor', 'Am', 'A'] }, { q: 'Which note is raised in A harmonic minor?', a: ['G♯', 'G#'] }, { q: 'Name the 3rd of C natural minor.', a: ['E♭', 'Eb'] }], links: { lessons: ['3.5'], drills: ['a-minor-three-forms', 'scales-circle-flats'] },
     intro: 'Minor has three common forms. They share the flat third that gives the minor sound, and they differ only in the sixth and seventh notes.',
     sections: [
@@ -137,7 +137,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'pentatonic-blues', group: 'Foundations', title: 'Pentatonic and blues scales',
+    id: 'pentatonic-blues', level: 'intermediate', group: 'Scales and modes', order: 80, title: 'Pentatonic and blues scales',
     exercises: [{ q: 'How many notes are in a pentatonic scale?', a: ['5', 'five'] }, { q: 'Name the extra note that turns C minor pentatonic into the C blues scale.', a: ['G♭', 'Gb'] }, { q: 'Spell C major pentatonic.', a: ['C D E G A', 'CDEGA'] }], links: { lessons: ['7.1'], drills: ['blues-scale-call-response', 'pentatonic-over-changes'] },
     intro: 'Five-note scales are the safest place to start improvising: they leave out the notes most likely to clash. Add one note and you have the blues scale, the sound behind a century of popular music.',
     sections: [
@@ -156,7 +156,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'triads', group: 'Foundations', title: 'Triads and inversions',
+    id: 'triads', level: 'beginner', group: 'Chords', order: 100, title: 'Triads and inversions',
     exercises: [{ q: 'Spell a D major triad.', a: ['D F♯ A', 'DF#A', 'D F# A'] }, { q: 'Which triad quality has a minor 3rd and a diminished 5th?', a: ['diminished', 'dim'] }, { q: 'Spell an E minor triad.', a: ['E G B', 'EGB'] }], links: { lessons: ['3.2'], drills: ['chord-reader-triads', 'five-finger-g', 'ear-triad-quality'] },
     intro: 'A triad is three notes stacked in thirds. It is the basic unit of harmony, and almost every bigger chord is a triad with notes added on top.',
     sections: [
@@ -183,7 +183,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'inversions', group: 'Foundations', title: 'Inversions and voice leading',
+    id: 'inversions', level: 'beginner', group: 'Chords', order: 110, title: 'Inversions and voice leading',
     exercises: [{ q: 'E G C is which inversion of C major?', a: ['first', '1st', 'first inversion'] }, { q: 'Which note is in the bass of a second inversion F major triad?', a: 'C' }, { q: 'Spell G major in first inversion, bottom to top.', a: ['B D G', 'BDG'] }], links: { lessons: ['3.2'], drills: ['triad-inversions-walk', 'arpeggio-two-octaves'] },
     intro: 'A chord does not have to be played with its root at the bottom. Rearranging the notes, called inverting the chord, lets your hands move smoothly from chord to chord instead of jumping, and that smooth movement is called voice leading.',
     sections: [
@@ -203,7 +203,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'diatonic', group: 'Foundations', title: 'Diatonic harmony and Roman numerals',
+    id: 'diatonic', level: 'intermediate', group: 'Harmony', order: 20, title: 'Diatonic harmony and Roman numerals',
     exercises: [{ q: 'Which 7th chord is built on the 5th degree of C major?', a: 'G7' }, { q: 'Which diatonic triad in a major key is diminished: ii, iii or vii?', a: ['vii', 'vii°'] }, { q: 'Name the ii chord in F major, as a 7th chord.', a: ['Gm7', 'G minor 7'] }], links: { lessons: ['5.2'], drills: ['diatonic-sevenths-c'] },
     intro: 'Stacking thirds on each note of a scale produces the chords of the key. Roman numerals name them by position, so the same idea works in every key.',
     sections: [
@@ -230,7 +230,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'function', group: 'Foundations', title: 'Harmonic function: tonic, subdominant, dominant',
+    id: 'function', level: 'intermediate', group: 'Harmony', order: 30, title: 'Harmonic function: tonic, subdominant, dominant',
     exercises: [{ q: 'Which function does V have: tonic, subdominant or dominant?', a: 'dominant' }, { q: 'Which chord in C major shares three notes with C major 7 and often substitutes for it: Em7 or Dm7?', a: 'Em7' }, { q: 'Which chord is the subdominant in G major?', a: ['C', 'C major'] }], links: { lessons: ['3.3'], drills: ['lh-i-iv-v', 'roman-numeral-analysis'] },
     intro: 'Every chord in a key has a job. Some chords feel like home, some lead away from home, and some pull hard back towards it. Knowing which job a chord does lets you understand a progression at a glance and substitute one chord for another.',
     sections: [
@@ -250,7 +250,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'cadences', group: 'Foundations', title: 'Cadences',
+    id: 'cadences', level: 'intermediate', group: 'Harmony', order: 40, title: 'Cadences',
     exercises: [{ q: 'Which cadence goes V to I?', a: ['perfect', 'authentic', 'perfect authentic'] }, { q: 'Which cadence ends on V?', a: ['half', 'imperfect'] }, { q: 'Which cadence goes IV to I?', a: ['plagal'] }], links: { lessons: ['3.3'], drills: ['lh-i-iv-v', 'ear-progressions'] },
     intro: 'A cadence is the end of a musical phrase, like punctuation at the end of a sentence. Some cadences are full stops, some are commas, and some are question marks. Recognising them tells you where a phrase ends and how strongly.',
     sections: [
@@ -271,7 +271,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'modulation', group: 'Foundations', title: 'Key changes and modulation',
+    id: 'modulation', level: 'advanced', group: 'Advanced harmony', order: 60, title: 'Key changes and modulation',
     exercises: [{ q: 'Which key is one step clockwise from C on the circle of fifths?', a: ['G', 'G major'] }, { q: 'Which dominant 7th chord, V7 of G, often confirms a move from C to G?', a: ['D7', 'D'] }, { q: 'How many flats are in E♭ major?', a: ['3', 'three'] }], links: { lessons: ['4.1'], drills: ['scales-circle-sharps', 'scales-circle-flats'] },
     intro: 'Music does not have to stay in one key. Moving to a new key, called modulation, gives a piece a fresh colour, a lift in energy or a sense of travelling somewhere. Knowing how it works helps you spot it in a chord chart and play through it without getting lost.',
     sections: [
@@ -291,7 +291,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'accompaniment', group: 'Foundations', title: 'Accompaniment patterns',
+    id: 'accompaniment', level: 'intermediate', group: 'Voicings', order: 90, title: 'Accompaniment patterns',
     exercises: [{ q: 'In an Alberti bass on C, which note is played first?', a: 'C' }, { q: 'Which pattern repeats bottom, top, middle, top?', a: ['Alberti', 'Alberti bass'] }, { q: 'Spell the C major chord tones you would use for a left hand pattern.', a: ['C E G', 'CEG'] }], links: { lessons: ['2.3', '4.4'], drills: ['lh-broken-chords', 'alberti-bass', 'melody-over-chords'] },
     intro: 'Knowing the chords is half the job. The other half is deciding what to do with them: how the left hand moves, how the right hand rhythm goes, and how to support a melody or a singer without getting in the way. These patterns are the toolkit for playing from a chord chart.',
     sections: [
@@ -311,7 +311,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'melody', group: 'Foundations', title: 'Melody: shape, steps and leaps',
+    id: 'melody', level: 'beginner', group: 'Rhythm', order: 60, title: 'Melody: shape, steps and leaps',
     exercises: [{ q: 'What is the name for a short idea that a melody repeats and develops?', a: 'motif' }, { q: 'Moving a motif up a step and repeating it is called what?', a: ['sequence'] }, { q: 'Over a C chord, which of these is a chord tone: D, E or F?', a: 'E' }], links: { lessons: ['8.1'], drills: ['motif-development', 'write-melody-over-changes'] },
     intro: 'A melody is the part people hum on the way home. It is a line of single notes with a shape, a rhythm and a sense of direction. Understanding how melodies are built helps you remember them, play them with feeling and, later, write and improvise your own.',
     sections: [
@@ -331,7 +331,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'sight-reading', group: 'Foundations', title: 'Sight-reading: playing music at first sight',
+    id: 'sight-reading', level: 'beginner', group: 'Notes and the staff', order: 30, title: 'Sight-reading: playing music at first sight',
     exercises: [{ q: 'What should you check first: the key signature or the last note?', a: ['key signature', 'the key signature'] }, { q: 'If you make a mistake while sight-reading, do you stop or keep going?', a: ['keep going', 'go'] }, { q: 'Two sharps in the key signature means which major key?', a: ['D', 'D major'] }], links: { lessons: ['4.2'], drills: ['sight-read-daily', 'key-signature-flash', 'note-reader-daily'] },
     intro: 'Sight-reading means playing a piece you have never seen before, in time, from the first try. It is a separate skill from learning a piece slowly, and it improves quickly with the right habits: looking ahead, reading patterns instead of single notes, and never stopping.',
     sections: [
@@ -352,7 +352,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'seventh-chords', group: 'Jazz', title: 'Seventh chords',
+    id: 'seventh-chords', level: 'intermediate', group: 'Harmony', order: 10, title: 'Seventh chords',
     exercises: [{ q: 'Spell Cmaj7.', a: ['C E G B', 'CEGB'] }, { q: 'Spell F7.', a: ['F A C E♭', 'FACEb', 'F A C Eb'] }, { q: 'Which chord is D F A♭ C?', a: ['Dm7♭5', 'Dm7b5', 'D half diminished'] }], links: { lessons: ['5.1'], drills: ['four-sevenths-every-root', 'ear-seventh-chords'] },
     intro: 'Four-note chords are the basic sound of jazz. Each is a triad with a seventh on top, and the third and seventh define the quality.',
     sections: [
@@ -380,7 +380,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'ii-v-i', group: 'Jazz', title: 'ii–V–I and guide tones',
+    id: 'ii-v-i', level: 'intermediate', group: 'Harmony', order: 50, title: 'ii–V–I and guide tones',
     exercises: [{ q: 'Name the ii V I in F major.', a: ['Gm7 C7 Fmaj7', 'Gm7 C7 F'] }, { q: 'Name the V7 chord in B♭ major.', a: 'F7' }, { q: 'In Dm7 G7 Cmaj7, which note of Dm7 falls a half step to the 3rd of G7?', a: 'C' }], links: { lessons: ['5.3', '6.3'], drills: ['shell-voicings-ii-v-i', 'ii-v-i-twelve-keys', 'guide-tone-lines'] },
     intro: 'The ii–V–I is the building block of jazz harmony. Guide tones make its logic audible, and learning it in every key unlocks most standards.',
     sections: [
@@ -402,7 +402,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'modes', group: 'Jazz', title: 'Modes and chord-scale theory',
+    id: 'modes', level: 'intermediate', group: 'Scales and modes', order: 70, title: 'Modes and chord-scale theory',
     exercises: [{ q: 'Which mode of C major starts on D?', a: 'dorian' }, { q: 'Which mode fits G7 in the key of C?', a: 'mixolydian' }, { q: 'Which note makes lydian different from the major scale: the 4th or the 7th?', a: ['4th', '4', 'the 4th', 'raised 4th'] }], links: { lessons: ['7.3'], drills: ['dorian-mixolydian'] },
     intro: 'Each chord type suggests a scale. Chord-scale theory gives you notes that fit the harmony, and modes are the easiest way in.',
     sections: [
@@ -428,7 +428,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'extensions', group: 'Jazz', title: 'Extensions and alterations',
+    id: 'extensions', level: 'advanced', group: 'Advanced harmony', order: 10, title: 'Extensions and alterations',
     exercises: [{ q: 'What is the 9th of C7?', a: 'D' }, { q: 'What is the 13th of G7?', a: 'E' }, { q: 'Which extension is usually avoided on a major 7th chord: the natural 11 or the 9?', a: ['11', 'natural 11'] }], links: { lessons: ['6.5'], drills: ['extensions-9-13'] },
     intro: 'Chord tones above the seventh add colour. Alterations add tension. Together they are most of what makes jazz harmony sound like jazz.',
     sections: [
@@ -449,7 +449,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'substitution', group: 'Jazz', title: 'Substitution and reharmonization',
+    id: 'substitution', level: 'advanced', group: 'Advanced harmony', order: 40, title: 'Substitution and reharmonization',
     exercises: [{ q: 'Name the tritone substitute for G7.', a: ['D♭7', 'Db7'] }, { q: 'Which two notes do G7 and its tritone substitute share? Give the G7 3rd then 7th.', a: ['B F', 'BF'] }, { q: 'Name the tritone substitute for C7.', a: ['G♭7', 'Gb7'] }], links: { lessons: ['6.5', '8.3'], drills: ['tritone-sub-line', 'reharm-one-note'] },
     intro: 'Replace chords with others that share notes or functions. The melody stays the same and the harmony gets a fresh colour.',
     sections: [
@@ -470,7 +470,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'forms', group: 'Jazz', title: 'Forms: blues, AABA and rhythm changes',
+    id: 'forms', level: 'intermediate', group: 'Forms', order: 120, title: 'Forms: blues, AABA and rhythm changes',
     exercises: [{ q: 'How many bars are in a standard AABA song form?', a: ['32', 'thirty-two'] }, { q: 'In AABA, which letter is the bridge?', a: 'B' }, { q: 'How many bars are in a standard blues?', a: ['12', 'twelve'] }], links: { lessons: ['8.4'], drills: ['hear-the-form'] },
     intro: 'A form is the structure you loop through. Knowing it lets you solo without getting lost and come back in at the right place.',
     sections: [
@@ -493,7 +493,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'swing', group: 'Jazz', title: 'Swing feel: eighths, accents and ghosts',
+    id: 'swing', level: 'intermediate', group: 'Forms', order: 130, title: 'Swing feel: eighths, accents and ghosts',
     exercises: [{ q: 'In swing, which eighth of each pair is longer: the first or the second?', a: ['first', 'the first'] }, { q: 'Which beats does a jazz drummer usually accent on the hi-hat in 4/4?', a: ['2 and 4', '2 4', 'two and four'] }, { q: 'Swing eighths are often felt as which tuplet: duplets or triplets?', a: 'triplets' }], links: { lessons: ['5.5'], drills: ['swing-eighths'] },
     intro: 'Swing is the rhythmic heartbeat of most jazz. It is not written in the notes; it lives in how long and how loud each note is played. Right notes with a straight feel sound like a classical exercise. The same notes swung sound like jazz.',
     sections: [
@@ -513,7 +513,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'voicings', group: 'Jazz', title: 'Voicings: drop 2, quartal and spread',
+    id: 'voicings', level: 'intermediate', group: 'Voicings', order: 100, title: 'Voicings: drop 2, quartal and spread',
     exercises: [{ q: 'A rootless Type A voicing of Dm7 starts on which chord tone: the 3rd or the 7th?', a: ['3rd', '3', 'the 3rd'] }, { q: 'Spell a shell voicing of G7 with the root, 3rd and 7th.', a: ['G B F', 'GBF'] }, { q: 'In a drop 2 voicing, which voice from the top is dropped an octave?', a: ['second', '2nd', '2'] }], links: { lessons: ['6.1'], drills: ['rootless-a-b', 'drop-2-inversions', 'quartal-voicings'] },
     intro: 'A voicing is the exact way you lay out a chord: which notes, in which order, in which register. Shells and rootless voicings (see the ii V I topic) get you through a chart. This topic adds three more families that give a pianist a full, modern sound: drop 2, quartal and two-handed spread voicings.',
     sections: [
@@ -533,7 +533,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'comping', group: 'Jazz', title: 'Comping: rhythm, space and listening',
+    id: 'comping', level: 'intermediate', group: 'Voicings', order: 110, title: 'Comping: rhythm, space and listening',
     exercises: [{ q: 'The Charleston rhythm hits beat 1 and which other point?', a: ['the and of 2', 'and of 2', '2 and'] }, { q: 'Should comping chords usually sit above or below the soloist?', a: ['below', 'under'] }, { q: 'Which two chord tones matter most when comping: 3rd and 7th, or root and 5th?', a: ['3rd and 7th', '3 and 7', '3rd 7th'] }], links: { lessons: ['6.2'], drills: ['charleston-comping', 'turnaround-shells'] },
     intro: 'Comping is short for accompanying, or complementing. It is what a jazz pianist does behind a soloist or a singer: chords placed in a rhythm that supports the line and leaves room for it. The accompaniment topic covers patterns for pop and classical styles. Jazz comping is different, because it is improvised and it reacts to what the soloist plays.',
     sections: [
@@ -555,7 +555,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'guide-tones', group: 'Jazz', title: 'Guide-tone lines through whole tunes',
+    id: 'guide-tones', level: 'advanced', group: 'Lines and voice leading', order: 80, title: 'Guide-tone lines through whole tunes',
     exercises: [{ q: 'Name the guide tones of C7, 3rd then 7th.', a: ['E B♭', 'E Bb', 'EBb'] }, { q: 'Name the guide tones of Fmaj7, 3rd then 7th.', a: ['A E', 'AE'] }, { q: 'The 7th of Dm7 moves to which guide tone of G7?', a: ['B', 'the 3rd'] }], links: { lessons: ['5.3', '7.2'], drills: ['guide-tone-lines', 'target-the-third', 'blues-guide-tones-f'] },
     intro: 'The ii V I topic shows how the 3rd and 7th of each chord connect across one cadence. This topic stretches that idea across whole progressions: a cycle of chords, a blues and a bridge. A guide-tone line is a slow melody hidden inside the changes, and once you can hear it, you can solo, comp and write with it.',
     sections: [
@@ -577,7 +577,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'bebop', group: 'Jazz', title: 'Bebop language: passing tones and enclosures',
+    id: 'bebop', level: 'advanced', group: 'Lines and voice leading', order: 90, title: 'Bebop language: passing tones and enclosures',
     exercises: [{ q: 'Which note does the bebop dominant scale add to G mixolydian?', a: ['F♯', 'F#'] }, { q: 'An enclosure surrounds the target note from above and from where?', a: ['below'] }, { q: 'Spell the G bebop dominant scale.', a: ['G A B C D E F F♯', 'GABCDEFF#', 'G A B C D E F F#'] }], links: { lessons: ['7.4'], drills: ['enclosures', 'bebop-dominant-scale', 'chord-tone-arpeggio-solo'] },
     intro: 'Bebop players of the 1940s built long, fast eighth-note lines that still outline every chord. Their secret was a small set of devices: scales with an extra passing tone, notes that approach a target from above and below, and arpeggios that start on the 3rd. This topic explains each one so you can build lines of your own.',
     sections: [
@@ -599,7 +599,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'symmetric', group: 'Jazz', title: 'Symmetric scales: diminished and whole-tone',
+    id: 'symmetric', level: 'advanced', group: 'Advanced harmony', order: 30, title: 'Symmetric scales: diminished and whole-tone',
     exercises: [{ q: 'How many notes are in a whole tone scale?', a: ['6', 'six'] }, { q: 'Which diminished scale fits a 7♭9 chord: half-whole or whole-half?', a: ['half-whole', 'half whole'] }, { q: 'How many different diminished 7th chords are there?', a: ['3', 'three'] }], links: { lessons: ['6.4'], drills: ['upper-structure-triad'] },
     intro: 'Most scales mix whole steps and half steps in an uneven pattern, which is why each one has a clear home note. Symmetric scales repeat the same small pattern all the way up the octave. That makes them sound unsettled and colourful, and it makes them very efficient to learn, because a few shapes cover every key.',
     sections: [
@@ -621,7 +621,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'altered', group: 'Jazz', title: 'The altered scale and altered dominants',
+    id: 'altered', level: 'advanced', group: 'Advanced harmony', order: 20, title: 'The altered scale and altered dominants',
     exercises: [{ q: 'The altered scale is which mode of melodic minor?', a: ['7th', 'seventh', 'the 7th'] }, { q: 'G altered is the same notes as which melodic minor scale?', a: ['A♭ melodic minor', 'Ab melodic minor', 'A♭', 'Ab'] }, { q: 'Name the ♭9 of G7.', a: ['A♭', 'Ab'] }], links: { lessons: ['6.4'], drills: ['minor-ii-v-i', 'upper-structure-triad'] },
     intro: 'A dominant chord exists to resolve, and the more tension it carries, the stronger the pull. The altered scale packs every possible tension onto one dominant chord. It is the sharpest colour in the jazz vocabulary, and it comes from a scale you already know: melodic minor.',
     sections: [
@@ -643,7 +643,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'secondary', group: 'Foundations', title: 'Secondary dominants',
+    id: 'secondary', level: 'intermediate', group: 'Harmony', order: 60, title: 'Secondary dominants',
     exercises: [{ q: 'In C, name the secondary dominant that leads to Dm7.', a: 'A7' }, { q: 'In C, E7 is the V7 of which chord?', a: ['Am', 'Am7', 'vi'] }, { q: 'In C, D7 is V7 of which numeral?', a: ['V', 'V7'] }], links: { lessons: ['3.3'], drills: ['turnaround-shells', 'roman-numeral-analysis'] },
     intro: 'In a major key, only one chord is a true dominant: the V7. But almost any chord in the key can be made to sound like a temporary home by putting its own dominant in front of it. These borrowed dominants are called secondary dominants, and they are the most common source of chromatic notes in jazz standards and popular songs.',
     sections: [
@@ -665,7 +665,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'borrowed', group: 'Foundations', title: 'Borrowed chords and modal interchange',
+    id: 'borrowed', level: 'advanced', group: 'Advanced harmony', order: 50, title: 'Borrowed chords and modal interchange',
     exercises: [{ q: 'In C major, name the borrowed minor iv chord as a triad.', a: ['Fm', 'F minor'] }, { q: 'Name the backdoor dominant in C major.', a: ['B♭7', 'Bb7'] }, { q: 'Which note makes Fm borrowed in C major?', a: ['A♭', 'Ab'] }], links: { lessons: ['8.3'], drills: ['reharm-one-note', 'harmonize-a-melody'] },
     intro: 'A major key and its parallel minor share the same tonic. Because of that, a song in C major can briefly use chords from C minor without leaving home. These borrowed chords bring a darker, bittersweet colour, and they are behind some of the most moving moments in jazz ballads and pop songs.',
     sections: [
@@ -682,7 +682,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'upper-structures', group: 'Jazz', title: 'Upper structure triads',
+    id: 'upper-structures', level: 'advanced', group: 'Advanced harmony', order: 70, title: 'Upper structure triads',
     exercises: [{ q: 'Which major triad over a G7 shell gives G13♯11?', a: ['A', 'A major', 'II'] }, { q: 'Which major triad over a G7 shell gives G7♯9♭13?', a: ['E♭', 'Eb', 'E♭ major', '♭VI'] }, { q: 'Name the II upper structure triad over C7.', a: ['D', 'D major'] }], links: { lessons: ['6.5'], drills: ['upper-structure-triad', 'extensions-9-13'] },
     intro: 'A rich jazz dominant chord can have six or seven different notes. Reading them one by one is slow. Upper structures solve this: keep the 3rd and 7th in the left hand and play a simple major triad in the right. The triad supplies the tensions, and you already know how to play every major triad.',
     sections: [
@@ -704,7 +704,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'jazz-blues', group: 'Jazz', title: 'The jazz blues',
+    id: 'jazz-blues', level: 'intermediate', group: 'Forms', order: 140, title: 'The jazz blues',
     exercises: [{ q: 'In a jazz blues in C, which chord is in bar 2?', a: 'F7' }, { q: 'Which chord is the passing chord in bar 6 of a jazz blues in C?', a: ['F♯°7', 'F#dim7', 'F#°7', 'F♯dim7'] }, { q: 'In C, A7 in bar 8 is V7 of which chord?', a: ['Dm7', 'Dm', 'ii'] }], links: { lessons: ['5.4'], drills: ['blues-guide-tones-f', 'blues-scale-call-response', 'turnaround-shells'] },
     intro: 'The twelve-bar blues is the most played form in jazz. A rock or folk blues uses three chords. A jazz blues keeps the same shape but fills it with ii Vs, secondary dominants and a turnaround, so every bar points to the next. Learning it bar by bar teaches most of the harmony this course covers, in one short form.',
     sections: [
@@ -720,7 +720,7 @@ PP.THEORY = [
     ]
   },
   {
-    id: 'tune-analysis', group: 'Foundations', title: 'Analysing a tune',
+    id: 'tune-analysis', level: 'advanced', group: 'Arranging and writing', order: 100, title: 'Analysing a tune',
     exercises: [{ q: 'In C, label Gm7 C7 going to F: it is a ii V aimed at which numeral?', a: ['IV'] }, { q: 'In C, label D♭7 going to C.', a: ['subV7', 'subV'] }, { q: 'A 32 bar tune where sections one, two and four match has which form?', a: ['AABA'] }], links: { lessons: ['8.4'], drills: ['roman-numeral-analysis', 'hear-the-form'] },
     intro: 'A lead sheet can look like a wall of chord symbols. Analysis turns it into a short list of familiar shapes: a key, a few ii Vs, a secondary dominant or two, maybe a borrowed chord, all arranged in a form. Once you can see those shapes, a tune becomes easier to memorise, to solo over and to transpose.',
     sections: [

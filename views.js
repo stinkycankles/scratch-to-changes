@@ -457,7 +457,7 @@ window.PP = window.PP || {};
       h('p', { class: 'lead', text: 'Every topic has something to hear and play. The first eight are the foundation. The jazz topics build on them.' })));
     ['Foundations', 'Jazz'].forEach(function (g) {
       el.appendChild(h('h2', { class: 'group', text: g === 'Jazz' ? 'Jazz harmony (advanced)' : 'Foundations' }));
-      el.appendChild(h('div', { class: 'cards' }, PP.THEORY.filter(function (t) { return t.group === g; }).map(function (t) {
+      el.appendChild(h('div', { class: 'cards' }, PP.THEORY.filter(function (t) { return (t.level === 'beginner' ? 'Foundations' : 'Jazz') === g; }).map(function (t) {
         return h('a', { class: 'card link', href: '#theory-' + t.id }, h('h3', { text: t.title }), h('p', { text: t.intro }));
       })));
     });

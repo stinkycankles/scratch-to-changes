@@ -26,7 +26,7 @@ const copy = o => JSON.parse(JSON.stringify(o));
 test('a version 1 save moves intact into the piano namespace', () => {
   const r = PP.shape.toRoot(copy(OLD));
   assert.equal(r.v, 2);
-  for (const k of PP.shape.SECTIONS) assert.deepEqual(r.inst.piano[k], OLD[k]);
+  for (const k of PP.shape.SECTIONS) assert.deepEqual(r.inst.piano[k], k in OLD ? OLD[k] : {});
   assert.deepEqual(r.inst.piano.tune, OLD.tune);
   assert.deepEqual(r.pref, OLD.pref);
   assert.equal('done' in r, false);

@@ -31,7 +31,8 @@
       log: objOf(d.log, num),
       tune: isObj(d.tune) && Array.isArray(d.tune.bars) ? d.tune : null,
       drills: objOf(d.drills, isObj),
-      reading: objOf(d.reading, isObj)
+      reading: objOf(d.reading, isObj),
+      theory: objOf(d.theory, isObj)
     };
   }
 

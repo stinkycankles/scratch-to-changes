@@ -87,6 +87,7 @@
     }
     out.drills = mergeStats('drills');
     out.reading = mergeStats('reading');
+    out.theory = mergeStats('theory');
     return out;
   }
 
@@ -102,7 +103,7 @@
 
   // Saved data version 2 keeps each instrument under inst.<name>. A side without inst is version 1,
   // where everything was piano data. Legacy top-level sections next to inst also count as piano.
-  const LEGACY = ['done', 'checks', 'notes', 'ear', 'log', 'drills', 'reading', 'tune'];
+  const LEGACY = ['done', 'checks', 'notes', 'ear', 'log', 'drills', 'reading', 'theory', 'tune'];
   function asRoot(d) {
     d = isObj(d) ? d : {};
     const inst = isObj(d.inst) ? Object.assign({}, d.inst) : {};

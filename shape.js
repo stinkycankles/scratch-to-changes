@@ -3,7 +3,7 @@
 (function () {
   const PP = window.PP = window.PP || {};
   const INSTRUMENTS = ['piano', 'guitar'];
-  const SECTIONS = ['done', 'checks', 'notes', 'ear', 'log', 'drills', 'reading'];
+  const SECTIONS = ['done', 'checks', 'notes', 'ear', 'log', 'drills', 'reading', 'theory'];
   function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
   function blank(ns) {
     ns = isObj(ns) ? ns : {};
@@ -23,6 +23,7 @@
     if (!isObj(d.pref)) d.pref = {};
     if ('mic' in d.pref && !isObj(d.pref.mic)) d.pref.mic = {};
     if ('score' in d.pref && !isObj(d.pref.score)) d.pref.score = {};
+    if ('levels' in d.pref && !isObj(d.pref.levels)) d.pref.levels = {};
     INSTRUMENTS.forEach(function (i) { d.inst[i] = blank(d.inst[i]); });
     d.v = 2;
     return d;
