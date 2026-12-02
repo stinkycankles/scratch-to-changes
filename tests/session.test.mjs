@@ -44,3 +44,9 @@ test('cleanMins keeps 1 to 180 and falls back to 10', () => {
   assert.equal(S.cleanMins(500), 10);
   assert.equal(S.cleanMins('abc'), 10);
 });
+
+test('spoken reads time for the icon name', () => {
+  assert.equal(S.spoken(8 * 60000 + 42000), '8 minutes 42 seconds');
+  assert.equal(S.spoken(61000), '1 minute 1 second');
+  assert.equal(S.spoken(5000), '5 seconds');
+});

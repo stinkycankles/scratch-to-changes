@@ -220,3 +220,20 @@ body.has-sess main { padding-bottom: calc(84px + 72px + env(safe-area-inset-bott
   font: 500 var(--fs-label, 15px)/1 var(--font-sans); color: var(--text-secondary); text-decoration: none; }
 .back-btn:hover { color: var(--text-primary); }
 .back-btn:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; }
+
+/* ---- Practice log (Today) ---- */
+.practice-log .log-list { border: var(--hair) solid var(--border); border-radius: var(--r-ctl); margin: 8px 0 0; padding: 0 12px; }
+.log-day { border-top: var(--hair) solid var(--border); }
+.log-day:first-child { border-top: 0; }
+.log-day[hidden] { display: none; }
+.log-day > summary { list-style: none; cursor: pointer; min-height: var(--tap); }
+.log-day > summary::-webkit-details-marker { display: none; }
+.log-day > summary .ic { transition: transform .15s; }
+.log-day[open] > summary .ic { transform: rotate(90deg); }
+.log-entries { padding: 0 0 8px; }
+.log-entry { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: var(--tap); padding-left: 4px; }
+.log-text { min-width: 0; flex: 1; display: flex; flex-direction: column; font-size: 14px; overflow-wrap: anywhere; }
+.log-del { flex: none; width: var(--tap); height: var(--tap); display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: var(--r-ctl); color: var(--text-muted); cursor: pointer; }
+.log-del:hover { color: var(--text-primary); }
+.log-del:focus-visible { outline: 2px solid var(--text-primary); outline-offset: -2px; }
+.log-more { margin-top: 10px; min-height: var(--tap); }

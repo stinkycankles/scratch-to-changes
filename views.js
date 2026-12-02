@@ -59,6 +59,75 @@ window.PP = window.PP || {};
     return worst;
   }
 
+  // ---------- Practice log (Today) ----------
+  // Days you practised, newest first, from the events in practice-log.js. A day is any day with tracked time, a finished
+  // drill or a lesson marked done. Lessons are listed only when marked done; tracked time on other lessons counts as minutes.
+  function dayLabel(d) {
+    if (d === PP.today()) return 'Today';
+    if (d === PP.dayKey(1)) return 'Yesterday';
+    return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+  function drillTitle(id) { const d = PP.drillById ? PP.drillById(id) : null; return d ? d.title : id; }
+  function practiceLog() {
+    const list = PP.plog.days(PP.plog.ns());
+    const card = h('section', { class: 'card practice-log', 'aria-labelledby': 'plog-h' }, h('p', { class: 'card-cap', id: 'plog-h', text: 'Practice log' }));
+    if (!list.length) {
+      const nl = nextLesson(), mine = PP.drills ? PP.drills.forInst() : [];
+      card.appendChild(h('p', { class: 'caption', text: 'Nothing here yet. Finish a drill or mark a lesson done and your practice days will show up here.' }));
+      card.appendChild(h('div', { class: 'controls' },
+        nl ? h('a', { class: 'btn', href: hashFor(nl.id), text: 'Start the next lesson' }) : null,
+        mine.length ? h('button', { class: 'btn', type: 'button', text: 'Try a random drill', onclick: function () { location.hash = '#drill-' + mine[Math.floor(Math.random() * mine.length)].id; } }) : null));
+      return card;
+    }
+    function del(ev, what, extra) {
+      return h('button', { class: 'log-del', type: 'button', 'aria-label': 'Delete ' + what, onclick: function () {
+        PP.confirm('Delete "' + what + '" from your practice log?' + (extra || ''), 'Delete', 'Keep').then(function (ok) {
+          if (!ok) return;
+          const y = window.scrollY;
+          PP.plog.remove(ev.id);
+          PP.render(); window.scrollTo(0, y);
+        });
+      } }, PP.iconEl('x', 18));
+    }
+    function entry(text, sub, ev, what, extra) {
+      return h('div', { class: 'log-entry' }, h('span', { class: 'log-text' }, h('span', { text: text }), sub ? h('span', { class: 'row-sub', text: sub }) : null), del(ev, what, extra));
+    }
+    function dayRow(day, i) {
+      const sum = [];
+      if (day.lessons.length) sum.push(day.lessons.length + (day.lessons.length === 1 ? ' lesson' : ' lessons'));
+      const dn = day.drills.reduce(function (a, g) { return a + g.events.length; }, 0);
+      if (dn) sum.push(dn + (dn === 1 ? ' drill' : ' drills'));
+      const body = [];
+      day.lessons.forEach(function (ev) {
+        const l = lessonById(ev.ref), t = l ? lessonNo(l) + ' ' + l.title : 'Lesson ' + ev.ref;
+        body.push(entry(t, 'Lesson done', ev, t, ' It will be marked not done.'));
+      });
+      day.drills.forEach(function (g) {
+        const t = drillTitle(g.ref) + (g.events.length > 1 ? ' ×' + g.events.length : '');
+        const last = g.events[g.events.length - 1];
+        body.push(entry(t, [g.min ? g.min + ' min' : '', g.bpm ? g.bpm + ' bpm' : ''].filter(Boolean).join(' · ') || 'No time record', last, t, g.events.length > 1 ? ' This removes the latest of the ' + g.events.length + '.' : ''));
+      });
+      day.times.forEach(function (ev) { body.push(entry(ev.min + ' min tracked', '', ev, ev.min + ' minutes tracked')); });
+      return h('details', { class: 'log-day', 'data-key': 'plog-' + day.d, open: day.count <= 3 ? '' : null, hidden: i >= 7 ? '' : null },
+        h('summary', { class: 'row' },
+          h('span', { class: 'row-main' }, h('span', { class: 'row-title', text: dayLabel(day.d) }), h('span', { class: 'row-sub', text: sum.join(' · ') || 'Practice time' })),
+          h('span', { class: 'row-sub num', text: day.min ? day.min + ' min' : '' }), PP.iconEl('chevron-right', 18)),
+        h('div', { class: 'log-entries' }, body));
+    }
+    const rows = list.map(dayRow);
+    card.appendChild(h('div', { class: 'rows log-list' }, rows));
+    if (list.length > 7) {
+      const more = h('button', { class: 'btn log-more', type: 'button', text: 'Show more', 'aria-expanded': 'false', onclick: function () {
+        const open = more.getAttribute('aria-expanded') !== 'true';
+        rows.forEach(function (r, i) { if (i >= 7) r.hidden = !open; });
+        more.setAttribute('aria-expanded', String(open));
+        more.textContent = open ? 'Show fewer' : 'Show more';
+      } });
+      card.appendChild(more);
+    }
+    return card;
+  }
+
   function homeView(el) {
     const nl = nextLesson();
     const all = PP.allLessons();
@@ -90,6 +159,8 @@ window.PP = window.PP || {};
       h('p', {}, h('b', { class: 'num', text: minutesWeek() }), ' min this week'),
       h('p', {}, h('b', { class: 'num', text: streak() }), ' day streak'),
       ws ? h('p', {}, h('a', { href: '#ear-' + ws.m.id }, 'Weakest: ', h('b', { text: ws.m.title }), ' ' + Math.round(ws.p * 100) + '%')) : null));
+
+    el.appendChild(practiceLog());
 
     const stageCard = h('section', { class: 'card' }, h('p', { class: 'card-cap', text: 'Progress · ' + doneN + ' of ' + all.length + ' lessons' }),
       h('div', { class: 'rows' }, PP.stages().map(function (s) {
