@@ -21,6 +21,12 @@
   // Keep only the keys the app knows, with the types it expects, so a damaged or hand-edited
   // file cannot put strange values into the store. Unknown keys are dropped.
   const INSTRUMENTS = ['piano', 'guitar'];
+  // Practice log events: shape.js knows the exact shape; without it only entries with an id and a date pass.
+  function cleanEvents(v) {
+    const sh = PP.shape, list = Array.isArray(v) ? v : [];
+    if (sh) return list.filter(sh.validEvent).map(sh.cleanEvent);
+    return list.filter(function (e) { return isObj(e) && typeof e.id === 'string' && typeof e.d === 'string'; });
+  }
   function cleanNs(d) {
     d = isObj(d) ? d : {};
     return {
@@ -32,7 +38,8 @@
       tune: isObj(d.tune) && Array.isArray(d.tune.bars) ? d.tune : null,
       drills: objOf(d.drills, isObj),
       reading: objOf(d.reading, isObj),
-      theory: objOf(d.theory, isObj)
+      theory: objOf(d.theory, isObj),
+      events: cleanEvents(d.events)
     };
   }
 

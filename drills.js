@@ -18,18 +18,8 @@
 
   function stats(id) { return S().drills[id] || null; }
 
-  function log(id, minutes, bpm) {
-    const s = S(), d = PP.today();
-    minutes = Math.max(0, Math.round(minutes || 0));
-    const st = s.drills[id] = s.drills[id] || { n: 0, last: '', best: 0, hist: [] };
-    st.n = (st.n || 0) + 1;
-    st.last = d;
-    if (bpm) st.best = Math.max(st.best || 0, bpm);
-    st.hist = (st.hist || []).concat([{ d: d, min: minutes, bpm: bpm || 0 }]).slice(-20);
-    if (minutes) s.log[d] = (s.log[d] || 0) + minutes;
-    PP.store.save();
-    return st;
-  }
+  // One finished round: per-drill stats plus a practice log entry (practice-log.js).
+  function log(id, minutes, bpm, inst) { return PP.plog.recordDrill(id, minutes, bpm, inst); }
 
   function ago(dateStr) {
     if (!dateStr) return 'never';
@@ -99,7 +89,7 @@
     const kb = isG ? PP.fretKb() : PP.Keyboard({ lo: 36, hi: 84 });
 
     el.appendChild(h('header', { class: 'page-head' },
-      h('a', { class: 'crumb', href: '#drills', text: 'Drills' }),
+      PP.nav.link('#drills'),
       h('h1', { text: d.title }),
       h('div', { class: 'chips' },
         h('span', { class: 'chip soft', text: LEVEL_NAMES[d.level] }),
@@ -120,6 +110,7 @@
     const bLab = h('output', { class: 'mono bpm-out', text: bpm + ' bpm', 'aria-live': 'polite' });
     function setBpm(b) {
       bpm = Math.max(30, Math.min(240, b));
+      if (PP.session) PP.session.setBpm(bpm);
       bLab.textContent = bpm + ' bpm';
       PP.metro.setBpm(bpm);
       if (PP.band.running) PP.band.setBpm(bpm);
@@ -173,34 +164,43 @@
       kb.scrollToMiddle();
     }
 
-    // practice session (session.js) + log
-    const sessBtn = PP.btn('Start session', function () {
-      PP.session.start({ title: d.title, instructions: d.instructions.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n'), bpm: bpm,
-        onFinish: function (min, b) {
-          setBpm(b);
-          const st = log(d.id, min, b);
-          msg.textContent = (min ? 'Logged ' + min + ' min at ' + b + ' bpm.' : 'Logged a round at ' + b + ' bpm (no time record).') + (b >= st.best && b > 0 ? ' That is your best tempo so far.' : '');
-          statLine.textContent = doneLine(d.id);
-          paintHist();
-        } });
+    // Start practice opens the timer sheet (session.js). A drill counts as done when you end the timer and save it,
+    // or when you mark it done here with no timer.
+    const sessBtn = PP.btn('Start practice', function () {
+      PP.session.start({ title: d.title, kind: 'drill', id: d.id, bpm: bpm });
     }, 'primary');
+    const doneBtn = PP.btn('Mark drill done', function () {
+      const st = log(d.id, 0, bpm);
+      afterLog('Logged a round at ' + bpm + ' bpm (no time record).', st);
+    });
     const statLine = h('p', { class: 'muted', text: doneLine(d.id) });
     const msg = h('p', { class: 'small', 'aria-live': 'polite' });
     const histBox = h('div');
+    function afterLog(text, st) {
+      msg.textContent = text + (st && bpm >= st.best && bpm > 0 ? ' That is your best tempo so far.' : '');
+      statLine.textContent = doneLine(d.id);
+      paintHist();
+    }
+    // A timer saved from this drill (here or from another page) updates the stats shown.
+    cleanup.push(PP.session.on(function (info) {
+      if (info.kind !== 'drill' || info.id !== d.id) return;
+      const st = stats(d.id);
+      afterLog(info.min ? 'Logged ' + info.min + ' min.' : 'Logged a round.', st);
+    }));
     function paintHist() {
       histBox.innerHTML = '';
       const st = stats(d.id);
       if (!st || !st.hist || !st.hist.length) return;
       histBox.appendChild(h('h3', { text: 'Recent rounds' }));
       histBox.appendChild(h('div', { class: 'chips' }, st.hist.slice(-8).reverse().map(function (e) {
-        return h('span', { class: 'chip soft', text: e.d.slice(5) + ' · ' + e.min + 'm' + (e.bpm ? ' · ' + e.bpm : '') });
+        return h('span', { class: 'chip soft', text: e.d.slice(5) + ' · ' + (e.min ? e.min + 'm' : 'no time') + (e.bpm ? ' · ' + e.bpm : '') });
       })));
     }
     paintHist();
     el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'Log it' }),
-      h('div', { class: 'controls' }, sessBtn),
+      h('div', { class: 'controls' }, sessBtn, doneBtn),
       msg, statLine, histBox,
-      h('p', { class: 'muted small', text: 'Logging adds the minutes to today\'s practice and records the tempo on the metronome above.' })));
+      h('p', { class: 'muted small', text: 'A drill counts when you save the timer or mark it done. It shows in your practice log on Today, with the tempo from the metronome above.' })));
 
     if (PP.rec && PP.rec.panel) el.appendChild(PP.rec.panel('drill-' + d.id, cleanup, { bpm: function () { return bpm; }, reference: d.play && d.play[0] ? function () { return { seq: d.play[0].seq, bpm: bpm }; } : null }));
 

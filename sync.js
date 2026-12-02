@@ -60,6 +60,13 @@
     const ll = L('log'), rl = R('log');
     Object.keys(Object.assign({}, rl, ll)).forEach(function (d) { out.log[d] = Math.max(ll[d] || 0, rl[d] || 0); });
 
+    // Practice log events: union by id (an id is one thing done, so the same id on both sides is one entry).
+    const evSeen = {}, evAll = [];
+    (Array.isArray(local.events) ? local.events : []).concat(Array.isArray(remote.events) ? remote.events : []).forEach(function (e) {
+      if (isObj(e) && typeof e.id === 'string' && !evSeen[e.id]) { evSeen[e.id] = 1; evAll.push(e); }
+    });
+    out.events = evAll;
+
     out.tune = local.tune || remote.tune || null;
     out.pref = Object.assign({}, R('pref'), L('pref'));
     // Per-item practice stats (drills, reading): counts and bests take the max, the latest date wins,

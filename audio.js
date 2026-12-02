@@ -392,7 +392,7 @@ window.PP = window.PP || {};
   };
 
   PP.audio = {
-    ensure: ensure, now: now, mix: mix, piano: piano, pluck: pluck, bass: bass, click: click, parseSeq: parseSeq, playSeq: playSeq,
+    ensure: ensure, now: now, unlocked: function () { return !!ctx && ctx.state === 'running'; }, mix: mix, piano: piano, pluck: pluck, bass: bass, click: click, parseSeq: parseSeq, playSeq: playSeq,
     stopAll: stopAll, Transport: Transport, playPattern: playPattern,
     noteOn: function (m) { return piano(m, undefined, Infinity, 0.85); },
     playNotes: function (midis, dur) { ensure(); midis.forEach(function (m) { piano(m, undefined, dur || 1.4, 0.75); }); }

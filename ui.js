@@ -53,7 +53,7 @@ window.PP = window.PP || {};
     // PP.store.s is a stable view: sections read and write the current instrument's namespace,
     // pref reads and writes the shared root. Views holding PP.store.s keep working after replace().
     const view = {};
-    shape.SECTIONS.concat('tune').forEach(function (k) {
+    shape.SECTIONS.concat('tune', 'events').forEach(function (k) {
       Object.defineProperty(view, k, { enumerable: true,
         get: function () { return root.inst[current()][k]; },
         set: function (v) { root.inst[current()][k] = v; } });
@@ -68,9 +68,18 @@ window.PP = window.PP || {};
     function save() { write(); listeners.forEach(function (f) { try { f(); } catch (e) {} }); }
     // Swap in new data (from sync or backup) without telling save listeners. Accepts v1 or v2 shapes.
     function replace(obj) { root = shape.toRoot(JSON.parse(JSON.stringify(obj || {}))); write(); }
+    // The running practice timer lives under its own key: it is per device, so it never syncs or lands in a backup.
+    const ACTIVE = 'scratchToChanges.active';
+    function getActive() {
+      try { const a = JSON.parse(localStorage.getItem(ACTIVE)); return a && typeof a === 'object' && !Array.isArray(a) && a.mode ? a : null; } catch (e) { return null; }
+    }
+    function setActive(a) {
+      try { if (a) localStorage.setItem(ACTIVE, JSON.stringify(a)); else localStorage.removeItem(ACTIVE); } catch (e) {}
+    }
     load();
     write();
     return {
+      getActive: getActive, setActive: setActive,
       get s() { return view; }, get root() { return root; },
       inst: function (name) { return root.inst[name] || null; },
       current: current, save: save, replace: replace,

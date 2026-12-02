@@ -448,7 +448,7 @@ window.PP = window.PP || {};
     const bars = stdBars(std), keyPc = M.parseName(std.key).pc;
     // Numerals are read from the tonic; a minor tune reads them from its relative major so i shows as vi.
     const numPc = std.minor ? (keyPc + 3) % 12 : keyPc;
-    root.appendChild(h('p', { class: 'back' }, h('a', { href: '#jazz-standards', text: '← All standards' })));
+    root.appendChild(h('p', { class: 'back' }, PP.nav.link('#jazz-standards')));
     root.appendChild(h('section', { class: 'panel prose' },
       h('p', { class: 'eyebrow', text: std.level }),
       h('h2', { text: std.title }),

@@ -24,12 +24,8 @@ window.PP = window.PP || {};
     return { done: d, total: stage.lessons.length, pct: Math.round(d / stage.lessons.length * 100) };
   }
   function nextLesson() { return PP.allLessons().filter(function (l) { return !S().done[l.id]; })[0]; }
-  function minutesToday() { return S().log[PP.today()] || 0; }
-  function streak() {
-    let n = 0, i = S().log[PP.dayKey(0)] > 0 ? 0 : 1;
-    while ((S().log[PP.dayKey(i)] || 0) > 0) { n++; i++; }
-    return n;
-  }
+  // Streak and minutes come from the practice log events (practice-log.js), the same data Today lists.
+  function streak() { return PP.plog.streak(PP.plog.ns()); }
 
   // Open the Jazz Lab on a specific tab and preset.
   PP.openJazz = function (tab, preset) {
@@ -54,7 +50,7 @@ window.PP = window.PP || {};
     const drillMin = lessonDrills(l).slice(0, 2).reduce(function (s, d) { return s + (d.minutes || 0); }, 0);
     return { read: read, practice: Math.max(5, 2 + (l.ex || []).length * 3 + drillMin) };
   }
-  function minutesWeek() { let m = 0; for (let i = 0; i < 7; i++) m += S().log[PP.dayKey(i)] || 0; return m; }
+  function minutesWeek() { return PP.plog.minutesWeek(PP.plog.ns()); }
   // Lowest ear-training accuracy with at least five answers.
   function weakestSkill() {
     const modes = PP.ear.MODES.concat([{ id: 'echo', title: 'Melody echo' }, { id: 'rhythm', title: 'Rhythm check' }]);
@@ -320,7 +316,7 @@ window.PP = window.PP || {};
     const staves = [];
     const doneBtn = h('button', { class: 'btn big', type: 'button' });
     function paintDone() { doneBtn.textContent = S().done[l.id] ? 'Done. Mark as not done' : 'Mark lesson complete'; }
-    doneBtn.addEventListener('click', function () { if (S().done[l.id]) delete S().done[l.id]; else S().done[l.id] = true; PP.store.save(); paintDone(); });
+    doneBtn.addEventListener('click', function () { PP.plog.setLessonDone(l.id, !S().done[l.id]); paintDone(); });
     paintDone();
 
     const drills = lessonDrills(l);
@@ -343,6 +339,7 @@ window.PP = window.PP || {};
     el.appendChild(h('div', { class: 'lesson-grid' }, main, side));
 
     main.appendChild(h('header', { class: 'lesson-head' },
+      PP.nav.link('#path'),
       h('a', { class: 'caption', href: '#path', text: 'Stage ' + l.stage.id + ' · Lesson ' + lessonNo(l) }),
       h('h1', { class: 't-title', text: l.title }),
       h('p', { class: 'lesson-why', text: l.why || (l.goals.join('. ') + '.') }),
@@ -408,10 +405,7 @@ window.PP = window.PP || {};
         PP.playOn(kb, firstEx.play, firstEx.bpm || 90);
       } }, PP.iconEl('play', 16), h('span', { text: 'Play example' })) : null,
       h('button', { class: 'btn primary', type: 'button', text: 'Start practice', onclick: function () {
-        PP.session.start({ title: lessonNo(l) + ' ' + l.title, bpm: bpm,
-          instructions: [l.warm, firstEx ? firstEx.t + (firstEx.d ? ': ' + firstEx.d : '') : ''].filter(Boolean).join('\n\n'),
-          markDone: { isDone: function () { return !!S().done[l.id]; },
-            toggle: function () { if (S().done[l.id]) delete S().done[l.id]; else S().done[l.id] = true; PP.store.save(); paintDone(); } } });
+        PP.session.start({ title: lessonNo(l) + ' ' + l.title, kind: 'lesson', id: l.id, bpm: bpm });
       } })));
     practice.appendChild(h('div', { class: 'dd-group' }, exDD,
       drills.length > 2 ? dd('More drills for this lesson', h('div', { class: 'cards' }, drills.slice(2).map(PP.drills.card))) : null));
@@ -482,7 +476,7 @@ window.PP = window.PP || {};
     const t = PP.THEORY[i];
     PP.levelsUI.remember('theory', t.level);
     { const th = S().theory = S().theory || {}, r = th[t.id] = th[t.id] || { n: 0, last: '' }; if (!r.n) { r.n = 1; r.last = PP.today(); PP.store.save(); } }
-    el.appendChild(h('header', { class: 'page-head' }, h('a', { class: 'crumb', href: '#theory', text: 'Theory' }), h('h1', { text: t.title }), h('p', { class: 'lead', text: t.intro })));
+    el.appendChild(h('header', { class: 'page-head' }, PP.nav.link('#theory'), h('h1', { text: t.title }), h('p', { class: 'lead', text: t.intro })));
     const top = t.top == null ? 3 : t.top;
     const stub = { flash: function () {}, scrollToMiddle: function () {} };
     const staves = [];
