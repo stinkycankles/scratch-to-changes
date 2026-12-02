@@ -242,59 +242,43 @@
     draw();
     return wrap;
   }
+  const DRILL_DESCS = { beginner: 'Short, slow routines to build the basics.', intermediate: 'Faster routines across keys and positions.', advanced: 'Full-tempo jazz vocabulary and voicings.' };
   function library(el) {
     const all = forInst();
-    el.appendChild(h('header', { class: 'page-head' }, h('p', { class: 'eyebrow', text: 'Practice' }), h('h1', { text: 'Drills' }),
-      h('p', { class: 'lead', text: 'Short, repeatable practice tasks. Pick one, set the metronome, play for a few minutes and log it. Every drill is open.' })));
-    const list = h('div', { class: 'drill-list' });
-    const search = h('input', { type: 'search', id: 'drill-q', placeholder: 'Search drills', value: filt.q, oninput: function (e) { filt.q = e.target.value; paint(); } });
-    const count = h('p', { class: 'muted small', 'aria-live': 'polite' });
-    function current() {
-      const q = filt.q.trim().toLowerCase();
-      return all.filter(function (d) {
-        if (filt.levels.length && filt.levels.indexOf(d.level) < 0) return false;
-        if (filt.skills.length && filt.skills.indexOf(d.skill) < 0) return false;
-        if (q && (d.title + ' ' + (SKILL_NAMES[d.skill] || d.skill) + ' ' + (d.instructions || []).join(' ')).toLowerCase().indexOf(q) < 0) return false;
-        return true;
+    const items = all.map(function (d) {
+      const st = stats(d.id), n = st && st.n ? st.n : 0;
+      return { id: d.id, title: d.title, level: d.level, group: SKILL_NAMES[d.skill] || d.skill, skill: d.skill, order: d.order || 0, href: '#drill-' + d.id,
+        sub: d.minutes + ' min', mark: n ? 'done ' + n + (n === 1 ? ' time' : ' times') : '', hay: (d.instructions || []).join(' ') };
+    });
+    function start(level) {
+      const at = items.filter(function (it) { return it.level === level; });
+      const tot = {};
+      at.forEach(function (it) { tot[it.skill] = (tot[it.skill] || 0) + ((stats(it.id) || {}).n || 0); });
+      const skills = Object.keys(tot).sort(function (a, b) { return tot[a] - tot[b] || PP.DRILL_SKILLS.indexOf(a) - PP.DRILL_SKILLS.indexOf(b); }).slice(0, 2);
+      return skills.map(function (sk) {
+        const g = at.filter(function (it) { return it.skill === sk; }).sort(function (a, b) {
+          return ((stats(a.id) || {}).n || 0) - ((stats(b.id) || {}).n || 0) || a.order - b.order;
+        })[0];
+        return { item: g, cap: 'Least practised · ' + g.sub };
       });
     }
-    function paint() {
-      list.innerHTML = '';
-      const ds = current();
-      count.textContent = ds.length + (ds.length === 1 ? ' drill' : ' drills');
-      if (!ds.length) { list.appendChild(h('p', { class: 'muted', text: 'No drills match. Clear the search or a filter.' })); return; }
-      PP.DRILL_SKILLS.forEach(function (sk) {
-        const g = ds.filter(function (d) { return d.skill === sk; });
-        if (!g.length) return;
-        g.sort(function (x, y) { return PP.DRILL_LEVELS.indexOf(x.level) - PP.DRILL_LEVELS.indexOf(y.level); });
-        list.appendChild(h('section', { class: 'card drill-group' },
-          h('h2', { class: 'group', text: SKILL_NAMES[sk] || sk }),
-          h('div', { class: 'rows' }, g.map(row))));
-      });
-    }
-    const levelOpts = PP.DRILL_LEVELS.filter(function (l) { return all.some(function (d) { return d.level === l; }); }).map(function (l) { return [l, LEVEL_NAMES[l]]; });
-    const skillOpts = PP.DRILL_SKILLS.filter(function (s) { return all.some(function (d) { return d.skill === s; }); }).map(function (s) { return [s, SKILL_NAMES[s]]; });
-    el.appendChild(h('section', { class: 'panel drill-filters' },
-      h('div', { class: 'field' }, h('label', { for: 'drill-q', text: 'Search' }), search),
-      h('p', { class: 'card-cap', text: 'Level' }), pillGroup('Level', levelOpts, filt.levels, paint),
-      h('p', { class: 'card-cap', text: 'Skill' }), pillGroup('Skill', skillOpts, filt.skills, paint),
-      h('div', { class: 'controls' },
-        PP.btn('Random drill', function () {
-          const ds = current().length ? current() : all;
-          if (ds.length) location.hash = '#drill-' + ds[Math.floor(Math.random() * ds.length)].id;
-        }, 'primary'), count)));
-    el.appendChild(h('a', { class: 'card link read-entry', href: '#read' },
+    const random = h('button', { type: 'button', class: 'lv-quiet', text: 'Random drill', onclick: function () {
+      if (all.length) location.hash = '#drill-' + all[Math.floor(Math.random() * all.length)].id;
+    } });
+    const reading = h('a', { class: 'card link read-entry', href: '#read' },
       h('h3', { text: 'Reading trainers' }),
       h('p', { text: PP.shell && PP.shell.instrument && PP.shell.instrument() === 'guitar'
         ? 'Name notes on the staff and the fretboard, read tab, intervals and chords, and tap rhythms back. Answers on the fretboard, computer keys or the mic.'
-        : 'Name notes on the staff, read intervals and chords, and tap rhythms back. Answers on the keyboard, computer keys or the mic.' })));
-    el.appendChild(list);
-    paint();
+        : 'Name notes on the staff, read intervals and chords, and tap rhythms back. Answers on the keyboard, computer keys or the mic.' }));
+    PP.levelsUI.page(el, { page: 'drills', eyebrow: 'Practice', title: 'Drills', searchLabel: 'Search all levels', descs: DRILL_DESCS, items: items, start: start,
+      startExtra: random, extra: reading,
+      groupOrder: function () { return PP.DRILL_SKILLS.map(function (sk) { return SKILL_NAMES[sk] || sk; }); } });
   }
 
   function view(el, id, cleanup) {
     if (!id) return library(el);
     const d = PP.drillById(id);
+    if (d && PP.levelsUI) PP.levelsUI.remember('drills', d.level);
     if (!d) { el.appendChild(h('p', {}, 'That drill does not exist. ', h('a', { href: '#drills', text: 'Back to all drills' }))); return; }
     runner(el, d, cleanup);
   }

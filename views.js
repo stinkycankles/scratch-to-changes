@@ -452,20 +452,29 @@ window.PP = window.PP || {};
   }
 
   // ---------- Theory ----------
+  const THEORY_DESCS = { beginner: 'Notes, the staff, rhythm, and your first scales and chords.', intermediate: 'Seventh chords, modes, ii-V-I and how keys connect.', advanced: 'Alterations, substitutions, voice leading and reharmonizing.' };
   function theoryIndex(el) {
-    el.appendChild(h('header', { class: 'page-head' }, h('p', { class: 'eyebrow', text: 'Theory' }), h('h1', { text: 'Theory reference' }),
-      h('p', { class: 'lead', text: 'Every topic has something to hear and play. The first eight are the foundation. The jazz topics build on them.' })));
-    ['Foundations', 'Jazz'].forEach(function (g) {
-      el.appendChild(h('h2', { class: 'group', text: g === 'Jazz' ? 'Jazz harmony (advanced)' : 'Foundations' }));
-      el.appendChild(h('div', { class: 'cards' }, PP.THEORY.filter(function (t) { return (t.level === 'beginner' ? 'Foundations' : 'Jazz') === g; }).map(function (t) {
-        return h('a', { class: 'card link', href: '#theory-' + t.id }, h('h3', { text: t.title }), h('p', { text: t.intro }));
-      })));
+    const read = function (id) { const r = S().theory && S().theory[id]; return !!(r && r.n); };
+    const items = PP.THEORY.map(function (t) {
+      return { id: t.id, title: t.title, level: t.level, group: t.group, order: t.order, href: '#theory-' + t.id, sub: t.intro, mark: read(t.id) ? 'read' : '', hay: t.intro };
     });
+    PP.levelsUI.page(el, { page: 'theory', eyebrow: 'Theory', title: 'Theory', searchLabel: 'Search all levels', descs: THEORY_DESCS, items: items,
+      start: function (level) {
+        return items.filter(function (it) { return it.level === level && !read(it.id); }).sort(function (a, b) { return a.order - b.order; }).slice(0, 2)
+          .map(function (it) { return { item: it, cap: 'Next in order' }; });
+      },
+      groupOrder: function (level) {
+        const seen = [];
+        items.filter(function (it) { return it.level === level; }).sort(function (a, b) { return a.order - b.order; }).forEach(function (it) { if (seen.indexOf(it.group) < 0) seen.push(it.group); });
+        return seen;
+      } });
   }
   function theoryTopic(el, id) {
     const i = PP.THEORY.map(function (t) { return t.id; }).indexOf(id);
     if (i < 0) { theoryIndex(el); return; }
     const t = PP.THEORY[i];
+    PP.levelsUI.remember('theory', t.level);
+    { const th = S().theory = S().theory || {}, r = th[t.id] = th[t.id] || { n: 0, last: '' }; if (!r.n) { r.n = 1; r.last = PP.today(); PP.store.save(); } }
     el.appendChild(h('header', { class: 'page-head' }, h('a', { class: 'crumb', href: '#theory', text: 'Theory' }), h('h1', { text: t.title }), h('p', { class: 'lead', text: t.intro })));
     t.sections.forEach(function (sec) {
       const box = h('section', { class: 'panel prose' }, h('h2', { text: sec.h }));

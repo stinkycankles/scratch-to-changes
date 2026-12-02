@@ -165,3 +165,26 @@ input[type="file"] { min-height: var(--tap); padding: 8px 0; }
 .drill-row .row-title { overflow-wrap: anywhere; }
 .chunk-play { margin-top: 8px; display: grid; gap: 8px; }
 .chunk-play .btn { justify-self: start; }
+
+/* Levels (theory and drills pages) */
+.lv-top { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+.lv-top .lv-seg { align-self: flex-start; max-width: 100%; }
+.lv-desc { margin: 0; }
+.lv-search { width: 100%; }
+.lv-start { margin-bottom: 14px; }
+.lv-start-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lv-start-head .card-cap { margin: 0; }
+.lv-quiet { background: none; border: 0; color: var(--text-secondary); font: 500 var(--fs-caption) var(--font-sans); min-height: 36px; padding: 0 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; position: relative; }
+.lv-quiet::after { content: ""; position: absolute; inset: -4px 0; }
+.lv-body { container-type: inline-size; }
+.lv-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+@container (min-width: 700px) { .lv-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lv-group { border: var(--hair) solid var(--border); border-radius: 14px; background: var(--surface-2); padding: 0 14px; }
+.lv-group:last-of-type { border-bottom: var(--hair) solid var(--border); }
+.lv-group > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-weight: 600; cursor: pointer; }
+.lv-count { color: var(--text-muted); font-weight: 500; font-size: var(--fs-caption); }
+.lv-row .row-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lv-mark { font-size: var(--fs-caption); color: var(--text-muted); white-space: nowrap; }
+.lv-more { width: 100%; border: 0; border-top: var(--hair) solid var(--border); background: none; color: var(--text-secondary); font: 500 15px var(--font-sans); justify-content: center; cursor: pointer; }
+input[type="search"].lv-search { font: inherit; color: var(--text-primary); background: var(--surface-1); border: var(--hair) solid var(--border-strong); border-radius: var(--r-ctl); min-height: var(--tap); padding: 8px 12px; -webkit-appearance: none; appearance: none; }
+.lv-extra { margin-top: 14px; }
