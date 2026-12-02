@@ -152,6 +152,7 @@
   function checkUrl(url) {
     if (!url) throw new Error('The Sync server box is empty. Type your server address (like https://your-worker.workers.dev) into it, then try again. The code alone is not enough.');
     if (/^http:\/\//i.test(url)) throw new Error('Use https:// rather than http://. Browsers on iPhone and iPad block plain http from this page.');
+    try { if (new URL(url).host === location.host) throw new Error('self'); } catch (e) { if (e.message === 'self') throw new Error('That is the address of this app itself, not the sync server. Use the address of the sync Worker (it usually starts with https://scratch-to-changes-sync.) that your other device uses.'); }
     if (!/^https:\/\/[^\s\/]+\.[^\s\/]+/i.test(url)) throw new Error('That does not look like a server address. It should start with https:// and look like https://your-worker.workers.dev (no spaces).');
   }
   function codeMsg(raw, code) {
@@ -163,6 +164,7 @@
     try { return await r.json(); } catch (e) { throw new Error('The address answered, but not like a sync server (no data came back). Check you used the Worker address and not another website.'); }
   }
   function statusMsg(r, j) {
+    if (r.status === 404 && !(j && j.error === 'no data for this code')) return 'That address answered "page not found", so it is not the sync server (it may be the app itself or another site). Use the sync Worker address your other device uses, usually https://scratch-to-changes-sync.<name>.workers.dev.';
     if (r.status === 404 && j && j.error === 'not found') return 'The server answered but this is not the sync address (page not found). Check the address.';
     if (r.status === 400) return 'The server rejected the code as invalid. Check it for typos.';
     if (r.status === 413) return 'Your progress is too big for the server (over 512 KB).';
