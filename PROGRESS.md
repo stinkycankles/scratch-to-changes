@@ -22,12 +22,13 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] B7 guitar drills (65 in data-guitar-drills*.js, runner uses fretboard)  [x] B8 guitar jazz lab (jazz-gtr.js, jazzKb adapter, sw v41)  [x] B9 theory fretboard examples (widgetKb in ui.js, sw v42)  [x] finish: sweep, docs
 - [~] Phase 4: microphone and recording (prompt: phase4.md; mic.js, recorder.js already existed from Round 2, so each step is a gap-fill)
   - [x] 1 mic.js: remembered permission/device (pref.mic), device choice + fallback, mic-panel.js (PP.micPanel), sw v43
-  - [ ] 2 pitch.js  [ ] 3 use in app  [ ] 4 recorder audit  [ ] 5 help page  [ ] finish sweep + docs
+  - [x] 2 pitch.js (PP.pitch ranges, guitar written note, chord guess, tests/pitch.test.mjs, accuracy in CONTENT-REVIEW.md, sw v44)
+  - [ ] 3 use in app  [ ] 4 recorder audit  [ ] 5 help page  [ ] finish sweep + docs
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 4 step 2: pitch.js (per-instrument range, guitar written note, chroma chords, Node tests, accuracy notes).
+Phase 4 step 3: use the mic in the app (note/scale drills lighting staff/tab/fretboard, note reader by playing, echo ear, play-along check, non-mic fallbacks).
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.

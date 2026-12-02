@@ -310,8 +310,10 @@
     const muted = t < muteUntil;
     // Loudness from the newest 256 samples, for sharp onset timing. Pitch from the whole window.
     const level = muted ? 0 : rms(buf, buf.length - 256, buf.length);
-    const p = muted ? null : yin(buf, ctx.sampleRate, { minFreq: 65, maxFreq: 1600 });
-    const n = p && p.clarity > 0.8 ? nearest(p.freq) : null;
+    const rg = PP.pitch ? PP.pitch.range(PP.shell && PP.shell.instrument ? PP.shell.instrument() : 'piano') : { minFreq: 65, maxFreq: 1600, minRms: 0.01, minClarity: 0.8, lowMidi: 0, highMidi: 127 };
+    const p = muted ? null : yin(buf, ctx.sampleRate, { minFreq: rg.minFreq, maxFreq: rg.maxFreq, minRms: rg.minRms });
+    let n = p && p.clarity > rg.minClarity ? nearest(p.freq) : null;
+    if (n && (n.midi < rg.lowMidi - 1 || n.midi > rg.highMidi)) n = null;
     // `stable` is the steadied note (majority of recent frames, octave slips folded back); use it for answers.
     const stable = muted ? (steady.reset(), null) : steady.feed(n ? n.midi : null);
     let ch = null;
@@ -427,7 +429,7 @@
       update: function (f) {
         const m = f && f.stable !== undefined ? f.stable : f && f.midi;
         if (m === null || m === undefined) { if (last !== null) { name.textContent = '-'; cents.textContent = ''; last = null; } return; }
-        if (m !== last) { name.textContent = PP.music.pretty(PP.music.midiName(m, opts.sharps)); last = m; }
+        if (m !== last) { name.textContent = PP.music.pretty(PP.music.midiName((opts.inst || (PP.shell && PP.shell.instrument && PP.shell.instrument())) === 'guitar' ? m + 12 : m, opts.sharps)); last = m; }
         const c = f.midi === m ? Math.round(f.cents) : 0;
         cents.textContent = Math.abs(c) < 6 ? 'in tune' : (c > 0 ? '+' : '') + c + ' cents';
       },
