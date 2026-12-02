@@ -21,6 +21,7 @@ Audio needs a user click before it plays (browser rule).
 - Lesson exercises use a sequence syntax: `C4 D4:2 E4+G4+B4 _:1` (note, `:beats`, `+` for chords, `_` for rest).
 - Lessons use `why`, `chunks` [{t, d, eg}] and `more` {deeper, works, example, mistakes[], jazz}, with `more` in dropdowns closed by default. `ex`, `check` and `warm` are unchanged.
 - Drill sessions (`PP.session`) have three modes: 'stopwatch', 'timer' and 'none'. All of them log through `PP.drills.log`, and 'none' logs 0 minutes but keeps the bpm.
+- `#theory` and `#drills` share `levels.js` (`PP.levelsUI.page`): search, level `.seg`, Start here, `<details>` groups. Topics and drills carry `level`, `group`/`skill` and `order`; new ones slot in by those fields. The level is remembered in `pref.levels[page][instrument]`, opening a topic or drill sets it, and theory read marks live in the `theory` store section.
 - Content lives in `data-lessons.js`, `data-theory.js`, `data-drills.js` and `data-standards.js`; edit those to change the course.
 
 ## Conventions

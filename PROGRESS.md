@@ -24,14 +24,14 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] 1 mic.js: remembered permission/device (pref.mic), device choice + fallback, mic-panel.js (PP.micPanel), sw v43
   - [x] 2 pitch.js (PP.pitch ranges, guitar written note, chord guess, tests/pitch.test.mjs, accuracy in CONTENT-REVIEW.md, sw v44)
   - [x] 3 use in app: #listen (mic-practice.js: note/scale drills, in-time check, on-screen fallback, sw v46, #listen loads clean on both instruments) done; echo ear + reader already play-answerable  [x] 4 recorder audit (already had mime, IndexedDB, list, rename, notes, compare, band mix; added chosen-input device + quota message, sw v47)  [x] 5 help page (mic-help.js, PP.micHelp: dropdown in Settings and the mic panel, sw v48)  [x] finish: sweep 4112 route/size/theme/instrument checks, 0 JS errors, no sideways scroll; mic tracks released, recording save/rename/play/delete, denied and no-mic paths, v1 save; docs (sw v48)
-- [~] Levels rework (levels rework prompt.md; Phase 5 not done, so only existing topics are levelled; new topics slot in via level/group/order)
+- [x] Levels rework (levels rework prompt.md; Phase 5 not done, so only existing topics are levelled; new topics slot in via level/group/order)
   - [x] 1 theory topics get level, group, order (tests/theory-levels.test.mjs; beginner 11, intermediate 14, advanced 10); new `theory` store section (read marks) + pref.levels, sw v50
-  - [x] 2 drills: stable `order` per instrument/level/skill (57/57/43), no drill lacked a level, sw v51  [x] 3 rebuild #theory and #drills (levels.js PP.levelsUI: level seg, Start here, details groups, search, deep links; sw v56; sweep of 375 checks passed, 0 JS errors)  [ ] 4 docs, report
+  - [x] 2 drills: stable `order` per instrument/level/skill (57/57/43), no drill lacked a level, sw v51  [x] 3 rebuild #theory and #drills (levels.js PP.levelsUI: level seg, Start here, details groups, search, deep links; sw v56; sweep of 375 checks passed, 0 JS errors)  [x] 4 docs, report
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Finish the levels rework (step 4 above), then Phase 5, then Phase 6. Start Phase 5 (phase5.md if present): theory expansion, jazz standards, analysis drills. Phase 4 needs hand-testing on real devices (real guitar and piano with the mic, recording and playback on phone and iPad, iOS mic permission).
+Levels rework done (sw v56). Next: Phase 5 (phase5.md if present): theory expansion, jazz standards, analysis drills. Phase 4 needs hand-testing on real devices (real guitar and piano with the mic, recording and playback on phone and iPad, iOS mic permission).
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.
