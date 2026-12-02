@@ -6,6 +6,7 @@ globalThis.window = globalThis;
 const require = createRequire(import.meta.url);
 require('../music.js');
 require('../data-theory.js');
+require('../data-theory-deeper.js');
 const PP = globalThis.PP;
 const M = PP.music;
 
@@ -30,7 +31,7 @@ function accepts(topic, qPart, engine) {
 }
 
 test('every theory topic has well-formed exercises', () => {
-  assert.equal(PP.THEORY.length, 35);
+  assert.ok(PP.THEORY.length >= 35);
   for (const t of PP.THEORY) {
     assert.ok(t.exercises.length >= 3, t.id);
     for (const e of t.exercises) {

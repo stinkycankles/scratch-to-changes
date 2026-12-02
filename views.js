@@ -476,20 +476,38 @@ window.PP = window.PP || {};
     PP.levelsUI.remember('theory', t.level);
     { const th = S().theory = S().theory || {}, r = th[t.id] = th[t.id] || { n: 0, last: '' }; if (!r.n) { r.n = 1; r.last = PP.today(); PP.store.save(); } }
     el.appendChild(h('header', { class: 'page-head' }, h('a', { class: 'crumb', href: '#theory', text: 'Theory' }), h('h1', { text: t.title }), h('p', { class: 'lead', text: t.intro })));
-    t.sections.forEach(function (sec) {
-      const box = h('section', { class: 'panel prose' }, h('h2', { text: sec.h }));
-      if (sec.html) { const d = h('div', { class: 'rich', html: sec.html }); box.appendChild(d); }
+    const top = t.top == null ? 3 : t.top;
+    const stub = { flash: function () {}, scrollToMiddle: function () {} };
+    const staves = [];
+    function secBody(sec) {
+      const body = h('div', { class: 'tsec' });
+      if (sec.html) body.appendChild(h('div', { class: 'rich', html: sec.html }));
       if (sec.table) {
-        box.appendChild(h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, sec.table.head.map(function (x) { return h('th', { text: x }); }))),
+        body.appendChild(h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, sec.table.head.map(function (x) { return h('th', { text: x }); }))),
           h('tbody', {}, sec.table.rows.map(function (r) { return h('tr', {}, r.map(function (c) { return h('td', { text: c }); })); })))));
       }
-      if (sec.widget) { const n = widgetNode(sec.widget); if (n) box.appendChild(n); }
-      if (sec.presets) box.appendChild(h('div', { class: 'controls' }, sec.presets.map(function (p) { return PP.btn(p[0], function () { PP.openJazz('band', p[1]); }); })));
-      el.appendChild(box);
+      if (sec.play) {
+        const st = PP.score(sec.play, { label: 'Example: ' + sec.h });
+        staves.push(st);
+        body.appendChild(h('div', { class: 'chunk-play' }, st.el, h('button', { class: 'btn', type: 'button', onclick: function () {
+          PP.audio.stopAll(); staves.forEach(function (x) { x.clear(); });
+          PP.playOn(stub, sec.play, sec.bpm || 80, function () { st.clear(); }, function (k) { st.highlight(k); });
+        } }, PP.iconEl('play', 16), h('span', { text: 'Play example' }))));
+      }
+      if (sec.widget) { const n = widgetNode(sec.widget); if (n) body.appendChild(n); }
+      if (sec.presets) body.appendChild(h('div', { class: 'controls' }, sec.presets.map(function (p) { return PP.btn(p[0], function () { PP.openJazz('band', p[1]); }); })));
+      return body;
+    }
+    t.sections.slice(0, top).forEach(function (sec) {
+      el.appendChild(h('section', { class: 'panel prose' }, h('h2', { text: sec.h }), secBody(sec)));
     });
-    if (t.exercises && t.exercises.length) el.appendChild(theoryExercises(t));
+    const group = h('div', { class: 'dd-group theory-dd' });
+    t.sections.slice(top).forEach(function (sec) { group.appendChild(dd(sec.h, secBody(sec))); });
+    const exBox = (t.exercises && t.exercises.length) ? theoryExercises(t) : null;
     const rel = theoryRelated(t);
-    if (rel) el.appendChild(rel);
+    if (rel) group.appendChild(dd('Related lessons, drills and tunes', rel));
+    if (group.children.length) { el.appendChild(ddTools(group)); el.appendChild(group); }
+    if (exBox) el.appendChild(exBox);
     el.appendChild(h('nav', { class: 'pager' },
       i > 0 ? h('a', { href: '#theory-' + PP.THEORY[i - 1].id, text: '← ' + PP.THEORY[i - 1].title }) : h('span'),
       i < PP.THEORY.length - 1 ? h('a', { href: '#theory-' + PP.THEORY[i + 1].id, text: PP.THEORY[i + 1].title + ' →' }) : h('span')));
@@ -514,7 +532,7 @@ window.PP = window.PP || {};
         const v = normAnswer(input.value);
         if (!v) { out.textContent = 'Type an answer first.'; out.className = 'ex-result'; return; }
         const ok = accepted.some(function (a) { return normAnswer(a) === v; });
-        out.textContent = (ok ? 'Correct. ' : 'Not quite. ') + 'Answer: ' + accepted[0];
+        out.textContent = (ok ? 'Correct. ' : 'Not quite. ') + 'Answer: ' + accepted[0] + (ex.why ? '. ' + ex.why : '');
         out.className = 'ex-result ' + (ok ? 'ok' : 'no');
       }
       input.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
@@ -533,7 +551,7 @@ window.PP = window.PP || {};
     const drills = (PP.DRILLS || []).filter(function (d) { return D.indexOf(d.id) >= 0 || (d.link && d.link.href === '#theory-' + t.id); });
     const tunes = (PP.STANDARDS || []).filter(function (x) { return x.theory.indexOf(t.id) >= 0; });
     if (!lessons.length && !drills.length && !tunes.length) return null;
-    const box = h('section', { class: 'panel prose related' }, h('h2', { text: 'Related' }));
+    const box = h('div', { class: 'related' });
     if (lessons.length) {
       box.appendChild(h('h3', { text: 'Lessons' }));
       box.appendChild(h('ul', { class: 'related-list' }, lessons.map(function (l) {
