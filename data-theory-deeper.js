@@ -108,6 +108,61 @@ window.PP = window.PP || {};
     ]
   };
 
+  PATCH.modes = {
+    play: [[0, 'D4 E4 F4 G4 A4 B4 C5 D5']],
+    add: [{ h: 'Parent scale or colour?', html: '<p>There are two ways to meet a mode. The <b>parent-scale</b> way says "D dorian is just C major starting on D", which is quick when a tune stays in one key. The <b>colour</b> way says "D dorian is D minor with a raised 6th", which tells you what the sound is, and it works when chords change quickly or leave the key.</p><p>Use whichever is faster for the situation, and check it with your ear. Play D dorian over a D minor 7 chord, then D natural minor over the same chord: the raised 6th (B) is the brighter, more open sound that jazz players associate with dorian.</p>' }],
+    ex: [
+      { q: 'Spell D dorian.', a: ['D E F G A B C'], why: 'Dorian is the major scale starting on its 2nd degree, so D dorian uses the notes of C major: D E F G A B C.' },
+      { q: 'Which mode starts on the 5th degree of a major scale?', a: ['mixolydian'], why: 'Starting on the 5th degree gives a major scale with a lowered 7th, which is mixolydian. It is the dominant-chord scale.' }
+    ]
+  };
+
+  PATCH.extensions = {
+    play: [[0, 'C3+E3+Bb3+D4:3 C3+E3+Bb3+D4+A4:3']],
+    add: [{ h: 'Extensions are the same notes an octave up', html: '<p>The 9th, 11th and 13th are the 2nd, 4th and 6th degrees written an octave higher, so a 9th is a 2nd, an 11th is a 4th and a 13th is a 6th. They carry the higher names because the chord is built in thirds: root, 3rd, 5th, 7th, 9th, 11th, 13th. Knowing this lets you spell any extension from the scale in seconds.</p><p>A chord symbol that says 13 usually implies the 7th and 9th as well, but not necessarily the 11th. When the 11 would clash with the 3rd of a major or dominant chord, it is left out or raised to a ♯11.</p>' }],
+    ex: [
+      { q: 'What is the 11th of Dm7?', a: ['G'], why: 'The 11th is the 4th scale degree an octave up. In a minor chord it sounds good, and D dorian puts it on G.' },
+      { q: 'Which note is the ♭13 of G7?', a: ['E♭', 'Eb'], why: 'The ♭13 is the lowered 6th above the root. G up a major 6th is E, lowered by a half step is E♭.' }
+    ]
+  };
+
+  PATCH.substitution = {
+    play: [[1, 'D4+F4+A4+C5:3 Db4+F4+Ab4+Cb5:3 C4+E4+G4+B4:4']],
+    add: [{ h: 'Same guide tones, different roots', html: '<p>The tritone substitution works because G7 and D♭7 share the same two guide tones, B and F in G7, and F and C♭ (=B) in D♭7. The 3rd of one chord is the 7th of the other. Only the roots, which move to the note a tritone away, and the extensions change, and the bass line becomes chromatic: ii, ♭II, I moves D, D♭, C.</p><p>This idea runs through jazz reharmonization. A substitute is good if it keeps the guide tones or moves them by a half step, and bad if it clashes with the melody. Always check the melody note against the new chord before keeping it.</p>' }],
+    ex: [
+      { q: 'Name the tritone substitute for D7.', a: ['A♭7', 'Ab7', 'G♯7', 'G#7'], why: 'A tritone is six half steps. D up six half steps is A♭ (spelled this way for the key of G), so D7 becomes A♭7.' },
+      { q: 'Write Dm7 G7 Cmaj7 with a tritone substitution on the G7.', a: ['Dm7 D♭7 Cmaj7', 'Dm7 Db7 Cmaj7'], why: 'The V7 (G7) is replaced by D♭7, a tritone away. The bass walks down by half steps: D, D♭, C.' }
+    ]
+  };
+
+  PATCH.forms = {
+    play: [[1, 'F3+A3+Eb4:4 Bb3+D4+Ab4:4 F3+A3+Eb4:4 C3+E3+Bb3:4']],
+    add: [{ h: 'Count the bars, not the chords', html: '<p>Forms are measured in bars. A 12-bar blues, a 32-bar AABA tune and the 8-bar sections inside them all repeat, and you lose your place the moment you stop counting. When you learn a tune, write the chart in a grid with four bars per line so the phrases line up, and count aloud: one two three four, two two three four.</p><p>Notice also where the phrases breathe. In AABA the bridge changes the harmony and key area so the final A feels like a homecoming. Hearing that contrast is more useful than memorising the changes.</p>' }],
+    ex: [
+      { q: 'How many bars are in each A section of a 32-bar AABA tune?', a: ['8', 'eight'], why: 'Four sections of equal length (A, A, B, A) share 32 bars, so each is 8 bars.' },
+      { q: 'In a 12-bar blues in F, what chord is in bar 5 (written as a 7th chord)?', a: ['B♭7', 'Bb7'], why: 'Bar 5 moves to the IV chord. The IV of F is B♭, played as a dominant 7th in a blues.' }
+    ]
+  };
+
+  PATCH.inversions = {
+    play: [[0, 'C4+E4+G4:2 E4+G4+C5:2 G4+C5+E5:2']],
+    add: [{ h: 'Seeing the inversion on a chord symbol', html: '<p>In a slash chord like C/E, the letter after the slash is the bass note. C/E is a C major chord with E in the lowest voice, which is the same triad in first inversion. The slash is written because the bass note matters to the harmony, and often because it makes a smooth bass line: C, C/E, F walks up C, E, F.</p><p>You do not always need to play the other notes in the same order, but you do need to put the named note in the bass. That one note changes the sound more than any change to the upper voices.</p>' }],
+    ex: [
+      { q: 'Which inversion is G B D with B in the bass?', a: ['first', 'first inversion', '1st inversion'], why: 'Root position has the root (G) in the bass. With the 3rd (B) in the bass, the chord is in first inversion.' },
+      { q: 'Name the bass note of the chord C/E.', a: ['E'], why: 'The note after the slash is the bass. C/E is a C chord over an E bass.' }
+    ]
+  };
+
+  PATCH['jazz-blues'] = {
+    add: [
+      { h: 'The minor blues', html: '<p>The minor blues keeps the twelve bars but uses minor chords on I and IV. A common version in C minor is: <b>Cm7</b> for bars 1 to 4, <b>Fm7</b> for bars 5 and 6, <b>Cm7</b> for bars 7 and 8, then <b>A♭7</b> in bar 9, <b>G7</b> in bar 10, and <b>Cm7</b> in bar 11 with a <b>G7</b> turnaround in bar 12. Another common version replaces the A♭7 and G7 in bars 9 and 10 with <b>Dm7♭5 and G7</b>, a minor ii–V that points straight back to the tonic.</p><p>Play C dorian or C minor pentatonic over the minor chords, the altered or half-whole scale on G7, and be ready to hear the ♭VI7 (A♭7) as a darker, more dramatic step than the major blues IV.</p>', play: 'C4+Eb4+G4+Bb4:4 F4+Ab4+C5+Eb5:2 C4+Eb4+G4+Bb4:2 Ab3+C4+Eb4+Gb4:2 G3+B3+D4+F4:2' },
+      { h: 'Other blues forms', html: '<p>The twelve-bar form is the standard, but the blues family is wider. Some blues are eight bars long, with a layout such as I, V, IV, IV, I, V, I, V. Others stretch each line to four bars, which gives sixteen bars with the same I, IV, V movement slowed down. There is no single fixed chart for a sixteen-bar blues, so always check which version a tune uses and count the bars before you play.</p><p>What stays the same is the call and response shape: a statement, a repeat (often with the harmony shifted to IV), and an answer that comes home. Hear that in any version and you can find your place.</p>' }
+    ],
+    ex: [
+      { q: 'In a minor blues in C, which chord is played in bar 5?', a: ['Fm7', 'Fm'], why: 'Bar 5 moves to the IV chord. In a minor blues, IV is minor too: Fm7.' }
+    ]
+  };
+
   // PATCH-BATCH-END
 
   // Apply: run once, after data-theory.js has defined PP.THEORY.

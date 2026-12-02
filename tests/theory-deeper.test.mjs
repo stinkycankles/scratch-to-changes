@@ -59,3 +59,19 @@ test('Phase 5 batch B: minor scales, triads, diatonic, sevenths, ii-V-I', () => 
   const g = M.diatonic('G', true);
   accepts('ii-v-i', 'ii V I in G major', [g[1].sym, g[4].sym, g[0].sym]);
 });
+
+test('Phase 5 batch C: modes, extensions, substitution, forms, inversions, blues', () => {
+  accepts('modes', 'Spell D dorian', M.scaleNames('D', 'dorian'));
+  const rot = pcs(M.scaleNames('G', 'mixolydian')) === pcs(M.scaleNames('C', 'major'));
+  assert.ok(rot);
+  accepts('modes', 'starts on the 5th degree', 'mixolydian');
+  accepts('extensions', '11th of Dm7', M.scaleNames('D', 'dorian')[3]);
+  accepts('extensions', 'ǀ13 of G7'.replace('ǀ', '♭'), M.spell('G', ['b13'])[0]);
+  accepts('substitution', 'substitute for D7', M.transposeSym('D7', 6));
+  accepts('substitution', 'Write Dm7 G7 Cmaj7', ['Dm7', M.transposeSym('G7', 6), 'Cmaj7']);
+  accepts('forms', 'each A section', 32 / 4);
+  accepts('forms', 'bar 5', M.transposeSym('F7', 5));
+  accepts('inversions', 'B in the bass', ['first', 'first inversion'][M.chordNames('G', 'maj').indexOf('B') === 1 ? 0 : 1]);
+  accepts('inversions', 'bass note of the chord C/E', M.chordNames('C', 'maj')[1]);
+  accepts('jazz-blues', 'minor blues in C', M.transposeSym('Cm7', 5));
+});
