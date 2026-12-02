@@ -205,6 +205,12 @@ window.PP = window.PP || {};
       const d = ev.beats * spb;
       const k = opts.legato === false ? 0.85 : 0.97;
       const prev = seq[i - 1];
+      // Voice and per-event technique flags (parseSeq gives ev.flags from "!pm !lr !st !ar").
+      const gtr = opts.voice ? opts.voice === 'guitar' : isGuitar();
+      const fl = ev.flags || [];
+      const order = ev.midis.slice().sort(function (a, b) { return a - b; });
+      const strum = fl.indexOf('st') >= 0 || opts.strum === true;
+      const arp = !strum && (fl.indexOf('ar') >= 0 || opts.arp === true);
       ev.midis.forEach(function (m) {
         // A note tied in from the previous event is already sounding: do not strike it again.
         if (prev && prev.tie && prev.midis.indexOf(m) >= 0) return;
