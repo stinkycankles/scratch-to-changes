@@ -60,3 +60,4 @@ Phase 5 done (sw v61). Next: Phase 6 (export/import, PWA, final verification). P
 - Sequence playback was silent from a901df4 (playSeq used undeclared order/strum/arp/gtr/fl) until the sw v49 fix; tests/audio-silence.test.mjs now renders every lesson, drill, theory and ear item on both instruments and fails if any is silent.
 
 - Phase 4 deployed 2026-12-02 from 8655f2e (sw v48), wrangler version 8374d7c2-25b7-4ae7-9391-5332d3edcba4. Deploy needs `--compatibility-date 2026-11-27`.
+- Phase 5 deployed 2026-12-02 from e76ca46 (sw v62), wrangler version 3500954b-6dbd-4a93-90e0-dc2bd4a8a1bd. Upload folder = sw.js FILES + sw.js (59 files); new files 404 for about 2 minutes after deploy.
