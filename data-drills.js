@@ -18,7 +18,7 @@
   const D = [
     // ---------- Batch 1: beginner technique, stages 1-2 ----------
     {
-      id: 'black-key-groups', title: 'Find the black-key groups', level: 'beginner', skill: 'technique', minutes: 3,
+      id: 'black-key-groups', title: 'Find the black-key groups', level: 'beginner', order: 10, skill: 'technique', minutes: 3,
       instructions: [
         'With your right hand, play every group of two black keys on the piano, from the bottom to the top, using fingers 2 and 3 together.',
         'Then play every group of three black keys with fingers 2, 3 and 4 together.',
@@ -31,7 +31,7 @@
       lessonIds: ['1.1']
     },
     {
-      id: 'find-every-c', title: 'Find every C, F and B', level: 'beginner', skill: 'technique', minutes: 3,
+      id: 'find-every-c', title: 'Find every C, F and B', level: 'beginner', order: 20, skill: 'technique', minutes: 3,
       instructions: [
         'C sits just left of each group of two black keys. Play every C from the bottom of the piano to the top with finger 3.',
         'F sits just left of each group of three black keys. Play every F the same way.',
@@ -44,7 +44,7 @@
       lessonIds: ['1.1']
     },
     {
-      id: 'white-key-walk', title: 'White-key walk with names', level: 'beginner', skill: 'technique', minutes: 4,
+      id: 'white-key-walk', title: 'White-key walk with names', level: 'beginner', order: 30, skill: 'technique', minutes: 4,
       instructions: [
         'Put right-hand finger 3 on middle C. Walk up the white keys one at a time with finger 3 only, saying each letter: C D E F G A B C.',
         'Walk back down the same way.',
@@ -57,7 +57,7 @@
       lessonIds: ['1.1', '1.4']
     },
     {
-      id: 'five-finger-c-rh', title: 'Five-finger C position, right hand', level: 'beginner', skill: 'technique', minutes: 5,
+      id: 'five-finger-c-rh', title: 'Five-finger C position, right hand', level: 'beginner', order: 40, skill: 'technique', minutes: 5,
       instructions: [
         'Right-hand thumb on middle C, one finger per key: C D E F G.',
         'Play up and back down, one note per click: fingers 1 2 3 4 5 4 3 2 1.',
@@ -70,7 +70,7 @@
       lessonIds: ['1.2', '2.1']
     },
     {
-      id: 'five-finger-c-lh', title: 'Five-finger C position, left hand', level: 'beginner', skill: 'technique', minutes: 5,
+      id: 'five-finger-c-lh', title: 'Five-finger C position, left hand', level: 'beginner', order: 50, skill: 'technique', minutes: 5,
       instructions: [
         'Left-hand finger 5 on the C below middle C, one finger per key: C D E F G.',
         'Play up and back down: fingers 5 4 3 2 1 2 3 4 5.',
@@ -83,7 +83,7 @@
       lessonIds: ['1.2', '2.1']
     },
     {
-      id: 'finger-independence', title: 'Finger independence in thirds', level: 'beginner', skill: 'technique', minutes: 5,
+      id: 'finger-independence', title: 'Finger independence in thirds', level: 'beginner', order: 60, skill: 'technique', minutes: 5,
       instructions: [
         'In C position, play these finger pairs one after another: 1-3, 2-4, 3-5, then back 5-3, 4-2, 3-1.',
         'The fingers that are not playing stay resting on their keys.',
@@ -96,7 +96,7 @@
       lessonIds: ['1.2', '2.1']
     },
     {
-      id: 'hands-in-octaves', title: 'Hands together in octaves', level: 'beginner', skill: 'technique', minutes: 5,
+      id: 'hands-in-octaves', title: 'Hands together in octaves', level: 'beginner', order: 70, skill: 'technique', minutes: 5,
       instructions: [
         'Left hand in C position on C3, right hand in C position on C4.',
         'Play up and down the five notes with both hands at once. The hands play the same letters an octave apart.',
@@ -109,7 +109,7 @@
       lessonIds: ['1.2', '2.4']
     },
     {
-      id: 'thumb-under', title: 'Thumb under, thumb over', level: 'beginner', skill: 'technique', minutes: 5,
+      id: 'thumb-under', title: 'Thumb under, thumb over', level: 'beginner', order: 80, skill: 'technique', minutes: 5,
       instructions: [
         'Right hand: play C D E with fingers 1 2 3, then pass the thumb under finger 3 to play F.',
         'Play F G with fingers 1 2, then come back: G F with 2 1, cross finger 3 over the thumb to E, then D C.',
@@ -122,7 +122,7 @@
       lessonIds: ['2.2']
     },
     {
-      id: 'c-major-scale-rh', title: 'C major scale, right hand', level: 'beginner', skill: 'scales', minutes: 5,
+      id: 'c-major-scale-rh', title: 'C major scale, right hand', level: 'beginner', order: 10, skill: 'scales', minutes: 5,
       instructions: [
         'Fingering: 1 2 3, thumb under, 1 2 3 4 5 (C D E, F G A B C).',
         'Play one octave up and down, one note per click.',
@@ -135,7 +135,7 @@
       lessonIds: ['2.2']
     },
     {
-      id: 'c-major-scale-lh', title: 'C major scale, left hand', level: 'beginner', skill: 'scales', minutes: 5,
+      id: 'c-major-scale-lh', title: 'C major scale, left hand', level: 'beginner', order: 20, skill: 'scales', minutes: 5,
       instructions: [
         'Fingering going up: 5 4 3 2 1, then finger 3 crosses over to A, 2 1 (C D E F G, A B C).',
         'Going down: 1 2 3, thumb under to G, 1 2 3 4 5.',
@@ -150,7 +150,7 @@
 
     // ---------- Batch 2: beginner rhythm, reading, chords, positions ----------
     {
-      id: 'steady-quarters', title: 'Steady quarter notes', level: 'beginner', skill: 'rhythm', minutes: 3,
+      id: 'steady-quarters', title: 'Steady quarter notes', level: 'beginner', order: 10, skill: 'rhythm', minutes: 3,
       instructions: [
         'Start the metronome. Play middle C on every click, counting "1 2 3 4" out loud.',
         'Then play only on beat 1 and hold for four beats (a whole note). Keep counting.',
@@ -163,7 +163,7 @@
       lessonIds: ['1.3']
     },
     {
-      id: 'rests-and-holds', title: 'Rests count too', level: 'beginner', skill: 'rhythm', minutes: 4,
+      id: 'rests-and-holds', title: 'Rests count too', level: 'beginner', order: 20, skill: 'rhythm', minutes: 4,
       instructions: [
         'Play C on beats 1 and 2, then rest on 3 and 4 while counting out loud.',
         'Play C on beat 1, hold through 2, rest on 3, play on 4.',
@@ -176,7 +176,7 @@
       lessonIds: ['1.3']
     },
     {
-      id: 'staff-landmarks', title: 'Staff landmarks', level: 'beginner', skill: 'reading', minutes: 4,
+      id: 'staff-landmarks', title: 'Staff landmarks', level: 'beginner', order: 10, skill: 'reading', minutes: 4,
       instructions: [
         'Learn three landmark notes: middle C (one ledger line between the staves), treble G (the line the treble clef curls around), bass F (the line between the two dots of the bass clef).',
         'Play each landmark while saying its name.',
@@ -190,7 +190,7 @@
       lessonIds: ['1.4']
     },
     {
-      id: 'steps-and-skips', title: 'Read steps and skips', level: 'beginner', skill: 'reading', minutes: 5,
+      id: 'steps-and-skips', title: 'Read steps and skips', level: 'beginner', order: 20, skill: 'reading', minutes: 5,
       instructions: [
         'On the staff, a step goes from a line to the next space (or space to line). A skip goes line to line or space to space.',
         'Before you play, look at the example and say "step up", "skip down" and so on for each move.',
@@ -204,7 +204,7 @@
       lessonIds: ['1.4', '4.2']
     },
     {
-      id: 'whole-half-steps', title: 'Whole and half steps', level: 'beginner', skill: 'intervals', minutes: 4,
+      id: 'whole-half-steps', title: 'Whole and half steps', level: 'beginner', order: 10, skill: 'intervals', minutes: 4,
       instructions: [
         'A half step is the very next key, black or white. Play half steps up from C: C, Db, D, Eb, E, F.',
         'A whole step skips one key. Play whole steps up from C: C, D, E, F#, G#, and notice you leave the white keys at once.',
@@ -217,7 +217,7 @@
       lessonIds: ['2.1']
     },
     {
-      id: 'five-finger-g', title: 'Five-finger G position', level: 'beginner', skill: 'technique', minutes: 5,
+      id: 'five-finger-g', title: 'Five-finger G position', level: 'beginner', order: 90, skill: 'technique', minutes: 5,
       instructions: [
         'Right-hand thumb on G above middle C: G A B C D. Left hand finger 5 on G below middle C.',
         'Play up and down with each hand, then both together.',
@@ -230,7 +230,7 @@
       lessonIds: ['2.1']
     },
     {
-      id: 'lh-i-iv-v', title: 'Left-hand I, IV and V chords', level: 'beginner', skill: 'chords', minutes: 5,
+      id: 'lh-i-iv-v', title: 'Left-hand I, IV and V chords', level: 'beginner', order: 10, skill: 'chords', minutes: 5,
       instructions: [
         'In the left hand, play C major as C E G (fingers 5 3 1).',
         'For F, keep C and move the others: C F A (5 2 1). For G, keep G at the bottom of a B D G shape: B D G (5 3 1)... or simply G B D if that is easier.',
@@ -243,7 +243,7 @@
       lessonIds: ['2.3']
     },
     {
-      id: 'lh-broken-chords', title: 'Left-hand broken chords', level: 'beginner', skill: 'arpeggios', minutes: 5,
+      id: 'lh-broken-chords', title: 'Left-hand broken chords', level: 'beginner', order: 10, skill: 'arpeggios', minutes: 5,
       instructions: [
         'Play C E G E (fingers 5 3 1 3) as even quarter notes, four times.',
         'Then change to the F shape (C F A F) and the G shape (B D G D).',
@@ -256,7 +256,7 @@
       lessonIds: ['2.3', '2.4']
     },
     {
-      id: 'melody-over-chords', title: 'Melody over left-hand chords', level: 'beginner', skill: 'technique', minutes: 8,
+      id: 'melody-over-chords', title: 'Melody over left-hand chords', level: 'beginner', order: 100, skill: 'technique', minutes: 8,
       instructions: [
         'Learn the right-hand melody alone first (it uses C position).',
         'Learn the left-hand block chords alone: one chord per bar.',
@@ -269,7 +269,7 @@
       lessonIds: ['2.4']
     },
     {
-      id: 'dynamics-five', title: 'Loud and soft in five fingers', level: 'beginner', skill: 'technique', minutes: 4,
+      id: 'dynamics-five', title: 'Loud and soft in five fingers', level: 'beginner', order: 110, skill: 'technique', minutes: 4,
       instructions: [
         'Play the C position pattern very softly (pp), then softly (p), medium (mf) and loud (f).',
         'Then play one round that gets gradually louder going up and softer coming down.',
@@ -283,7 +283,7 @@
     },
     // ---------- Batch 3: scales, arpeggios, inversions (stages 2-4) ----------
     {
-      id: 'g-major-scale-ht', title: 'G major scale, hands together', level: 'beginner', skill: 'scales', minutes: 6,
+      id: 'g-major-scale-ht', title: 'G major scale, hands together', level: 'beginner', order: 30, skill: 'scales', minutes: 6,
       instructions: [
         'G major is G A B C D E F# G. F# is its only black key; say "sharp" as you play it.',
         'Right hand 1 2 3 1 2 3 4 5. Left hand 5 4 3 2 1 3 2 1.',
@@ -296,7 +296,7 @@
       lessonIds: ['3.1']
     },
     {
-      id: 'f-major-scale', title: 'F major scale (finger 4 on B-flat)', level: 'beginner', skill: 'scales', minutes: 6,
+      id: 'f-major-scale', title: 'F major scale (finger 4 on B-flat)', level: 'beginner', order: 40, skill: 'scales', minutes: 6,
       instructions: [
         'F major is F G A Bb C D E F. Its one black key is B-flat.',
         'Right hand: 1 2 3 4 1 2 3 4. Finger 4 plays Bb, then the thumb tucks under to C.',
@@ -309,7 +309,7 @@
       lessonIds: ['3.1']
     },
     {
-      id: 'contrary-motion-c', title: 'Contrary-motion C scale', level: 'beginner', skill: 'scales', minutes: 5,
+      id: 'contrary-motion-c', title: 'Contrary-motion C scale', level: 'beginner', order: 50, skill: 'scales', minutes: 5,
       instructions: [
         'Both thumbs on middle C. The right hand goes up while the left hand goes down.',
         'The hands mirror each other, so the same finger numbers play together: 1 2 3 1 2 3 4 5.',
@@ -322,7 +322,7 @@
       lessonIds: ['2.2']
     },
     {
-      id: 'a-minor-three-forms', title: 'A minor: natural, harmonic, melodic', level: 'intermediate', skill: 'scales', minutes: 7,
+      id: 'a-minor-three-forms', title: 'A minor: natural, harmonic, melodic', level: 'intermediate', order: 10, skill: 'scales', minutes: 7,
       instructions: [
         'Natural minor is the white keys from A to A.',
         'Harmonic minor raises the 7th, so G becomes G#. Listen for the wide gap between F and G#.',
@@ -339,7 +339,7 @@
       lessonIds: ['3.5']
     },
     {
-      id: 'chromatic-scale', title: 'Chromatic scale with 1-3 fingering', level: 'intermediate', skill: 'scales', minutes: 5,
+      id: 'chromatic-scale', title: 'Chromatic scale with 1-3 fingering', level: 'intermediate', order: 20, skill: 'scales', minutes: 5,
       instructions: [
         'Every black key gets finger 3. White keys get the thumb, except where two white keys sit side by side (E-F, B-C): there use 1 then 2.',
         'Right hand from middle C up one octave and back down.',
@@ -352,7 +352,7 @@
       lessonIds: ['3.1', '4.1']
     },
     {
-      id: 'triad-inversions-walk', title: 'Triad inversions up the keyboard', level: 'beginner', skill: 'chords', minutes: 5,
+      id: 'triad-inversions-walk', title: 'Triad inversions up the keyboard', level: 'beginner', order: 20, skill: 'chords', minutes: 5,
       instructions: [
         'C major in root position (C E G), first inversion (E G C), second inversion (G C E), then root position an octave up.',
         'Right-hand fingering: 1 3 5, 1 2 5, 1 3 5, 1 3 5.',
@@ -365,7 +365,7 @@
       lessonIds: ['3.2']
     },
     {
-      id: 'arpeggio-two-octaves', title: 'Two-octave C arpeggio', level: 'intermediate', skill: 'arpeggios', minutes: 6,
+      id: 'arpeggio-two-octaves', title: 'Two-octave C arpeggio', level: 'intermediate', order: 10, skill: 'arpeggios', minutes: 6,
       instructions: [
         'Right hand: C E G with 1 2 3, thumb under to the next C, then E G C with 2 3 5.',
         'Left hand going up: 5 4 2 1, then finger 4 crosses over the thumb to the next E. Practice just that crossing first.',
@@ -378,7 +378,7 @@
       lessonIds: ['3.2', '4.4']
     },
     {
-      id: 'scales-circle-sharps', title: 'Scales around the circle: sharp keys', level: 'intermediate', skill: 'scales', minutes: 10,
+      id: 'scales-circle-sharps', title: 'Scales around the circle: sharp keys', level: 'intermediate', order: 30, skill: 'scales', minutes: 10,
       instructions: [
         'One octave, right hand, of C, G, D, A and E major, in that order.',
         'Before each one, say how many sharps it has and name them in order: F#, C#, G#, D#.',
@@ -394,7 +394,7 @@
       lessonIds: ['4.1']
     },
     {
-      id: 'scales-circle-flats', title: 'Scales around the circle: flat keys', level: 'intermediate', skill: 'scales', minutes: 10,
+      id: 'scales-circle-flats', title: 'Scales around the circle: flat keys', level: 'intermediate', order: 40, skill: 'scales', minutes: 10,
       instructions: [
         'One octave, right hand, of F, Bb, Eb and Ab major.',
         'Before each one, name the flats in order: Bb, Eb, Ab, Db.',
@@ -410,7 +410,7 @@
       lessonIds: ['4.1']
     },
     {
-      id: 'key-signature-flash', title: 'Key signature flash', level: 'intermediate', skill: 'theory', minutes: 4,
+      id: 'key-signature-flash', title: 'Key signature flash', level: 'intermediate', order: 10, skill: 'theory', minutes: 4,
       instructions: [
         'Sharp keys: the last sharp is the 7th note of the key, so go up a half step (F#, C# means D major).',
         'Flat keys: the second-to-last flat names the key (Bb, Eb, Ab means Eb major). One flat is F major.',
@@ -422,7 +422,7 @@
     },
     // ---------- Batch 4: rhythm and reading (stages 3-4) ----------
     {
-      id: 'eighth-notes-count', title: 'Eighth notes: "1 and 2 and"', level: 'beginner', skill: 'rhythm', minutes: 4,
+      id: 'eighth-notes-count', title: 'Eighth notes: "1 and 2 and"', level: 'beginner', order: 30, skill: 'rhythm', minutes: 4,
       instructions: [
         'Start the metronome. Count out loud: "1 and 2 and 3 and 4 and". The numbers land on the clicks.',
         'Play one C on every number, then one C on every number and every "and".',
@@ -435,7 +435,7 @@
       lessonIds: ['3.4']
     },
     {
-      id: 'dotted-quarter-feel', title: 'Dotted quarter, then eighth', level: 'intermediate', skill: 'rhythm', minutes: 4,
+      id: 'dotted-quarter-feel', title: 'Dotted quarter, then eighth', level: 'intermediate', order: 10, skill: 'rhythm', minutes: 4,
       instructions: [
         'A dotted quarter lasts one and a half beats. Count "1 (2) and" and play on 1 and on the "and" of 2.',
         'Clap the pattern with the metronome four times before touching the keys.',
@@ -448,7 +448,7 @@
       lessonIds: ['3.4']
     },
     {
-      id: 'ties-across-barline', title: 'Ties across the bar line', level: 'intermediate', skill: 'rhythm', minutes: 4,
+      id: 'ties-across-barline', title: 'Ties across the bar line', level: 'intermediate', order: 20, skill: 'rhythm', minutes: 4,
       instructions: [
         'A tie joins two notes of the same pitch into one. Play the first and hold through the second.',
         'Count out loud and hold through beat 1 of the next bar without playing it.',
@@ -461,7 +461,7 @@
       lessonIds: ['3.4']
     },
     {
-      id: 'three-four-waltz', title: 'Three-four time: bass, chord, chord', level: 'intermediate', skill: 'rhythm', minutes: 5,
+      id: 'three-four-waltz', title: 'Three-four time: bass, chord, chord', level: 'intermediate', order: 30, skill: 'rhythm', minutes: 5,
       instructions: [
         'In 3/4 every bar has three beats, with the strongest on beat 1.',
         'Left hand: a low bass note on 1 and a short, light chord on 2 and on 3.',
@@ -474,7 +474,7 @@
       lessonIds: ['3.4']
     },
     {
-      id: 'syncopation-basics', title: 'Syncopation: playing on the "and"', level: 'intermediate', skill: 'rhythm', minutes: 5,
+      id: 'syncopation-basics', title: 'Syncopation: playing on the "and"', level: 'intermediate', order: 40, skill: 'rhythm', minutes: 5,
       instructions: [
         'Count eighths out loud. Clap only on the "and"s while tapping your foot on the numbers.',
         'Now play the example: some notes start on an "and" and hold through the next click.',
@@ -487,7 +487,7 @@
       lessonIds: ['3.4', '6.2']
     },
     {
-      id: 'sight-read-daily', title: 'Daily sight-reading: four new bars', level: 'intermediate', skill: 'reading', minutes: 5,
+      id: 'sight-read-daily', title: 'Daily sight-reading: four new bars', level: 'intermediate', order: 10, skill: 'reading', minutes: 5,
       instructions: [
         'Pick four bars you have never played: from a beginner book, a hymnal, or the example below.',
         'Thirty seconds before playing: check the key signature, the time signature, the lowest and highest notes, and any rhythm you are unsure of.',
@@ -500,7 +500,7 @@
       lessonIds: ['4.2']
     },
     {
-      id: 'bass-clef-landmarks', title: 'Bass clef landmarks', level: 'beginner', skill: 'reading', minutes: 4,
+      id: 'bass-clef-landmarks', title: 'Bass clef landmarks', level: 'beginner', order: 30, skill: 'reading', minutes: 4,
       instructions: [
         'Learn three landmark notes in the bass clef: F3 (the line between the two dots of the clef), middle C (one ledger line above), and low C2 (two ledger lines below).',
         'Read every other note as a step or a skip from the nearest landmark.',
@@ -514,7 +514,7 @@
       lessonIds: ['1.4']
     },
     {
-      id: 'ledger-lines-treble', title: 'Ledger lines above the treble staff', level: 'intermediate', skill: 'reading', minutes: 4,
+      id: 'ledger-lines-treble', title: 'Ledger lines above the treble staff', level: 'intermediate', order: 20, skill: 'reading', minutes: 4,
       instructions: [
         'High C6 sits on the second ledger line above the treble staff. A5 sits on the first.',
         'Count lines and spaces up from the top line, F5: G5 is the space above it, A5 the first ledger line.',
@@ -528,7 +528,7 @@
       lessonIds: ['1.4', '4.2']
     },
     {
-      id: 'read-intervals-shape', title: 'Read intervals by shape', level: 'beginner', skill: 'reading', minutes: 4,
+      id: 'read-intervals-shape', title: 'Read intervals by shape', level: 'beginner', order: 40, skill: 'reading', minutes: 4,
       instructions: [
         'Line to the next space is a 2nd. Line to the next line is a 3rd. Line to space with one space skipped is a 4th; line to the line after next is a 5th.',
         'Without naming notes, read the example as "up a 3rd, down a 2nd" and so on.',
@@ -542,7 +542,7 @@
       lessonIds: ['1.4', '2.1']
     },
     {
-      id: 'rhythm-reading-rests', title: 'Reading rests as beats', level: 'beginner', skill: 'rhythm', minutes: 4,
+      id: 'rhythm-reading-rests', title: 'Reading rests as beats', level: 'beginner', order: 40, skill: 'rhythm', minutes: 4,
       instructions: [
         'A rest is a beat you count, not a beat you skip.',
         'Count out loud, and on each rest lift your hand clearly off the keys.',
@@ -556,7 +556,7 @@
     },
     // ---------- Batch 5: ear training and touch (stages 2-5) ----------
     {
-      id: 'ear-up-or-down', title: 'Ear: higher or lower?', level: 'beginner', skill: 'ear', minutes: 3,
+      id: 'ear-up-or-down', title: 'Ear: higher or lower?', level: 'beginner', order: 10, skill: 'ear', minutes: 3,
       instructions: [
         'Open the direction trainer. You hear two notes; say whether the second is higher or lower.',
         'Sing both notes quietly before answering. Your voice knows the direction before your head does.',
@@ -568,7 +568,7 @@
       lessonIds: ['1.1', '2.1']
     },
     {
-      id: 'ear-intervals-daily', title: 'Ear: intervals, five minutes a day', level: 'intermediate', skill: 'ear', minutes: 5,
+      id: 'ear-intervals-daily', title: 'Ear: intervals, five minutes a day', level: 'intermediate', order: 10, skill: 'ear', minutes: 5,
       instructions: [
         'Open the interval trainer with only the major 3rd, perfect 4th and perfect 5th turned on.',
         'Answer from the sound, not from a song you remember. Ask: is it bright, open, hollow, tense?',
@@ -581,7 +581,7 @@
       lessonIds: ['2.1', '3.2']
     },
     {
-      id: 'ear-triad-quality', title: 'Ear: major, minor, diminished, augmented', level: 'intermediate', skill: 'ear', minutes: 5,
+      id: 'ear-triad-quality', title: 'Ear: major, minor, diminished, augmented', level: 'intermediate', order: 20, skill: 'ear', minutes: 5,
       instructions: [
         'Open the triad trainer. Start with major and minor only.',
         'Major sounds settled and bright, minor darker. Diminished sounds tight and unstable; augmented sounds stretched, like it wants to go somewhere.',
@@ -594,7 +594,7 @@
       lessonIds: ['3.2', '3.5']
     },
     {
-      id: 'ear-seventh-chords', title: 'Ear: the four jazz seventh chords', level: 'advanced', skill: 'ear', minutes: 5,
+      id: 'ear-seventh-chords', title: 'Ear: the four jazz seventh chords', level: 'advanced', order: 10, skill: 'ear', minutes: 5,
       instructions: [
         'Open the seventh-chord trainer: maj7, dominant 7, minor 7 and half-diminished.',
         'Listen to the top note. Maj7 has a soft rub a half step under the root; dominant 7 has a bluesy pull; m7 is mellow; m7b5 is dark and restless.',
@@ -607,7 +607,7 @@
       lessonIds: ['5.1']
     },
     {
-      id: 'ear-scale-degrees', title: 'Ear: hear the note in the key', level: 'intermediate', skill: 'ear', minutes: 5,
+      id: 'ear-scale-degrees', title: 'Ear: hear the note in the key', level: 'intermediate', order: 30, skill: 'ear', minutes: 5,
       instructions: [
         'Open the scale-degree trainer. It plays a cadence to set the key, then one note.',
         'Sing from that note down (or up) to the home note, counting the steps.',
@@ -619,7 +619,7 @@
       lessonIds: ['2.2', '4.5']
     },
     {
-      id: 'ear-progressions', title: 'Ear: hear I, IV, V and vi', level: 'intermediate', skill: 'ear', minutes: 5,
+      id: 'ear-progressions', title: 'Ear: hear I, IV, V and vi', level: 'intermediate', order: 40, skill: 'ear', minutes: 5,
       instructions: [
         'Open the progression trainer. Each progression starts on I.',
         'Follow the bass: IV sounds like a lift away from home, V like a door left open, vi like a darker version of home.',
@@ -632,7 +632,7 @@
       lessonIds: ['3.3']
     },
     {
-      id: 'legato-staccato', title: 'Legato and staccato', level: 'beginner', skill: 'technique', minutes: 4,
+      id: 'legato-staccato', title: 'Legato and staccato', level: 'beginner', order: 120, skill: 'technique', minutes: 4,
       instructions: [
         'Legato: each finger lets go of its key exactly as the next one goes down, so there is no gap.',
         'Staccato: bounce off each key from the wrist, short and light, as if the key were hot.',
@@ -645,7 +645,7 @@
       lessonIds: ['1.2', '4.3']
     },
     {
-      id: 'pedal-legato', title: 'Legato pedal: change after the chord', level: 'intermediate', skill: 'technique', minutes: 5,
+      id: 'pedal-legato', title: 'Legato pedal: change after the chord', level: 'intermediate', order: 10, skill: 'technique', minutes: 5,
       instructions: [
         'Play a chord, then press the sustain pedal just after it sounds.',
         'At the next chord: play it, and at that moment lift the pedal and press it again quickly. Up-down, right after the new chord.',
@@ -658,7 +658,7 @@
       lessonIds: ['4.3']
     },
     {
-      id: 'alberti-bass', title: 'Alberti bass', level: 'intermediate', skill: 'technique', minutes: 5,
+      id: 'alberti-bass', title: 'Alberti bass', level: 'intermediate', order: 20, skill: 'technique', minutes: 5,
       instructions: [
         'Left hand plays a chord broken in the order bottom, top, middle, top: C G E G.',
         'Keep the hand still over the chord and let the fingers do the work (5 1 3 1).',
@@ -671,7 +671,7 @@
       lessonIds: ['4.4']
     },
     {
-      id: 'voice-the-melody', title: 'Melody louder than the chords', level: 'intermediate', skill: 'technique', minutes: 5,
+      id: 'voice-the-melody', title: 'Melody louder than the chords', level: 'intermediate', order: 30, skill: 'technique', minutes: 5,
       instructions: [
         'Play chords in the right hand with the melody as the top note.',
         'Put a bit more weight into the fifth finger and keep the lower fingers light.',
@@ -685,7 +685,7 @@
     },
     // ---------- Batch 6: jazz chords, voicings and swing (stages 5-6) ----------
     {
-      id: 'four-sevenths-every-root', title: 'The four seventh chords on every root', level: 'intermediate', skill: 'chords', minutes: 8,
+      id: 'four-sevenths-every-root', title: 'The four seventh chords on every root', level: 'intermediate', order: 10, skill: 'chords', minutes: 8,
       instructions: [
         'On one root play maj7, then lower the 7th for dominant 7, lower the 3rd for minor 7, lower the 5th for half-diminished (m7b5).',
         'Each step changes exactly one note by a half step. Say the chord name as you play it.',
@@ -701,7 +701,7 @@
       lessonIds: ['5.1']
     },
     {
-      id: 'diatonic-sevenths-c', title: 'Seventh chords of C major', level: 'intermediate', skill: 'chords', minutes: 5,
+      id: 'diatonic-sevenths-c', title: 'Seventh chords of C major', level: 'intermediate', order: 20, skill: 'chords', minutes: 5,
       instructions: [
         'Stack thirds on every note of the C major scale using only white keys.',
         'Name each as you go: Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, Bm7b5.',
@@ -715,7 +715,7 @@
       lessonIds: ['5.2']
     },
     {
-      id: 'shell-voicings-ii-v-i', title: 'Shell voicings on ii-V-I', level: 'intermediate', skill: 'voicings', minutes: 5,
+      id: 'shell-voicings-ii-v-i', title: 'Shell voicings on ii-V-I', level: 'intermediate', order: 10, skill: 'voicings', minutes: 5,
       instructions: [
         'A shell is the root plus the 3rd or the 7th: two notes that say exactly what the chord is.',
         'Dm7: D and C (root and 7th). G7: G and B (root and 3rd). Cmaj7: C and B (root and 7th).',
@@ -729,7 +729,7 @@
       lessonIds: ['5.3']
     },
     {
-      id: 'guide-tone-lines', title: 'Guide-tone lines through ii-V-I', level: 'intermediate', skill: 'voicings', minutes: 5,
+      id: 'guide-tone-lines', title: 'Guide-tone lines through ii-V-I', level: 'intermediate', order: 20, skill: 'voicings', minutes: 5,
       instructions: [
         'Guide tones are the 3rd and 7th of each chord.',
         'Dm7: F and C. G7: F and B (F stays, C drops to B). Cmaj7: E and B (F drops to E, B stays).',
@@ -744,7 +744,7 @@
       lessonIds: ['5.3']
     },
     {
-      id: 'blues-guide-tones-f', title: '12-bar blues in F with guide tones', level: 'intermediate', skill: 'voicings', minutes: 6,
+      id: 'blues-guide-tones-f', title: '12-bar blues in F with guide tones', level: 'intermediate', order: 30, skill: 'voicings', minutes: 6,
       instructions: [
         'F7: A and Eb. Bb7: Ab and D. C7: Bb and E.',
         'F7 to Bb7 is two half steps: A down to Ab and Eb down to D. Almost no movement.',
@@ -758,7 +758,7 @@
       lessonIds: ['5.4']
     },
     {
-      id: 'swing-eighths', title: 'Swing eighths: long-short', level: 'intermediate', skill: 'rhythm', minutes: 5,
+      id: 'swing-eighths', title: 'Swing eighths: long-short', level: 'intermediate', order: 50, skill: 'rhythm', minutes: 5,
       instructions: [
         'Swing eighths are not even. Think of a triplet: the first note takes two thirds of the beat, the second one third.',
         'Say "doo-ba doo-ba" with the metronome, the "ba" short and slightly accented.',
@@ -772,7 +772,7 @@
       lessonIds: ['5.5']
     },
     {
-      id: 'turnaround-shells', title: 'The I-VI-ii-V turnaround', level: 'intermediate', skill: 'voicings', minutes: 5,
+      id: 'turnaround-shells', title: 'The I-VI-ii-V turnaround', level: 'intermediate', order: 40, skill: 'voicings', minutes: 5,
       instructions: [
         'A turnaround loops back to the top of a tune: Cmaj7, A7, Dm7, G7.',
         'A7 has a C#: the VI chord is made dominant so it pulls hard to Dm7.',
@@ -786,7 +786,7 @@
       lessonIds: ['4.4', '5.3']
     },
     {
-      id: 'rootless-a-b', title: 'Rootless voicings, A and B forms', level: 'advanced', skill: 'voicings', minutes: 8,
+      id: 'rootless-a-b', title: 'Rootless voicings, A and B forms', level: 'advanced', order: 10, skill: 'voicings', minutes: 8,
       instructions: [
         'A form is 3-5-7-9 from the bottom; B form is 7-9-3-13 (or 7-9-3-5 on minor chords).',
         'For ii-V-I in C: Dm7 A form (F A C E), G7 B form (F A B E), Cmaj7 A form (E G B D).',
@@ -800,7 +800,7 @@
       lessonIds: ['6.1']
     },
     {
-      id: 'charleston-comping', title: 'Comping with the Charleston rhythm', level: 'advanced', skill: 'voicings', minutes: 6,
+      id: 'charleston-comping', title: 'Comping with the Charleston rhythm', level: 'advanced', order: 20, skill: 'voicings', minutes: 6,
       instructions: [
         'The Charleston: a chord on beat 1, another on the "and" of 2, then silence for the rest of the bar.',
         'Use the rootless voicings from the last drill.',
@@ -814,7 +814,7 @@
       lessonIds: ['6.2']
     },
     {
-      id: 'minor-ii-v-i', title: 'Minor ii-V-i: Dm7b5, G7alt, Cm6', level: 'advanced', skill: 'voicings', minutes: 6,
+      id: 'minor-ii-v-i', title: 'Minor ii-V-i: Dm7b5, G7alt, Cm6', level: 'advanced', order: 30, skill: 'voicings', minutes: 6,
       instructions: [
         'Left hand plays the root. Right hand: Dm7b5 = F Ab C, G7alt = F Ab B, Cm6 = Eb G A.',
         'Ab is the flat 5 of Dm7b5 and becomes the flat 9 of G7alt.',
@@ -829,7 +829,7 @@
     },
     // ---------- Batch 7: improvisation (stage 7) ----------
     {
-      id: 'blues-scale-call-response', title: 'Blues scale: call and response', level: 'intermediate', skill: 'improvisation', minutes: 6,
+      id: 'blues-scale-call-response', title: 'Blues scale: call and response', level: 'intermediate', order: 10, skill: 'improvisation', minutes: 6,
       instructions: [
         'The C blues scale is C Eb F Gb G Bb C. Learn it up and down slowly first.',
         'Over the band, play a two-bar phrase (the call), then rest for two bars (the response, which you hear in your head).',
@@ -846,7 +846,7 @@
       lessonIds: ['7.1']
     },
     {
-      id: 'pentatonic-over-changes', title: 'Major pentatonic over ii-V-I', level: 'intermediate', skill: 'improvisation', minutes: 5,
+      id: 'pentatonic-over-changes', title: 'Major pentatonic over ii-V-I', level: 'intermediate', order: 20, skill: 'improvisation', minutes: 5,
       instructions: [
         'Over all of Dm7, G7, Cmaj7, the C major pentatonic (C D E G A) sounds good: it has no F to clash with the 3rd of Cmaj7.',
         'Improvise only with those five notes. Mix steps and skips.',
@@ -860,7 +860,7 @@
       lessonIds: ['7.1']
     },
     {
-      id: 'chord-tone-arpeggio-solo', title: 'Solo with chord tones only', level: 'advanced', skill: 'improvisation', minutes: 6,
+      id: 'chord-tone-arpeggio-solo', title: 'Solo with chord tones only', level: 'advanced', order: 10, skill: 'improvisation', minutes: 6,
       instructions: [
         'Over each chord, use only its four chord tones: Dm7 = D F A C, G7 = G B D F, Cmaj7 = C E G B.',
         'Play quarter notes at first. Every note is right, so focus on the shape of the line.',
@@ -874,7 +874,7 @@
       lessonIds: ['7.2']
     },
     {
-      id: 'target-the-third', title: 'Land on the 3rd of every chord', level: 'advanced', skill: 'improvisation', minutes: 6,
+      id: 'target-the-third', title: 'Land on the 3rd of every chord', level: 'advanced', order: 20, skill: 'improvisation', minutes: 6,
       instructions: [
         'On beat 1 of every bar, play the 3rd of that bar\'s chord: F over Dm7, B over G7, E over Cmaj7.',
         'Fill the rest of the bar with anything, but plan the next landing.',
@@ -888,7 +888,7 @@
       lessonIds: ['7.2']
     },
     {
-      id: 'dorian-mixolydian', title: 'Dorian on ii, Mixolydian on V', level: 'advanced', skill: 'improvisation', minutes: 5,
+      id: 'dorian-mixolydian', title: 'Dorian on ii, Mixolydian on V', level: 'advanced', order: 30, skill: 'improvisation', minutes: 5,
       instructions: [
         'D Dorian (D E F G A B C) is C major starting on D. G Mixolydian (G A B C D E F) is C major starting on G.',
         'The notes are the same, so the chord tones are what tell the ear which chord you are on.',
@@ -903,7 +903,7 @@
       lessonIds: ['7.3']
     },
     {
-      id: 'enclosures', title: 'Enclosures: above, below, target', level: 'advanced', skill: 'improvisation', minutes: 6,
+      id: 'enclosures', title: 'Enclosures: above, below, target', level: 'advanced', order: 40, skill: 'improvisation', minutes: 6,
       instructions: [
         'An enclosure surrounds a target note: one note above (from the scale), one a half step below, then the target.',
         'To hit E over Cmaj7: F, D#, E. To hit B over G7: C, A#, B. Here the sharps are leading tones, so they are spelled as sharps.',
@@ -917,7 +917,7 @@
       lessonIds: ['7.4']
     },
     {
-      id: 'bebop-dominant-scale', title: 'The bebop dominant scale', level: 'advanced', skill: 'improvisation', minutes: 5,
+      id: 'bebop-dominant-scale', title: 'The bebop dominant scale', level: 'advanced', order: 50, skill: 'improvisation', minutes: 5,
       instructions: [
         'G bebop dominant is G Mixolydian plus a passing F# between G and F: G A B C D E F F# G.',
         'With eight notes, running down in eighths from a chord tone on the beat keeps chord tones on every beat.',
@@ -931,7 +931,7 @@
       lessonIds: ['7.4']
     },
     {
-      id: 'motif-development', title: 'One motif, eight bars', level: 'advanced', skill: 'improvisation', minutes: 6,
+      id: 'motif-development', title: 'One motif, eight bars', level: 'advanced', order: 60, skill: 'improvisation', minutes: 6,
       instructions: [
         'Pick a short idea of three or four notes, like the example.',
         'Over the band, play it, then change one thing each time: the rhythm, the starting note, the direction, or one note to fit the new chord.',
@@ -945,7 +945,7 @@
       lessonIds: ['7.5', '8.1']
     },
     {
-      id: 'tritone-sub-line', title: 'Tritone substitution: Db7 for G7', level: 'advanced', skill: 'improvisation', minutes: 6,
+      id: 'tritone-sub-line', title: 'Tritone substitution: Db7 for G7', level: 'advanced', order: 70, skill: 'improvisation', minutes: 6,
       instructions: [
         'Db7 shares its 3rd and 7th with G7: F and Cb (which sounds as B). That is why it can replace G7.',
         'The bass then falls by half steps: D, Db, C.',
@@ -960,7 +960,7 @@
       lessonIds: ['6.5']
     },
     {
-      id: 'transcribe-four-bars', title: 'Transcribe four bars by ear', level: 'advanced', skill: 'ear', minutes: 10,
+      id: 'transcribe-four-bars', title: 'Transcribe four bars by ear', level: 'advanced', order: 20, skill: 'ear', minutes: 10,
       instructions: [
         'Choose a recording of a solo you love. Loop four bars, at half speed if your player allows it.',
         'Sing it before you play it. If you cannot sing it, you cannot hear it clearly yet.',
@@ -973,7 +973,7 @@
     },
     // ---------- Batch 8: advanced voicings, composition and analysis (stages 6-8) ----------
     {
-      id: 'ii-v-i-twelve-keys', title: 'ii-V-I in all twelve keys', level: 'advanced', skill: 'voicings', minutes: 10,
+      id: 'ii-v-i-twelve-keys', title: 'ii-V-I in all twelve keys', level: 'advanced', order: 40, skill: 'voicings', minutes: 10,
       instructions: [
         'Use guide tones in the left hand: 3rd and 7th of each chord.',
         'Go down by whole steps: C, Bb, Ab, Gb, E, D. Then the other six: Db, B, A, G, F, Eb.',
@@ -987,7 +987,7 @@
       lessonIds: ['6.3']
     },
     {
-      id: 'extensions-9-13', title: 'Add 9ths and 13ths: Dm9, G13, Cmaj9', level: 'advanced', skill: 'voicings', minutes: 6,
+      id: 'extensions-9-13', title: 'Add 9ths and 13ths: Dm9, G13, Cmaj9', level: 'advanced', order: 50, skill: 'voicings', minutes: 6,
       instructions: [
         'A 9th is the 2nd an octave up; a 13th is the 6th an octave up. They add colour without changing the chord\'s job.',
         'Dm9 = D F A C E. G13 here = G with F B E (7th, 3rd, 13th). Cmaj9 = C E G B D.',
@@ -1002,7 +1002,7 @@
       lessonIds: ['6.5']
     },
     {
-      id: 'drop-2-inversions', title: 'Drop 2 voicings: Cmaj7 up the keyboard', level: 'advanced', skill: 'voicings', minutes: 6,
+      id: 'drop-2-inversions', title: 'Drop 2 voicings: Cmaj7 up the keyboard', level: 'advanced', order: 60, skill: 'voicings', minutes: 6,
       instructions: [
         'Take a close-position chord and drop its second-highest note down an octave. That is drop 2.',
         'Cmaj7 root position C E G B becomes G C E B. The next inversion, E G B C, becomes B E G C.',
@@ -1015,7 +1015,7 @@
       lessonIds: ['6.1']
     },
     {
-      id: 'quartal-voicings', title: 'Voicings in fourths', level: 'advanced', skill: 'voicings', minutes: 5,
+      id: 'quartal-voicings', title: 'Voicings in fourths', level: 'advanced', order: 70, skill: 'voicings', minutes: 5,
       instructions: [
         'Stack notes a 4th apart from the scale of the chord. Over Dm7 (D Dorian): E A D G.',
         'Move the whole stack up and down the scale. Each new stack is still in D Dorian, so it still fits.',
@@ -1030,7 +1030,7 @@
       lessonIds: ['6.1', '7.3']
     },
     {
-      id: 'upper-structure-triad', title: 'Upper-structure triad on G7', level: 'advanced', skill: 'voicings', minutes: 6,
+      id: 'upper-structure-triad', title: 'Upper-structure triad on G7', level: 'advanced', order: 80, skill: 'voicings', minutes: 6,
       instructions: [
         'Left hand plays F and B, the 7th and 3rd of G7.',
         'Right hand plays an A major triad: A C# E. Over G7 that is the 9th, #11 and 13th.',
@@ -1044,7 +1044,7 @@
       lessonIds: ['6.4', '6.5']
     },
     {
-      id: 'write-melody-over-changes', title: 'Write an eight-bar melody over changes', level: 'advanced', skill: 'improvisation', minutes: 10,
+      id: 'write-melody-over-changes', title: 'Write an eight-bar melody over changes', level: 'advanced', order: 80, skill: 'improvisation', minutes: 10,
       instructions: [
         'Use the band\'s chart. On beat 1 of each bar, choose a chord tone; fill the rest with steps.',
         'Make bars 1-2 a short idea and bars 3-4 an answer to it. Bars 5-8 repeat the idea, then end on the home note.',
@@ -1058,7 +1058,7 @@
       lessonIds: ['8.1']
     },
     {
-      id: 'harmonize-a-melody', title: 'Harmonize a melody note by note', level: 'advanced', skill: 'theory', minutes: 8,
+      id: 'harmonize-a-melody', title: 'Harmonize a melody note by note', level: 'advanced', order: 10, skill: 'theory', minutes: 8,
       instructions: [
         'For each melody note, list the chords of C major that contain it. E is in C, Em and Am.',
         'Pick one chord per note so the bass line moves well.',
@@ -1071,7 +1071,7 @@
       lessonIds: ['8.2']
     },
     {
-      id: 'reharm-one-note', title: 'Reharmonize one melody note', level: 'advanced', skill: 'theory', minutes: 6,
+      id: 'reharm-one-note', title: 'Reharmonize one melody note', level: 'advanced', order: 20, skill: 'theory', minutes: 6,
       instructions: [
         'Hold E in the right hand. Under it, play C, then Am7, then Fmaj7, then A7.',
         'E is the 3rd of C, the 5th of Am7, the 7th of Fmaj7 and the 5th of A7. The same note has a new job each time.',
@@ -1086,7 +1086,7 @@
       lessonIds: ['8.3']
     },
     {
-      id: 'roman-numeral-analysis', title: 'Analyze a progression in Roman numerals', level: 'intermediate', skill: 'analysis', minutes: 5,
+      id: 'roman-numeral-analysis', title: 'Analyze a progression in Roman numerals', level: 'intermediate', order: 10, skill: 'analysis', minutes: 5,
       instructions: [
         'The band plays Fmaj7, Em7, A7, Dm7, G7, Cmaj7 in C major.',
         'Write a Roman numeral under each: IV, iii, then A7 (not in the key: a dominant pulling to Dm7, so V of ii), then ii, V, I.',
@@ -1101,7 +1101,7 @@
       quiz: ['roman']
     },
     {
-      id: 'hear-the-form', title: 'Hear the form: AABA in 32 bars', level: 'advanced', skill: 'analysis', minutes: 6,
+      id: 'hear-the-form', title: 'Hear the form: AABA in 32 bars', level: 'advanced', order: 10, skill: 'analysis', minutes: 6,
       instructions: [
         'Many standards are AABA: three eight-bar A sections and one contrasting eight-bar bridge.',
         'Loop this eight-bar A section with the band and count bars out loud.',
@@ -1117,7 +1117,7 @@
     },
     // ---------- Batch 9: reading trainers (step 4e) ----------
     {
-      id: 'note-reader-daily', title: 'Note reader: two minutes a day', level: 'beginner', skill: 'reading', minutes: 3,
+      id: 'note-reader-daily', title: 'Note reader: two minutes a day', level: 'beginner', order: 50, skill: 'reading', minutes: 3,
       instructions: [
         'Open the note reader at level 1 (treble clef, around middle C).',
         'Answer on the on-screen keyboard, your computer keys, or your own piano with the mic. Say the name out loud as you play it.',
@@ -1129,7 +1129,7 @@
       lessonIds: ['1.4', '4.2']
     },
     {
-      id: 'chord-reader-triads', title: 'Read chords from the staff', level: 'intermediate', skill: 'reading', minutes: 4,
+      id: 'chord-reader-triads', title: 'Read chords from the staff', level: 'intermediate', order: 30, skill: 'reading', minutes: 4,
       instructions: [
         'Open the chord reader. A stacked chord appears on the staff; name it from the choices.',
         'Read from the bottom: in root position the lowest note is the root. Then check the 3rd for major or minor.',
@@ -1141,7 +1141,7 @@
       lessonIds: ['3.2']
     },
     {
-      id: 'interval-reader-sizes', title: 'Name intervals on the staff', level: 'intermediate', skill: 'reading', minutes: 4,
+      id: 'interval-reader-sizes', title: 'Name intervals on the staff', level: 'intermediate', order: 40, skill: 'reading', minutes: 4,
       instructions: [
         'Open the interval reader. Two notes appear; name the interval.',
         'Count the size from lines and spaces first, counting both notes: 3rd, 5th, 6th and so on.',
@@ -1153,7 +1153,7 @@
       lessonIds: ['2.1']
     },
     {
-      id: 'rhythm-reader-tap', title: 'Tap the rhythm back', level: 'beginner', skill: 'rhythm', minutes: 4,
+      id: 'rhythm-reader-tap', title: 'Tap the rhythm back', level: 'beginner', order: 50, skill: 'rhythm', minutes: 4,
       instructions: [
         'Open the rhythm reader. A one-bar rhythm appears; listen to the count-in.',
         'Tap along in time with the written notes, and count the rests in your head.',
@@ -1166,7 +1166,7 @@
     },
     // ---------- Batch 10: analysis drills, engine-checked (step 9) ----------
     {
-      id: 'spot-ii-v-i', title: 'Spot every ii–V–I in a real chart', level: 'intermediate', skill: 'analysis', minutes: 5,
+      id: 'spot-ii-v-i', title: 'Spot every ii–V–I in a real chart', level: 'intermediate', order: 20, skill: 'analysis', minutes: 5,
       instructions: [
         'Each question shows eight bars from one of the standards in the app.',
         'Look for a minor 7th (or m7♭5) followed by a dominant 7th a 4th higher, then the chord a 4th higher again. That is a ii–V–I.',
@@ -1180,7 +1180,7 @@
       quiz: ['iiv']
     },
     {
-      id: 'roman-numerals-any-key', title: 'Roman numerals in any key', level: 'intermediate', skill: 'analysis', minutes: 5,
+      id: 'roman-numerals-any-key', title: 'Roman numerals in any key', level: 'intermediate', order: 30, skill: 'analysis', minutes: 5,
       instructions: [
         'You get a key and a chord. Give its Roman numeral.',
         'Count up from the key note to the root by letter, then check the quality: capital for major and dominant, small for minor.',
@@ -1193,7 +1193,7 @@
       quiz: ['roman']
     },
     {
-      id: 'spell-seventh-chords', title: 'Spell seventh chords with the right letters', level: 'intermediate', skill: 'analysis', minutes: 4,
+      id: 'spell-seventh-chords', title: 'Spell seventh chords with the right letters', level: 'intermediate', order: 40, skill: 'analysis', minutes: 4,
       instructions: [
         'Type the notes of the chord, root first, separated by spaces: for Ebm7 type Eb Gb Bb Db.',
         'Use every other letter: a seventh chord is always root, 3rd, 5th, 7th by letter. Right sounds with wrong letters (F# for Gb) do not count.',
@@ -1206,7 +1206,7 @@
       quiz: ['spell']
     },
     {
-      id: 'name-chords-on-staff', title: 'Name chords on the staff and by ear', level: 'intermediate', skill: 'analysis', minutes: 5,
+      id: 'name-chords-on-staff', title: 'Name chords on the staff and by ear', level: 'intermediate', order: 50, skill: 'analysis', minutes: 5,
       instructions: [
         'Some questions show a chord on the staff; others only play it. Name it from the choices.',
         'On the staff: find the root at the bottom, then read up the stack for the 3rd and 7th.',
@@ -1219,7 +1219,7 @@
       quiz: ['staff', 'ear']
     },
     {
-      id: 'transpose-progression', title: 'Transpose a progression to a new key', level: 'advanced', skill: 'analysis', minutes: 6,
+      id: 'transpose-progression', title: 'Transpose a progression to a new key', level: 'advanced', order: 20, skill: 'analysis', minutes: 6,
       instructions: [
         'You get a short progression and a new key. Type the chords in the new key, separated by spaces.',
         'Do it by Roman numeral, not by counting semitones: work out ii, V, I in the old key, then rebuild them in the new one.',
@@ -1233,7 +1233,7 @@
       quiz: ['transpose']
     },
     {
-      id: 'name-the-mode', title: 'Name the mode from its notes', level: 'advanced', skill: 'analysis', minutes: 5,
+      id: 'name-the-mode', title: 'Name the mode from its notes', level: 'advanced', order: 30, skill: 'analysis', minutes: 5,
       instructions: [
         'You see a scale written out from its starting note. Name the mode.',
         'Start with the 3rd: major 3rd means Ionian, Lydian or Mixolydian; minor 3rd means Dorian, Phrygian, Aeolian or Locrian.',
@@ -1246,7 +1246,7 @@
       quiz: ['mode']
     },
     {
-      id: 'chord-scale-choice', title: 'Pick a scale for each chord', level: 'advanced', skill: 'analysis', minutes: 5,
+      id: 'chord-scale-choice', title: 'Pick a scale for each chord', level: 'advanced', order: 40, skill: 'analysis', minutes: 5,
       instructions: [
         'You get a chord, sometimes with the chord that follows. Pick the scale that fits it best.',
         'm7 as ii: Dorian. maj7: Ionian, or Lydian when it is not I. 7 going to major: Mixolydian. 7 going to minor: altered or half-whole.',
@@ -1260,7 +1260,7 @@
       quiz: ['chordscale']
     },
     {
-      id: 'analysis-mixed', title: 'Mixed analysis workout', level: 'advanced', skill: 'analysis', minutes: 10,
+      id: 'analysis-mixed', title: 'Mixed analysis workout', level: 'advanced', order: 50, skill: 'analysis', minutes: 10,
       instructions: [
         'A random mix of every analysis question: Roman numerals, ii–V–Is, spelling, transposing, modes, chord scales, forms, and chords by ear and on the staff.',
         'Aim for a steady pace rather than speed. Read every explanation.',
@@ -1274,7 +1274,7 @@
     },
     // ---------- Guitar reading trainers (phase 3 step 2) ----------
     {
-      id: 'gtr-note-reader', title: 'Staff to fretboard: two minutes a day', level: 'beginner', skill: 'reading', minutes: 3, instrument: 'guitar',
+      id: 'gtr-note-reader', title: 'Staff to fretboard: two minutes a day', level: 'beginner', order: 60, skill: 'reading', minutes: 3, instrument: 'guitar',
       instructions: [
         'Open the note reader. A note appears on the treble staff; guitar music sounds an octave lower than written.',
         'Tap the fret on the neck, name it with the letter keys, or play it and let the mic hear it.',
@@ -1285,7 +1285,7 @@
       link: { href: '#read-notes', text: 'Open the note reader' }
     },
     {
-      id: 'gtr-fretboard-notes', title: 'Learn the neck one string at a time', level: 'beginner', skill: 'reading', minutes: 4, instrument: 'guitar',
+      id: 'gtr-fretboard-notes', title: 'Learn the neck one string at a time', level: 'beginner', order: 70, skill: 'reading', minutes: 4, instrument: 'guitar',
       instructions: [
         'Open the fretboard trainer. It names a note and a string; tap the fret.',
         'Use landmarks: the open string, the 5th fret (same note as the next open string up, except G to B at the 4th), and the 12th fret.',
@@ -1296,7 +1296,7 @@
       link: { href: '#read-fret', text: 'Open the fretboard trainer' }
     },
     {
-      id: 'gtr-read-tab', title: 'Read tab and name the notes', level: 'beginner', skill: 'reading', minutes: 3, instrument: 'guitar',
+      id: 'gtr-read-tab', title: 'Read tab and name the notes', level: 'beginner', order: 80, skill: 'reading', minutes: 3, instrument: 'guitar',
       instructions: [
         'Open the tab reader. A fret number on a string appears; name the note.',
         'Top line is the high E string. Count up from the open string name.',

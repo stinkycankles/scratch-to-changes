@@ -26,7 +26,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] 3 use in app: #listen (mic-practice.js: note/scale drills, in-time check, on-screen fallback, sw v46, #listen loads clean on both instruments) done; echo ear + reader already play-answerable  [x] 4 recorder audit (already had mime, IndexedDB, list, rename, notes, compare, band mix; added chosen-input device + quota message, sw v47)  [x] 5 help page (mic-help.js, PP.micHelp: dropdown in Settings and the mic panel, sw v48)  [x] finish: sweep 4112 route/size/theme/instrument checks, 0 JS errors, no sideways scroll; mic tracks released, recording save/rename/play/delete, denied and no-mic paths, v1 save; docs (sw v48)
 - [~] Levels rework (levels rework prompt.md; Phase 5 not done, so only existing topics are levelled; new topics slot in via level/group/order)
   - [x] 1 theory topics get level, group, order (tests/theory-levels.test.mjs; beginner 11, intermediate 14, advanced 10); new `theory` store section (read marks) + pref.levels, sw v50
-  - [ ] 2 drills: stable `order` + friendly groups  [ ] 3 rebuild #theory and #drills (level seg, Start here, details groups, search, deep links)  [ ] 4 sweep, docs
+  - [x] 2 drills: stable `order` per instrument/level/skill (57/57/43), no drill lacked a level, sw v51  [ ] 3 rebuild #theory and #drills (level seg, Start here, details groups, search, deep links)  [ ] 4 sweep, docs
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 

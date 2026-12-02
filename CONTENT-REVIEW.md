@@ -16,3 +16,6 @@ Tested in Node only (`tests/pitch.test.mjs`), with synthetic tones at 44.1 kHz i
 - Not tested: real strings and hammers (inharmonicity, decay, attack noise), room echo, a phone speaker playing back piano, two notes at once, and bends or vibrato.
 - Chords: `PP.pitch.chord` matches the chroma against triad/7th templates. It is only tested on ideal pitch-class vectors, so treat it as a best guess; the UI carries a disclaimer and note-by-note listening is the fallback.
 - Guitar sounds an octave below the written note; the live note display shows the written note on the guitar side.
+
+## Levels rework: drill levels
+All 157 drills already had a level, so none were assigned by judgment. Each drill now has a stable `order` (easy to hard, by authoring sequence) within its instrument, level and skill group; tests/drill-levels.test.mjs checks it.
