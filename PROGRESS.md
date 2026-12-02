@@ -20,15 +20,15 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] A5 verify, commit
   - [x] B6 guitar course in data-guitar-lessons.js (PP.GSTAGES, ids g<stage>.<n>), one stage per commit: [x]1 fretboard map + tab + notation [x]2 open chords [x]3 barre [x]4 scales+rhythm [x]5 CAGED+positions [x]6 triads/arpeggios/7ths [x]7 drop2/3, ii-V-I, comping [x]8 improv, chord-melody, own tune
   - [x] B7 guitar drills (65 in data-guitar-drills*.js, runner uses fretboard)  [x] B8 guitar jazz lab (jazz-gtr.js, jazzKb adapter, sw v41)  [x] B9 theory fretboard examples (widgetKb in ui.js, sw v42)  [x] finish: sweep, docs
-- [~] Phase 4: microphone and recording (prompt: phase4.md; mic.js, recorder.js already existed from Round 2, so each step is a gap-fill)
+- [x] Phase 4: microphone and recording (prompt: phase4.md; mic.js, recorder.js already existed from Round 2, so each step is a gap-fill)
   - [x] 1 mic.js: remembered permission/device (pref.mic), device choice + fallback, mic-panel.js (PP.micPanel), sw v43
   - [x] 2 pitch.js (PP.pitch ranges, guitar written note, chord guess, tests/pitch.test.mjs, accuracy in CONTENT-REVIEW.md, sw v44)
-  - [x] 3 use in app: #listen (mic-practice.js: note/scale drills, in-time check, on-screen fallback, sw v46, #listen loads clean on both instruments) done; echo ear + reader already play-answerable  [x] 4 recorder audit (already had mime, IndexedDB, list, rename, notes, compare, band mix; added chosen-input device + quota message, sw v47)  [x] 5 help page (mic-help.js, PP.micHelp: dropdown in Settings and the mic panel, sw v48)  [ ] finish sweep + docs
+  - [x] 3 use in app: #listen (mic-practice.js: note/scale drills, in-time check, on-screen fallback, sw v46, #listen loads clean on both instruments) done; echo ear + reader already play-answerable  [x] 4 recorder audit (already had mime, IndexedDB, list, rename, notes, compare, band mix; added chosen-input device + quota message, sw v47)  [x] 5 help page (mic-help.js, PP.micHelp: dropdown in Settings and the mic panel, sw v48)  [x] finish: sweep 4112 route/size/theme/instrument checks, 0 JS errors, no sideways scroll; mic tracks released, recording save/rename/play/delete, denied and no-mic paths, v1 save; docs (sw v48)
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 4 finish: full headless sweep with fake-device flags (every route, 4 sizes, light+dark, mic release, recording save/play/rename/delete, no-mic and denied paths, old saved data), then docs (PROGRESS, README, CLAUDE) and report.
+Start Phase 5 (phase5.md if present): theory expansion, jazz standards, analysis drills. Phase 4 needs hand-testing on real devices (real guitar and piano with the mic, recording and playback on phone and iPad, iOS mic permission).
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.

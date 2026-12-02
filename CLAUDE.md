@@ -13,9 +13,10 @@ Audio needs a user click before it plays (browser rule).
 
 ## Architecture
 - All scripts attach to a global `PP` and load in the order in `index.html`.
-- Routing is hash-based: `#home`, `#path`, `#lesson-1-1`, `#theory-<id>`, `#ear-<mode>`, `#jazz-<tab>`, `#keys`, `#drills`, `#drill-<id>`, `#drills-all`, `#read`, `#recordings`, `#settings`, plus the shell routes `#pick`, `#more`, `#piano` and `#guitar` (shell.js).
+- Routing is hash-based: `#home`, `#path`, `#lesson-1-1`, `#theory-<id>`, `#ear-<mode>`, `#jazz-<tab>`, `#keys`, `#drills`, `#drill-<id>`, `#drills-all`, `#read`, `#recordings`, `#listen`, `#settings`, plus the shell routes `#pick`, `#more`, `#piano` and `#guitar` (shell.js).
 - Progress is stored in localStorage under `scratchToChanges.v1` (`PP.store`) as a v2 root `{v, pref, inst: {piano, guitar}}`. `PP.shape.toRoot` (shape.js) migrates v1 saves into piano and resets damaged sections; `PP.store.s` is a view onto the current instrument. Keep shape.js and `normalize()` in ui.js in step when adding a store key.
 - Practice timing goes through `PP.session` (session.js); it logs minutes into the `log` section.
+- Microphone: `mic.js` (`PP.mic`, permission and device in `pref.mic`), `pitch.js` (`PP.pitch`), `mic-panel.js` (`PP.micPanel`, reusable panel), `mic-help.js`, `mic-practice.js` (`#listen`), `recorder.js` (`PP.rec`, takes in IndexedDB, never synced). `PP.h` is defined in ui.js, so files loaded earlier must call it lazily.
 - Guitar (standard tuning only): `gtr-engine.js` (`PP.music.gtr`) holds fretboard maths and the tab sequence syntax `S/F` (string/fret, technique letters, `+` chords, `~` ties, `:beats`, `_` rests). `PP.Fretboard` (fretboard.js) draws the neck; `PP.jazzKb(lo,hi)` (jazz-gtr.js) wraps it in the keyboard API, and ui.js `widgetKb` uses it so Theory widgets show a fretboard on the guitar side. `PP.shell.instrument()` says which side is active.
 - Lesson exercises use a sequence syntax: `C4 D4:2 E4+G4+B4 _:1` (note, `:beats`, `+` for chords, `_` for rest).
 - Lessons use `why`, `chunks` [{t, d, eg}] and `more` {deeper, works, example, mistakes[], jazz}, with `more` in dropdowns closed by default. `ex`, `check` and `warm` are unchanged.

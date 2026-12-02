@@ -26,7 +26,7 @@ Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000.
 - `notation.js`  SVG staff engraver
 - `data-lessons.js`, `data-guitar-lessons.js`, `data-theory.js`, `data-drills.js`, `data-guitar-drills*.js`, `data-standards.js`  all course content
 - `drills.js`, `reading.js`, `analysis.js`, `ear.js`, `jazz.js`  the practice tools
-- `mic.js`, `recorder.js`  microphone input and recordings
+- `mic.js`, `pitch.js`, `mic-panel.js`, `mic-help.js`, `mic-practice.js`, `recorder.js`  microphone input (remembered permission and input choice, per-instrument pitch ranges), the reusable mic panel, the mic help dropdown, the `#listen` practice page, and recordings
 - `backup.js`, `sync.js`  export/import and sync
 - `pwa.js`, `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/`  offline app shell
 - `views.js`  Today, Course, Lesson, Theory, Keyboard and Settings views, plus the hash router
