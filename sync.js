@@ -143,6 +143,12 @@
     if (navigator.onLine === false) return 'This device is offline. Progress is kept here and will sync when you are back online.';
     return 'Could not reach the sync server. Check the address is exactly the one your other device uses, starts with https:// and is typed without spaces. If it is right, the server may be down, or a content blocker, VPN or iCloud Private Relay may be blocking it. Progress is kept here and will sync later.';
   }
+  // The server answered, so the address works; it just holds nothing under this code. Show what was sent so it can be compared with the other device.
+  function noDataMsg(url, code, raw) {
+    const host = url.replace(/^https:\/\//i, '');
+    const dropped = String(raw || '').replace(/\s/g, '').length - code.length;
+    return 'The server (' + host + ') is reachable, but it has no progress under the code ' + code.slice(0, 4) + '…' + code.slice(-4) + '. Open Settings on a device where sync works and compare the server address and the first and last 4 characters of the code. A different server address or a changed character is the usual cause.' + (dropped > 0 ? ' ' + dropped + ' character(s) you typed were ignored (only a to z and 2 to 7 are used).' : '');
+  }
   function checkUrl(url) {
     if (!url) throw new Error('The Sync server box is empty. Type your server address (like https://your-worker.workers.dev) into it, then try again. The code alone is not enough.');
     if (/^http:\/\//i.test(url)) throw new Error('Use https:// rather than http://. Browsers on iPhone and iPad block plain http from this page.');
@@ -288,7 +294,7 @@
       try { r = await req('GET'); } catch (e) { cfg = prev; throw new Error(netMsg()); }
       if (r.status === 404) {
         const nf = await r.json().catch(function () { return null; }); cfg = prev;
-        throw new Error(nf && nf.error === 'no data for this code' ? 'The server is reachable, but it has no progress saved under that code. Check the code, or that this is the same server your other device uses.' : statusMsg(r, nf));
+        throw new Error(nf && nf.error === 'no data for this code' ? noDataMsg(url, code, rawCode) : statusMsg(r, nf));
       }
       if (r.status !== 200) { cfg = prev; throw httpErr(r); }
       let j; try { j = await bodyJson(r); } catch (e) { cfg = prev; throw e; }
