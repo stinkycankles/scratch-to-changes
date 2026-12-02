@@ -2,7 +2,7 @@
    Built only from the tokens in style.css and the components in components.css. */
 
 /* ---- Today ---- */
-#view > .card, .today-more > .card { margin: 0 0 var(--s4); }
+#view > .card, #view-ghost > .card, .today-more > .card { margin: 0 0 var(--s4); }
 .today-next .t-card { margin: 0 0 4px; }
 .today-next .caption { margin: 0 0 var(--s3); }
 .today-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--s4); }

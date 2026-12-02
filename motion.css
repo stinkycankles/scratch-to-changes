@@ -1,0 +1,68 @@
+/* motion.css: Phase 7 motion. Numbers and rules live in README.md (MOTION) and motion.js.
+   Only transform and opacity (and short blurs) move. Reduced motion shows final states at once; plain fades only. */
+:root { --m-ease: cubic-bezier(.22, 1, .36, 1); }
+
+/* ---- stage: clips sliding pages sideways without touching layout ---- */
+.m-stage { width: 100%; max-width: 1040px; min-width: 0; position: relative; overflow-x: clip; }
+.m-stage > main { max-width: none; }
+.main-col { overflow-x: clip; }
+main#view.m-layer { position: relative; background: var(--surface-1); }
+.m-ghost { position: fixed; z-index: 10; overflow: hidden; background: var(--surface-1); pointer-events: none; }
+.m-ghost-in { position: absolute; inset: 0; }
+.m-ghost-in > main { position: absolute; margin: 0; max-width: none; background: var(--surface-1); }
+.m-dim { position: fixed; z-index: 11; background: #000; opacity: 0; pointer-events: none; }
+.m-scrim { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .4); pointer-events: none;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+/* ---- sheets use our own scrim so it can fade and blur; the native one stays transparent ---- */
+dialog.sheet::backdrop { background: transparent; }
+dialog.session::backdrop { background: var(--surface-1); }
+
+/* ---- dropdowns: the chevron turns with the height animation ---- */
+details > summary .ic, details.dd > summary .ic { transition: transform 600ms var(--m-ease); }
+details.closing > summary .ic, details.dd.closing > summary .ic { transition-duration: 450ms; }
+details.dd.closing > summary .ic { transform: none; }
+details.m-busy { overflow: hidden; }
+
+/* ---- segmented control: the highlight slides, labels cross-fade ---- */
+.seg { position: relative; }
+.seg > button, .seg > a { transition: color 400ms var(--m-ease); }
+.seg.m-seg > .m-seg-ind { position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: 16px; background: var(--text-primary); pointer-events: none; }
+.seg.m-seg > button, .seg.m-seg > a { z-index: 1; }
+.seg.m-seg [aria-pressed="true"], .seg.m-seg [aria-current="true"], .seg.m-seg .on { background: transparent; }
+
+/* ---- selected states cross-fade instead of switching ---- */
+.pill, .sess-chip, .sheet-opt, .tabbar a, .navrail a { transition: background-color 400ms var(--m-ease), color 400ms var(--m-ease), border-color 400ms var(--m-ease); }
+
+/* ---- confirm dialog: our own, so it can fade and scale ---- */
+dialog.dlg { border: 0; padding: 0; background: var(--surface-2); color: var(--text-primary); border-radius: var(--r-card); width: min(420px, calc(100% - 32px)); }
+dialog.dlg::backdrop { background: transparent; }
+.dlg-body { padding: 18px 18px 14px; }
+.dlg-text { margin: 0 0 14px; font-size: var(--fs-body); line-height: 1.5; }
+.dlg-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* ---- toasts ---- */
+.pwa-note { animation: none; }
+
+/* ---- progress bars grow from the left; no layout change ---- */
+.meter > span { transform-origin: left center; }
+
+/* ---- loading and listening: a slow breath, never a hard blink ---- */
+@keyframes m-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.mic-btn.listening .mic-dot { animation: m-breathe 2.6s var(--m-ease) infinite; }
+
+/* ---- playback highlights fade colour in and out ---- */
+.notation .ev * { transition: fill 200ms ease, stroke 200ms ease; }
+.fb-mark { transition: background-color 200ms ease, color 200ms ease; }
+
+/* ---- theme switch: every screen cross-fades at once ---- */
+html.m-theme *, html.m-theme *::before, html.m-theme *::after {
+  transition: background-color 350ms var(--m-ease), color 350ms var(--m-ease), border-color 350ms var(--m-ease), fill 350ms var(--m-ease), stroke 350ms var(--m-ease) !important; }
+
+/* pressables must not select text or flash a tap highlight while they scale */
+.m-press { -webkit-tap-highlight-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  details > summary .ic, .seg > button, .seg > a { transition: none; }
+  .mic-btn.listening .mic-dot { animation: none; }
+}

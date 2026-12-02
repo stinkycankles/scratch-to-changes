@@ -258,6 +258,8 @@
   }
 
   // One take in a list. ctx: {urls (array to free later), refresh(), say(text), reference() -> {seq,bpm}|null, source}
+  // The app's own confirm dialog (motion.js); the browser one if that is missing.
+  function askConfirm(text, ok) { return PP.confirm ? PP.confirm(text, ok) : Promise.resolve(window.confirm(text)); }
   function takeItem(t, ctx) {
     const h = PP.h;
     const url = URL.createObjectURL(t.blob); ctx.urls.push(url);
@@ -301,13 +303,16 @@
     const dl = PP.btn('Download', function () { download(url, fileName(t, ctx.source ? ctx.source.title : sourceOf(t.lessonId).title)); }, 'small');
     dl.setAttribute('aria-label', 'Download ' + name);
     const del = PP.btn('Delete', function () {
-      if (!window.confirm('Delete ' + name + '? This cannot be undone.')) return;
-      remove(t.id).then(ctx.refresh, function () { ctx.say('Could not delete that take.'); });
+      askConfirm('Delete ' + name + '? This cannot be undone.', 'Delete').then(function (ok) {
+        if (!ok) return;
+        const li = del.closest('li.take');
+        remove(t.id).then(function () { return PP.motion && li ? PP.motion.rowOut(li) : null; }).then(ctx.refresh, function () { ctx.say('Could not delete that take.'); });
+      });
     }, 'small');
     del.setAttribute('aria-label', 'Delete ' + name);
     buttons.push(dl, del);
 
-    return h('li', { class: 'take' },
+    return h('li', { class: 'take', 'data-key': t.id },
       h('div', { class: 'take-head' }, h('strong', { text: name }), h('span', { class: 'small muted mono', text: meta.join(' · ') })),
       t.note ? h('p', { class: 'small take-note', text: t.note }) : null,
       audio,
@@ -426,7 +431,13 @@
     const dlAll = PP.btn('Download all', function () {
       if (!current.length) return;
       const big = totalBytes(current) > BIG_BYTES;
-      if (big && !window.confirm('That is ' + formatBytes(totalBytes(current)) + ' in ' + current.length + ' files. They download one at a time. Go ahead?')) return;
+      if (big) {
+        askConfirm('That is ' + formatBytes(totalBytes(current)) + ' in ' + current.length + ' files. They download one at a time. Go ahead?', 'Download').then(function (ok) { if (ok) startAll(); });
+        return;
+      }
+      startAll();
+    });
+    function startAll() {
       let i = 0;
       const next = function () {
         if (!alive || i >= current.length) { say(alive ? 'Started ' + current.length + ' downloads. Your browser may ask to allow several files.' : ''); return; }
@@ -437,7 +448,7 @@
         dlTimer = setTimeout(next, 800);
       };
       next();
-    });
+    }
 
     const dlZip = PP.btn('Download as one zip', function () {
       if (!current.length) return;

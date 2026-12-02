@@ -26,6 +26,9 @@ Audio needs a user click before it plays (browser rule).
 - Standards: `data-standards.js` (18, chords only) plus `data-standards-gtr.js` (guitar improv/voicing texts by id). Analysis drills: `data-analysis-drills.js` (narrowed specs of the quiz kinds in `analysis.js`); 20 per instrument.
 - Content lives in `data-lessons.js`, `data-theory.js`, `data-drills.js` and `data-standards.js`; edit those to change the course.
 
+## Motion (Phase 7)
+`motion.css` and `motion.js` (`PP.motion`) own all motion; see the Motion section in README.md for every number. Rules: ease `cubic-bezier(.22, 1, .36, 1)`; WAAPI plus CSS only; transform and opacity (short blurs allowed); pages slide inside `#m-stage` with the leaving page kept as a `.m-ghost` copy; new rows use `data-key`; use `PP.confirm`, not `window.confirm`; expandable sections stay native `<details>` (motion.js animates them); a route change or tap cancels running animations and jumps to the end state; reduced motion shows final states at once; audio and timers never wait on an animation.
+
 ## Conventions
 - Keep it dependency-free. Style through the CSS tokens at the top of `style.css`; shared parts go in `components.css`, page frames in `layout.css`, per-screen styles in `screens.css`.
 - Respect light and dark themes and `prefers-reduced-motion`.

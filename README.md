@@ -39,6 +39,17 @@ Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000.
 
 Scripts share one global namespace, `PP`, and load in the order listed in `index.html`.
 
+## Motion
+Slow, floaty, smooth (`motion.css`, `motion.js`, `PP.motion`). Web Animations API and CSS only; `EASE = cubic-bezier(.22, 1, .36, 1)`. Keep new motion in this style.
+- **Landing**: the page header and each direct child of `#view` rise in (opacity 0 to 1, translateY 22px to 0, blur 3px to 0) over 570 ms, 38 ms stagger (max 12). Start delay: first load 100 ms, tab change 150 ms, deeper page 220 ms. Replays on Piano/Guitar switch.
+- **Tabs and rail**: old and new page slide sideways, 850 ms. **Deeper pages** (lesson, drill, theory topic, ear mode, picker to instrument): new page in from translateX(100%) over 900 ms, old page to -26% under a black dim to 0.18; close reverses in 760 ms (Back button and in-app back both). Deep links and refresh only land.
+- **Press**: `scale` via WAAPI, down 120 ms to 0.90 (small controls) or 0.97 (rows, cards, big buttons), release 380 ms, no bounce. Start/Finish (primary) release with one soft overshoot to 1.05 over 900 ms. Piano keys and fretboard cells: 0.97, 70 ms down, 120 ms up, started on the next frame so sound is never delayed.
+- **Dropdowns** (`<details>`): measured height 600 ms open (content fades from 100 ms), 450 ms close, chevron turns with it; Expand/Collapse all staggers 60 ms.
+- **Sheets**: slide up 900 ms, scrim fades with a 4px blur, close 760 ms. Confirm (`PP.confirm`): fade and scale .96 to 1 over 400 ms, close 250 ms. Toasts: rise 450 ms, drop 300 ms. Session screen slides in from the right.
+- **Numbers** count to the new value in 600 ms; Today's big numbers count up from 0 over 1150 ms (ease-out cubic). Progress bars grow 800 ms. Seg/pill highlight slides 400 ms. Filters fade out 150 ms then rise in 38 ms apart. Theme change cross-fades 350 ms. Timer end: two breaths (scale 1.03, 900 ms).
+- **Rules**: transform and opacity only (plus the short blurs); never animate width, height, top or left except the dropdown and row height; a new route or tap cancels running animations and jumps to the end state; fixed items (tab bar, toasts, scrims) are never inside a transformed layer; prefers-reduced-motion shows final states at once (plain fades only); audio and timers never wait for an animation.
+- Pages slide inside `#m-stage` (not `.stage`, an older widget class). The leaving page is a cloned, inert `.m-ghost` copy. `dialog.close()` and `showModal()` are wrapped in motion.js so every dialog animates; list rows carrying `data-key` animate in and out.
+
 ## Tests
 `node --test tests/*.test.mjs` runs the music engine, content (lessons, drills, theory answer keys, standards), analysis, backup, sync, save migration, practice session timing, mic, recorder and PWA precache tests. `node tests/content-check.js` reruns the Phase 1 content fixes (chord-scale choices, lesson and theory corrections) against the music engine and exits 1 on a failure.
 

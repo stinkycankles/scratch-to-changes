@@ -15,7 +15,7 @@
     bar.appendChild(n);
     return n;
   }
-  function drop(id) { const n = bar.querySelector('[data-id="' + id + '"]'); if (n) n.remove(); }
+  function drop(id) { const n = bar.querySelector('[data-id="' + id + '"]'); if (n) { if (PP.motion) PP.motion.out(n, 300); else n.remove(); } }
 
   // ---------- offline indicator ----------
   function online() {

@@ -284,7 +284,10 @@ window.PP = window.PP || {};
     return d;
   }
   function ddTools(scope) {
-    function setAll(open) { scope.querySelectorAll('details.dd').forEach(function (d) { d.open = open; }); }
+    function setAll(open) {
+      const all = scope.querySelectorAll('details.dd');
+      if (PP.motion) PP.motion.toggleAll(all, open); else all.forEach(function (d) { d.open = open; });
+    }
     return h('div', { class: 'dd-tools' },
       h('button', { type: 'button', text: 'Expand all', onclick: function () { setAll(true); } }),
       h('button', { type: 'button', text: 'Collapse all', onclick: function () { setAll(false); } }));

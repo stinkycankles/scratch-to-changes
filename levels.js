@@ -81,7 +81,7 @@
       seg.innerHTML = '';
       LEVELS.forEach(function (l) {
         seg.appendChild(h('button', { type: 'button', text: NAMES[l], 'aria-pressed': String(l === level),
-          onclick: function () { if (l === level) return; level = l; remember(cfg.page, l); q = ''; search.value = ''; drawSeg(); paint(); } }));
+          onclick: function () { if (l === level) return; level = l; remember(cfg.page, l); q = ''; search.value = ''; drawSeg(); swap(paint); } }));
       });
     }
     function startCard() {
@@ -95,6 +95,7 @@
             PP.iconEl ? PP.iconEl('chevron-right', 18) : null);
         })));
     }
+    function swap(fn) { if (PP.motion) PP.motion.swap(body, fn); else fn(); }
     function paint() {
       body.innerHTML = '';
       const term = q.trim().toLowerCase();
@@ -119,7 +120,7 @@
       body.appendChild(wrap);
     }
     const search = h('input', { type: 'search', class: 'lv-search', 'aria-label': cfg.searchLabel || 'Search all levels', placeholder: cfg.searchLabel || 'Search all levels',
-      autocomplete: 'off', oninput: function (e) { q = e.target.value; paint(); } });
+      autocomplete: 'off', oninput: function (e) { q = e.target.value; swap(paint); } });
 
     el.appendChild(h('header', { class: 'page-head' }, h('p', { class: 'eyebrow', text: cfg.eyebrow }), h('h1', { text: cfg.title })));
     el.appendChild(h('div', { class: 'lv-top' }, search, seg, desc));

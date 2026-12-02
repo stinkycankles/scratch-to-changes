@@ -131,7 +131,7 @@
       if (mode === 'timer') {
         const left = remainingMs(st, now);
         time.textContent = fmt(Math.ceil(left / 1000) * 1000);
-        if (!left && !rang) { rang = true; modeCap.textContent = 'Time is up'; ring(); }
+        if (!left && !rang) { rang = true; modeCap.textContent = 'Time is up'; ring(); if (PP.motion) PP.motion.breathe(time); }
       } else time.textContent = fmt(elapsedMs(st, now));
     }
     const tick = setInterval(paint, 250);
