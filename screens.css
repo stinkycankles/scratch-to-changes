@@ -188,3 +188,7 @@ input[type="file"] { min-height: var(--tap); padding: 8px 0; }
 .lv-more { width: 100%; border: 0; border-top: var(--hair) solid var(--border); background: none; color: var(--text-secondary); font: 500 15px var(--font-sans); justify-content: center; cursor: pointer; }
 input[type="search"].lv-search { font: inherit; color: var(--text-primary); background: var(--surface-1); border: var(--hair) solid var(--border-strong); border-radius: var(--r-ctl); min-height: var(--tap); padding: 8px 12px; -webkit-appearance: none; appearance: none; }
 .lv-extra { margin-top: 14px; }
+
+/* standards style filter */
+.tag-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.tag-filter .btn[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-2); border-color: var(--text-primary); }

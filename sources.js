@@ -11,6 +11,7 @@ window.PP = window.PP || {};
       use: 'Checked against: chord symbols, ii–V–I and the minor ii–V–i, chord-scale choices, substitutions, forms and the blues.'
     }
   ];
+  const REFERENCE = { name: 'Learn Jazz Standards', url: 'https://www.learnjazzstandards.com/jazz-standards-list/', use: 'Reference only. Its list of standards and its style categories were used to tag our standards and to link to a page for each tune. No chart, biography or wording was taken from it: the progressions and analysis in this app are written in our own words.' };
   PP.SOURCES = SOURCES;
 
   function view(el) {
@@ -21,6 +22,7 @@ window.PP = window.PP || {};
       h('ul', { class: 'related-list' }, SOURCES.map(function (s) {
         return h('li', {}, h('a', { href: s.url, target: '_blank', rel: 'noopener', text: s.name }), ' (', h('a', { href: s.licenceUrl, target: '_blank', rel: 'noopener', text: s.licence }), '). ' + s.use);
       })),
+      h('p', {}, h('b', { text: 'Reference: ' }), h('a', { href: REFERENCE.url, target: '_blank', rel: 'noopener', text: REFERENCE.name }), '. ' + REFERENCE.use),
       h('p', { text: 'The links open in your browser and need a connection. The app itself works fully offline and loads nothing from these sites.' })));
     el.appendChild(h('section', { class: 'panel prose' }, h('h2', { text: 'What was and was not copied' }),
       h('p', { text: 'No passage, example or exercise was copied or adapted from either book, so no attribution is owed under their licences. Where a topic follows a convention that the books state, it is the common convention of music theory, written here from scratch.' }),

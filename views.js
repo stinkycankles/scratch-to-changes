@@ -432,7 +432,9 @@ window.PP = window.PP || {};
     notes.value = S().notes[l.id] || '';
     group.appendChild(dd('Practice notes', [h('label', { class: 'sr', for: 'lesson-notes', text: 'Notes' }), notes], { open: !!S().notes[l.id] }));
     const links = [];
-    if (lk.theory) { const t = PP.THEORY.filter(function (x) { return x.id === lk.theory; })[0]; if (t) links.push(h('a', { class: 'btn', href: '#theory-' + t.id, text: 'Theory: ' + t.title })); }
+    const thIds = lk.theory ? [lk.theory] : [];
+    PP.THEORY.forEach(function (x) { if (x.links && (x.links.lessons || []).indexOf(String(l.id)) >= 0 && thIds.indexOf(x.id) < 0) thIds.push(x.id); });
+    thIds.forEach(function (id) { const t = PP.THEORY.filter(function (x) { return x.id === id; })[0]; if (t) links.push(h('a', { class: 'btn', href: '#theory-' + t.id, text: 'Theory: ' + t.title })); });
     if (lk.ear) { const m = PP.ear.MODES.filter(function (x) { return x.id === lk.ear; })[0]; links.push(h('a', { class: 'btn', href: '#ear-' + lk.ear, text: 'Ear training: ' + (m ? m.title : 'Melody echo') })); }
     if (links.length) group.appendChild(dd('Related theory', h('div', { class: 'controls' }, links)));
     side.appendChild(ddTools(el));

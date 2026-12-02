@@ -22,7 +22,7 @@ window.PP = window.PP || {};
       ],
       improv: 'Play one chorus using only the F blues scale (F A♭ B♭ B C E♭). Then play a chorus where you land on the 3rd of each chord on beat 1: A over F7, D over B♭7, E over C7. Alternate the two choruses.',
       voicing: 'Left hand only, play 3rd and 7th shells: F7 = A E♭, B♭7 = A♭ D (the same two keys a half step apart, that is the guide-tone link). Keep the shells in the octave below middle C and move each voice by the smallest step.',
-      theory: ['jazz-blues', 'secondary', 'guide-tones', 'pentatonic-blues', 'forms'],
+      theory: ['jazz-blues', 'secondary', 'guide-tones', 'pentatonic-blues', 'forms', 'seventh-chords', 'dim-chords', 'swing'],
       tip: 'Count the 12 bars out loud the first few times. Losing the form is the most common blues mistake.'
     },
     {
@@ -76,7 +76,7 @@ window.PP = window.PP || {};
       ],
       improv: 'Play the whole tune with G natural minor only (the notes of B♭ major). Then play it again adding F♯ over every D7. That one note is the difference between the two ii–V–Is.',
       voicing: 'Rootless A and B voicings for the A section: Cm7 = E♭ G B♭ D, F7 = E♭ G A D, B♭maj7 = D F A C. Each chord moves only one or two notes. Play them in the left hand while the right hand plays root notes, then swap.',
-      theory: ['ii-v-i', 'minor-scales', 'voicings', 'guide-tones', 'substitution'],
+      theory: ['ii-v-i', 'minor-scales', 'voicings', 'guide-tones', 'substitution', 'minor-ii-v-i', 'song-form', 'lead-sheets'],
       tip: 'Hear each 8-bar phrase as "major ii–V–I, then minor ii–V–i". Once you can feel that, the tune plays itself.'
     },
     {
@@ -92,7 +92,7 @@ window.PP = window.PP || {};
       ],
       improv: 'Play C Dorian for bars 1-8 and 13-16, and D♭ major for bars 9-12. Make the switch audible: play the note F at the end of bar 8 and F again (now the 3rd of D♭) in bar 11, so the same note gets a new meaning.',
       voicing: 'Practise the key change with rootless voicings: Cm7 = E♭ G B♭ D, then E♭m7 = G♭ B♭ D♭ F, A♭7 = G♭ B♭ C F, D♭maj7 = F A♭ C E♭. Keep the left hand between C3 and C4.',
-      theory: ['modulation', 'ii-v-i', 'minor-scales', 'modes'],
+      theory: ['modulation', 'ii-v-i', 'minor-scales', 'modes', 'minor-ii-v-i'],
       tip: 'Latin feel: straight eighths, not swing. Set the band to "straight" if it swings.'
     },
     {
@@ -113,7 +113,7 @@ window.PP = window.PP || {};
       ],
       improv: 'Play the guide-tone line: the 3rd of each dominant (G♯ over E7, C♯ over A7) resolves down a half step into the next chord. Sing that line, then play it as half notes, then decorate it with one neighbour note.',
       voicing: 'Shell voicings: C6 = E A, E7 = G♯ D, A7 = C♯ G, Dm7 = F C. Each dominant\'s 3rd and 7th are a tritone apart; play the shells and hear how they resolve by step into the next chord.',
-      theory: ['secondary', 'borrowed', 'guide-tones', 'function'],
+      theory: ['secondary', 'borrowed', 'guide-tones', 'function', 'comping', 'lead-sheets'],
       tip: 'A happy, swinging tune. Leave each dominant 2 bars long in your ear: it is a big target to aim at.'
     },
 
@@ -135,7 +135,7 @@ window.PP = window.PP || {};
       ],
       improv: 'Over D7♯11 play the D whole-tone fragment D E F♯ G♯, then resolve to G over the G7 or to E over Cmaj7. Contrast it with plain C major over the C bars, so the ♯11 jumps out.',
       voicing: 'For D7♯11 try the upper structure: E major triad (E G♯ B) in the right hand over C and F♯ (7th and 3rd of D7) in the left. That gives the 9, ♯11 and 13 on top of the shell.',
-      theory: ['secondary', 'upper-structures', 'extensions', 'forms', 'ii-v-i'],
+      theory: ['secondary', 'upper-structures', 'extensions', 'forms', 'ii-v-i', 'song-form', 'swing'],
       tip: 'Bright tempo. If it is too fast, practise at 110 and keep the swing light.'
     },
     {
@@ -175,7 +175,7 @@ window.PP = window.PP || {};
       ],
       improv: 'Make one short idea over Dm7 G7 and move it up a whole step for Em7 A7, then to Am7 D7 and down a half step to A♭m7 D♭7. Moving a single motif through the changes is how you hear the sequence.',
       voicing: 'Practise the ii–V pairs with rootless voicings: Dm7 = F A C E, G7 = F A B E. Only one note moves (C→B). Move the pair up a whole step for Em7 A7, then compare A♭m7 D♭7 to Am7 D7.',
-      theory: ['ii-v-i', 'substitution', 'voicings', 'tune-analysis'],
+      theory: ['ii-v-i', 'substitution', 'voicings', 'tune-analysis', 'comping', 'reharmonize-melody'],
       tip: 'Ellington loved space. A short phrase with a long rest says more in this tune than a busy line.'
     },
     {
@@ -191,7 +191,7 @@ window.PP = window.PP || {};
       ],
       improv: 'Practise the three keys separately (D, C, B♭ major scales), then play straight through. Change scale on beat 1 of each ii chord, and try to start the new scale a step from the last note of the old one.',
       voicing: 'Play the three ii–V–Is with the same voicing shape, moved down a whole step each time. Then try to keep the hand still and use the A and B forms so the voicings walk down by step instead of jumping.',
-      theory: ['ii-v-i', 'modulation', 'voicings'],
+      theory: ['ii-v-i', 'modulation', 'voicings', 'transposition'],
       tip: 'A great tune for ii–V–I in moving keys. The descending whole steps are the whole idea.'
     },
     {
@@ -228,7 +228,7 @@ window.PP = window.PP || {};
       ],
       improv: 'Name the key of each 2-4 bar chunk: C melodic minor, F, E♭, D♭, C minor. Play one chorus using only arpeggios, then one using scales, then mix.',
       voicing: 'Cm(maj7) voicing: left hand E♭ G B D (rootless). Then follow the same descending ii–V–I shape for F, E♭ and D♭, keeping all the voicings within one octave.',
-      theory: ['ii-v-i', 'modulation', 'minor-scales', 'tune-analysis'],
+      theory: ['ii-v-i', 'modulation', 'minor-scales', 'tune-analysis', 'minor-ii-v-i'],
       tip: 'Only 12 bars, but the harmony moves every bar or two. Count the form carefully.'
     },
 
@@ -251,7 +251,7 @@ window.PP = window.PP || {};
       ],
       improv: 'A sections: play B♭ major pentatonic over everything for one chorus, ignoring the fast changes. Then play the bridge with guide tones only (F♯ C, F B, B♭ E, E♭ A: the 3rd and 7th of each dominant). Put the two together.',
       voicing: 'For the bridge, voice each dominant with a 3rd and 7th shell and move by half step: D7 (F♯ C) → G7 (F B) → C7 (E B♭) → F7 (E♭ A). That half-step chain is the bridge\'s whole sound.',
-      theory: ['forms', 'secondary', 'guide-tones', 'bebop', 'ii-v-i'],
+      theory: ['forms', 'secondary', 'guide-tones', 'bebop', 'ii-v-i', 'song-form', 'write-tune'],
       tip: 'Rhythm changes are the second most common form in jazz after the blues. Hundreds of bebop tunes are built on them.'
     },
     {
@@ -294,7 +294,7 @@ window.PP = window.PP || {};
       ],
       improv: 'Ballad: play only the chord tones in half notes for one chorus. On the second, add a chromatic approach note (a half step below) before each chord tone. Use E♭ Dorian for the A sections and D major for the bridge.',
       voicing: 'Half-step chain with tritone subs: Fm7 (A♭ C E♭ G) → E7 (G♯ C♯ D F♯) → E♭m7 (G♭ B♭ D♭ F) → D7 (F♯ B C E). Rootless, in the left hand; the right hand plays the bass notes F E E♭ D an octave down.',
-      theory: ['substitution', 'modulation', 'ii-v-i', 'voicings', 'tune-analysis'],
+      theory: ['substitution', 'modulation', 'ii-v-i', 'voicings', 'tune-analysis', 'reharmonize-melody'],
       tip: 'A slow ballad. Count it in eighth notes and let the chords breathe.'
     },
     {
@@ -316,7 +316,7 @@ window.PP = window.PP || {};
       ],
       improv: 'Find the five keys: A♭, C, E♭, G, E, then back to A♭. Play each key\'s major scale for its section. Then try playing the same pitch across a key change, such as G sustained from Cmaj7 into Cm7, and hear how its meaning changes.',
       voicing: 'Cycle-of-fifths voicings with the hand nearly still: Fm7 (A♭ C E♭ G) → B♭m7 (A♭ C D♭ F) → E♭7 (G B♭ D♭ F) → A♭maj7 (G B♭ C E♭). Then work out the bridge keys with the same A/B alternation.',
-      theory: ['modulation', 'ii-v-i', 'borrowed', 'voicings', 'tune-analysis', 'forms'],
+      theory: ['modulation', 'ii-v-i', 'borrowed', 'voicings', 'tune-analysis', 'forms', 'dim-chords', 'transposition'],
       tip: 'A favourite at jam sessions. The key moves by thirds, so practise the five keys before playing the whole tune.'
     },
     {

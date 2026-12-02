@@ -33,6 +33,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] A3 new topics (data-theory-new.js, tests/theory-new.test.mjs): lead-sheets transposition slash-chords minor-ii-v-i dim-chords counterpoint polyrhythm song-form reharmonize-melody write-tune; 45 topics in all
   - [x] A4 Sources and credits (#sources, sources.js; linked from Settings and Theory)  [x] A5 finish: 50 routes x 4 sizes x 2 themes clean, CONTENT-REVIEW.md updated, sw v60
   - [x] Part B: 18 standards + analysis already existed (Round 2). Added guitar improv/voicing texts (data-standards-gtr.js, shown in jazz.js on guitar), 20 analysis drills per instrument (data-analysis-drills.js, tests/analysis-drills.test.mjs), sw v61. Sweep done 2026-12-02: 5616 route/size/theme/instrument checks, 0 JS errors, no sideways scroll, no empty pages
+  - [x] Phase 5 finish (phase5-finish.md, sw v62): tests/standards-playback.test.mjs (all 18 sound on both instruments, none failed), tests/topic-links.cjs link audit (lesson pages now list every topic that names them; 11 standards gained theory links), list already ordered Easy/Medium/Hard, style tags + filter + learnjazzstandards.com links (data-standards-meta.js), credits entry, CONTENT-REVIEW 'Needs a human check'. Headless check 1264 checks clean
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
@@ -51,6 +52,8 @@ Phase 5 done (sw v61). Next: Phase 6 (export/import, PWA, final verification). P
 - Remove sync in Phase 6 (new rule says no sync), or keep it?
 
 ## Known issues
+- 14 theory topics have no standard that uses them (notes, reading, rhythm, dynamics, intervals, major-scale, triads, inversions, accompaniment, melody, sight-reading, slash-chords, counterpoint, polyrhythm): no obvious tune, left as is.
+- Standards with no page on learnjazzstandards.com (no link shown): All of Me, Another You, All the Things You Are, C minor blues. Suggested additions, not added: All Blues, So What, Blue in Green, Confirmation, Donna Lee, A Night in Tunisia, The Girl from Ipanema, 'Round Midnight, Bluesette, My Funny Valentine.
 - Adding an app file: add to FILES in sw.js and bump VERSION (tests/pwa.test.mjs enforces).
 - Never commit the user's untracked files: .ignore, final-prompt.md, phase1.md, phase2.md, phase3.md, phase4.md, "ui redesign prompt.md", ui-reference/, ui-reference.zip, ui_rework_*.html, ui-check/type/.
 - Run tests with `node --test tests/*.test.mjs` (glob form).

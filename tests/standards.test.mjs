@@ -6,6 +6,7 @@ globalThis.window = globalThis;
 const require = createRequire(import.meta.url);
 require('../music.js');
 require('../data-theory.js');
+require('../data-theory-new.js');
 require('../data-standards.js');
 const PP = globalThis.PP;
 const M = PP.music;

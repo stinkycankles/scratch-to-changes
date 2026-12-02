@@ -416,17 +416,33 @@ window.PP = window.PP || {};
       h('h2', { text: 'Jazz standards' }),
       h('p', { text: 'Chord progressions of well-known tunes, easy to hard. Each one has its form, a chunk-by-chunk analysis, an improvising exercise and a voicing exercise. Only the chords are here: learn each melody from recordings, which is how jazz players learn tunes anyway.' }),
       h('p', { class: 'small muted', text: 'Charts differ from book to book. These are common versions; if your band plays another, change it in the lead sheet builder.' })));
-    ['Easy', 'Medium', 'Hard'].forEach(function (lv) {
-      const list = (PP.STANDARDS || []).filter(function (x) { return x.level === lv; });
+    const tagBox = h('div', { class: 'tag-filter', role: 'group', 'aria-label': 'Filter by style' });
+    const listBox = h('div', {});
+    let tag = '';
+    function drawList() {
+      listBox.innerHTML = '';
+      Array.prototype.forEach.call(tagBox.children, function (b) { b.setAttribute('aria-pressed', String((b.dataset.tag || '') === tag)); });
+      ['Easy', 'Medium', 'Hard'].forEach(function (lv) {
+      const list = (PP.STANDARDS || []).filter(function (x) { return x.level === lv && (!tag || (x.tags || []).indexOf(tag) >= 0); });
       if (!list.length) return;
-      root.appendChild(h('h2', { class: 'group', text: lv }));
-      root.appendChild(h('div', { class: 'cards' }, list.map(function (x) {
+      listBox.appendChild(h('h2', { class: 'group', text: lv }));
+      listBox.appendChild(h('div', { class: 'cards' }, list.map(function (x) {
         return h('a', { class: 'card link', href: '#jazz-std-' + x.id },
           h('h3', { text: x.title }),
           h('p', { text: x.form + ', ' + x.chart.split('|').length + ' bars. ' + x.by + '.' }),
-          h('div', { class: 'meta' }, h('span', { text: keyLabel(x) }), h('span', { text: x.bpm + ' bpm' })));
+          h('div', { class: 'meta' }, h('span', { text: keyLabel(x) }), h('span', { text: x.bpm + ' bpm' })),
+          (x.tags || []).length ? h('div', { class: 'meta' }, x.tags.map(function (t) { return h('span', { class: 'chip', text: t }); })) : null);
       })));
+      });
+      if (!listBox.children.length) listBox.appendChild(h('p', { class: 'muted', text: 'No standards with that style.' }));
+    }
+    [''].concat(PP.STANDARD_TAGS || []).forEach(function (t) {
+      const b = h('button', { class: 'btn', type: 'button', 'data-tag': t, text: t || 'All', onclick: function () { tag = t; drawList(); } });
+      tagBox.appendChild(b);
     });
+    if (PP.STANDARD_TAGS) root.appendChild(tagBox);
+    root.appendChild(listBox);
+    drawList();
   }
   function standardDetail(root, std) {
     const bars = stdBars(std), keyPc = M.parseName(std.key).pc;
@@ -443,7 +459,9 @@ window.PP = window.PP || {};
         h('dt', { text: 'Tempo' }), h('dd', { text: std.bpm + ' bpm to start' })),
       h('div', { class: 'controls' },
         PP.btn('Play with the band', function () { J.preset = std.id; J.key = std.key; J.bpm = std.bpm; location.hash = '#jazz-band'; }, 'primary'),
-        PP.btn('Open in the lead sheet', function () { loadStandard(std); location.hash = '#jazz-compose'; }))));
+        PP.btn('Open in the lead sheet', function () { loadStandard(std); location.hash = '#jazz-compose'; })),
+      (std.tags || []).length ? h('div', { class: 'meta' }, std.tags.map(function (t) { return h('span', { class: 'chip', text: t }); })) : null,
+      std.ref ? h('p', { class: 'small muted' }, h('a', { href: std.ref, target: '_blank', rel: 'noopener', text: 'More on Learn Jazz Standards' }), ' (opens in a new tab; needs internet). Their page is a separate resource; the chords and analysis here are our own.') : null));
     const chartBox = h('section', { class: 'panel' }, h('h2', { text: 'Chart' }),
       h('p', { class: 'small muted', text: std.minor
         ? 'Roman numerals are read from the relative major, ' + M.pretty(M.pcName(numPc, false)) + ', so the home chord ' + M.pretty(std.key) + 'm shows as vi.'
