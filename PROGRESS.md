@@ -46,3 +46,5 @@ Start Phase 5 (phase5.md if present): theory expansion, jazz standards, analysis
 - Adding an app file: add to FILES in sw.js and bump VERSION (tests/pwa.test.mjs enforces).
 - Never commit the user's untracked files: .ignore, final-prompt.md, phase1.md, phase2.md, phase3.md, phase4.md, "ui redesign prompt.md", ui-reference/, ui-reference.zip, ui_rework_*.html, ui-check/type/.
 - Run tests with `node --test tests/*.test.mjs` (glob form).
+
+- Phase 4 deployed 2026-12-02 from 8655f2e (sw v48), wrangler version 8374d7c2-25b7-4ae7-9391-5332d3edcba4. Deploy needs `--compatibility-date 2026-11-27`.
