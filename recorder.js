@@ -78,8 +78,38 @@
   const BIG_BYTES = 20 * 1024 * 1024; // "Download all" goes one file at a time; warn above this
   const PRIVACY = 'Takes are saved only in this browser on this device. They are never uploaded or synced. Clearing this site\'s data deletes them.';
 
+  // Minimal "stored" (uncompressed) zip: audio is already compressed. files = [{name, bytes: Uint8Array}].
+  let crcTable = null;
+  function crc32(b) {
+    if (!crcTable) { crcTable = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; crcTable[n] = c >>> 0; } }
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < b.length; i++) c = crcTable[(c ^ b[i]) & 255] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function makeZip(files) {
+    const enc = new TextEncoder(), parts = [], central = [];
+    let off = 0;
+    files.forEach(function (f) {
+      const name = enc.encode(f.name), crc = crc32(f.bytes), n = f.bytes.length;
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+      lh.setUint32(14, crc, true); lh.setUint32(18, n, true); lh.setUint32(22, n, true); lh.setUint16(26, name.length, true);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+      ch.setUint32(16, crc, true); ch.setUint32(20, n, true); ch.setUint32(24, n, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+      parts.push(new Uint8Array(lh.buffer), name, f.bytes);
+      central.push(new Uint8Array(ch.buffer), name);
+      off += 30 + name.length + n;
+    });
+    const cdSize = central.reduce(function (a, x) { return a + x.length; }, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+    return new Blob(parts.concat(central, [new Uint8Array(end.buffer)]), { type: 'application/zip' });
+  }
+
   PP.rec = {
-    pickMime: pickMime, formatDuration: formatDuration, takeName: takeName, numberTakes: numberTakes,
+    makeZip: makeZip, crc32: crc32, pickMime: pickMime, formatDuration: formatDuration, takeName: takeName, numberTakes: numberTakes,
     slug: slug, extFor: extFor, fileName: fileName, formatBytes: formatBytes, totalBytes: totalBytes,
     withDefaults: withDefaults, numberBySource: numberBySource,
     MAX_SECONDS: MAX_SECONDS, BIG_BYTES: BIG_BYTES, PRIVACY: PRIVACY
@@ -409,13 +439,31 @@
       next();
     });
 
+    const dlZip = PP.btn('Download as one zip', function () {
+      if (!current.length) return;
+      say('Building zip…'); dlZip.disabled = true;
+      const used = {};
+      Promise.all(current.map(function (t) {
+        return new Response(t.blob).arrayBuffer().then(function (buf) {
+          let name = fileName(t, sourceOf(t.lessonId).title);
+          if (used[name]) { const d = name.lastIndexOf('.'); name = (d > 0 ? name.slice(0, d) : name) + '-' + (++used[name]) + (d > 0 ? name.slice(d) : ''); } else used[name] = 1;
+          return { name: name, bytes: new Uint8Array(buf) };
+        });
+      })).then(function (files) {
+        const u = URL.createObjectURL(makeZip(files)); urls.push(u);
+        download(u, 'scratch-to-changes-recordings.zip');
+        if (alive) say('Saved ' + files.length + ' takes in one zip.');
+      }, function () { if (alive) say('Could not build the zip. Try Download all instead.'); })
+        .then(function () { dlZip.disabled = !current.length; });
+    });
+
     el.appendChild(h('header', { class: 'page-head' },
       h('h1', { text: 'Recordings' }),
       h('p', { class: 'lede', text: 'Every take you have recorded, grouped by lesson and drill.' })));
     el.appendChild(h('section', { class: 'panel' },
       h('p', { class: 'small muted', text: PRIVACY }),
       usageEl,
-      h('div', { class: 'controls' }, dlAll),
+      h('div', { class: 'controls' }, dlAll, dlZip),
       msg));
     el.appendChild(body);
 
@@ -424,7 +472,7 @@
         if (!alive) return;
         freeUrls(); body.innerHTML = '';
         current = takes;
-        dlAll.disabled = !takes.length;
+        dlAll.disabled = !takes.length; dlZip.disabled = !takes.length;
         usage().then(function (u) {
           if (!alive) return;
           let s = u.count + (u.count === 1 ? ' take, ' : ' takes, ') + formatBytes(u.takes);

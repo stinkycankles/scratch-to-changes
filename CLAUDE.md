@@ -41,7 +41,7 @@ Audio needs a user click before it plays (browser rule).
 - Never leave the app broken: every commit loads with no JS errors.
 - Never break saved progress: any store change needs a migration with defaults.
 - No tests, quizzes or gating anywhere. Nothing is locked.
-- Microphone input, never MIDI. Works fully offline. No accounts, backend or sync in this version; keep storage behind one store module.
+- Microphone input, never MIDI. Works fully offline. No accounts. Optional sync (sync.js plus the Worker in sync-server/) is off by default; Export/Import (backup.js) is the local backup. Keep storage behind one store module.
 - No external CDNs for fonts, icons or scripts. Icons are inline SVG.
 - No copyrighted melodies or lyrics: chord progressions and original exercises only.
 - Write lessons and theory in your own words. Cross-check against Open Music Theory (CC BY-SA) and the Maricopa Jazz Theory book (CC BY) when reachable; note disagreements in the content and in `CONTENT-REVIEW.md`. Exercise answers are checked by the music engine, not written by hand.

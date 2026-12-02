@@ -34,10 +34,10 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] A4 Sources and credits (#sources, sources.js; linked from Settings and Theory)  [x] A5 finish: 50 routes x 4 sizes x 2 themes clean, CONTENT-REVIEW.md updated, sw v60
   - [x] Part B: 18 standards + analysis already existed (Round 2). Added guitar improv/voicing texts (data-standards-gtr.js, shown in jazz.js on guitar), 20 analysis drills per instrument (data-analysis-drills.js, tests/analysis-drills.test.mjs), sw v61. Sweep done 2026-12-02: 5616 route/size/theme/instrument checks, 0 JS errors, no sideways scroll, no empty pages
   - [x] Phase 5 finish (phase5-finish.md, sw v62): tests/standards-playback.test.mjs (all 18 sound on both instruments, none failed), tests/topic-links.cjs link audit (lesson pages now list every topic that names them; 11 standards gained theory links), list already ordered Easy/Medium/Hard, style tags + filter + learnjazzstandards.com links (data-standards-meta.js), credits entry, CONTENT-REVIEW 'Needs a human check'. Headless check 1264 checks clean
-- [ ] Phase 6: export/import, PWA, final verification
+- [x] Phase 6 (phase6.md): audit found export/import (backup.js, Settings), manifest, icons, SW with Reload prompt, install hint, persist, offline bar, fonts, ringer note all already built (Phase 0/Round 2). Added: recordings as one zip (recorder.js makeZip, tests/recorder.test.mjs), CLAUDE.md sync rule, sw v63. Final sweep: 342 routes, 2016 route checks (4 sizes x light/dark x piano/guitar), 0 JS errors, no overflow, no empty pages; SW active, 59 files cached, manifest ok, 57 routes load offline; 174 tests pass. Lighthouse not run (no tool); needs a hand check
 
 ## Next actions
-Phase 5 done (sw v61). Next: Phase 6 (export/import, PWA, final verification). Phase 4 needs hand-testing on real devices.
+Phase 6 done (sw v63, not yet deployed; deploy only when asked). Optional next: motion prompt.md. Hand-test on real devices: install on phone/iPad, offline, microphone, export/import, update prompt.
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.

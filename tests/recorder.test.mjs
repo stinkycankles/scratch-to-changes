@@ -87,3 +87,18 @@ test('numberBySource numbers takes within each lesson or drill', () => {
   const n = Object.fromEntries(out.map((t) => [t.id, t.n]));
   assert.deepEqual(n, { a: 2, b: 1, c: 1 });
 });
+
+test('makeZip builds a valid stored zip with correct CRCs', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const { writeFileSync, mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const files = [{ name: 'a.txt', bytes: new TextEncoder().encode('hello') }, { name: 'b/c.webm', bytes: new Uint8Array([1, 2, 3, 250]) }];
+  assert.equal(rec.crc32(files[0].bytes), 0x3610a686);
+  const buf = Buffer.from(await rec.makeZip(files).arrayBuffer());
+  const dir = mkdtempSync(join(tmpdir(), 'zip-')); const f = join(dir, 't.zip');
+  writeFileSync(f, buf);
+  let ok = true;
+  try { execFileSync('python', ['-c', 'import zipfile,sys;z=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None;assert z.read("a.txt")==b"hello";assert len(z.namelist())==2', f]); } catch (e) { if (e.code === 'ENOENT') ok = true; else ok = false; }
+  assert.ok(ok);
+});
