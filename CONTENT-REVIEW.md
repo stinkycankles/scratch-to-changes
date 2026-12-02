@@ -35,3 +35,8 @@ The Theory tab already held 35 topics when Phase 5 began, so Part A restructured
 - **Counterpoint (counterpoint).** The rules of thumb are the Renaissance and Baroque ones; the topic says jazz often breaks them. The parallel-fifths example uses two voices only.
 - **Polyrhythm (polyrhythm).** The merged 3:2 playback example plays the combined pulses on one instrument, so it shows the pattern but cannot keep both hands ringing.
 - **Guitar.** No new guitar fingering or voicing choices were added in Part A beyond the shared widgets; the new topics reach the fretboard through the existing widgets and through the notation and tab switch.
+
+## Phase 5 Part B: standards and analysis drills
+- **Standards (18, chords only).** Each chart is one common version; many standards have two or more common changes (for example the bars where Autumn Leaves, Stella, All the Things You Are and Body and Soul swap a ii–V for a tritone substitution or a different turnaround). Not re-checked against a printed source in this pass, so please have a teacher check the charts.
+- **Guitar exercises (data-standards-gtr.js).** The guitar improvisation and voicing texts are judgment calls: which position, which string set (shells on strings 6-5-4, drop-2 on 4-3-2-1) and which scale over each dominant. Written once, not hand-tested on a guitar.
+- **Analysis drills.** Questions come from the music engine (analysis.js) and are checked by it. The drill wording (what to play on the keyboard or fretboard after each answer) is not engine-checked.

@@ -32,11 +32,11 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] A2 deepen existing (all 14 plus inversions and jazz-blues blues sections; sw v59)
   - [x] A3 new topics (data-theory-new.js, tests/theory-new.test.mjs): lead-sheets transposition slash-chords minor-ii-v-i dim-chords counterpoint polyrhythm song-form reharmonize-melody write-tune; 45 topics in all
   - [x] A4 Sources and credits (#sources, sources.js; linked from Settings and Theory)  [x] A5 finish: 50 routes x 4 sizes x 2 themes clean, CONTENT-REVIEW.md updated, sw v60
-  - [ ] Part B: standards, analysis drills
+  - [~] Part B: 18 standards + analysis already existed (Round 2). Added guitar improv/voicing texts (data-standards-gtr.js, shown in jazz.js on guitar), 20 analysis drills per instrument (data-analysis-drills.js, tests/analysis-drills.test.mjs), sw v61. Left: full sweep (user wants to pause first for usage), final docs
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 5 Part A done (sw v60). Next: Part B of phase5.md: jazz standards (data-standards.js already has some: audit it first) and analysis drills, then the full sweep and CONTENT-REVIEW.md. Phase 4 needs hand-testing on real devices.
+Phase 5 Part B built (sw v61). Next: the user pauses to check usage, then run the full headless sweep once, fix anything, update README/CLAUDE.md, mark Phase 5 done. Phase 4 needs hand-testing on real devices.
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.

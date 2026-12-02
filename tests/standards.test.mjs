@@ -65,3 +65,12 @@ test('theory links point at real topics', () => {
     for (const id of s.theory) assert.ok(ids.has(id), `${s.id}: ${id}`);
   }
 });
+
+test('every standard has a guitar improvisation and voicing exercise', async () => {
+  const { createRequire } = await import('node:module');
+  createRequire(import.meta.url)('../data-standards-gtr.js');
+  globalThis.PP.STANDARDS.forEach(function (s) {
+    assert.ok(s.improvGtr && s.improvGtr.length > 40, s.id + ' improvGtr');
+    assert.ok(s.voicingGtr && s.voicingGtr.length > 40, s.id + ' voicingGtr');
+  });
+});

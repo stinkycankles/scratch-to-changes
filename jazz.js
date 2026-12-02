@@ -467,8 +467,8 @@ window.PP = window.PP || {};
     std.analysis.forEach(function (a) { dl.appendChild(h('dt', { text: 'Bars ' + a.bars })); dl.appendChild(h('dd', { text: a.text })); });
     root.appendChild(h('section', { class: 'panel prose' }, h('h2', { text: 'Analysis' }), dl));
     root.appendChild(h('section', { class: 'panel prose' },
-      h('h2', { text: 'Improvise' }), h('p', { text: std.improv }),
-      h('h2', { text: 'Voicing exercise' }), h('p', { text: std.voicing }),
+      h('h2', { text: 'Improvise' }), h('p', { text: (isGtr() && std.improvGtr ? std.improvGtr : std.improv) }),
+      h('h2', { text: 'Voicing exercise' }), h('p', { text: (isGtr() && std.voicingGtr ? std.voicingGtr : std.voicing) }),
       h('h2', { text: 'Tip' }), h('p', { text: std.tip })));
     const links = std.theory.map(function (id) { return (PP.THEORY || []).filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
     if (links.length) {
