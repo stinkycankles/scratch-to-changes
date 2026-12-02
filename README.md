@@ -8,7 +8,7 @@ Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000.
 - **Course**: 8 stages and 39 lessons. Each lesson opens with a short why and a few short chunks with examples. Deeper notes, common mistakes and jazz links sit in closed dropdowns. Lessons also have staff notation, playable examples, a Practice section with drills, and a recording panel.
 - **Drills**: 92 short, repeatable drills across 12 skills and 3 levels. The Drills tab opens on a level (Beginner, Intermediate, Advanced) with a Start here card of your least-practised skills, skill groups that open and close, a random pick, and search across every level. Each session runs as a stopwatch, a timer or with no time record. Every mode still logs bpm and stats; only the first two log minutes. Analysis drills come with engine-checked quizzes.
 - **Reading**: note, interval, chord, and rhythm readers (`#read`).
-- **Theory**: 35 topics in three levels, each with widgets, 3 checked exercises, and Related links. The page opens on your level, with a Start here card (next unread topics), grouped lists and search across every level. Nothing is locked.
+- **Theory**: 45 topics in three levels. Each page opens with three short sections, the rest sit in dropdowns (Expand all / Collapse all), with playable notation, widgets, checked exercises with feedback, and Related links. Sources and credits is at #sources. The page opens on your level, with a Start here card (next unread topics), grouped lists and search across every level. Nothing is locked.
 - **Ear training**: several modes, including melody echo and a tuner. Answers come from the keyboard, the computer keys, or the mic.
 - **Jazz Lab**: backing band, 18 standards (chord charts only), voicings, improvisation prompts, and a composition/lead-sheet builder.
 - **Microphone**: YIN pitch detection and chroma chord guesses, used for the play-along check under every staff. Audio is analysed live and never stored.
@@ -24,7 +24,7 @@ Serve the folder (`python -m http.server 8000`) and visit http://localhost:8000.
 - `audio.js`  Web Audio synth (piano, bass, drums), sequence player, metronome, backing band, recording mix
 - `ui.js`     DOM helper, localStorage store (`PP.store`), playable keyboard, staff drawing, theory widgets
 - `notation.js`  SVG staff engraver
-- `data-lessons.js`, `data-guitar-lessons.js`, `data-theory.js`, `data-drills.js`, `data-guitar-drills*.js`, `data-standards.js`  all course content
+- `data-lessons.js`, `data-guitar-lessons.js`, `data-theory.js`, `data-theory-deeper.js` (patches), `data-theory-new.js`, `data-drills.js`, `data-guitar-drills*.js`, `data-standards.js`  all course content
 - `levels.js` (the shared level view for Theory and Drills), `drills.js`, `reading.js`, `analysis.js`, `ear.js`, `jazz.js`  the practice tools
 - `mic.js`, `pitch.js`, `mic-panel.js`, `mic-help.js`, `mic-practice.js`, `recorder.js`  microphone input (remembered permission and input choice, per-instrument pitch ranges), the reusable mic panel, the mic help dropdown, the `#listen` practice page, and recordings
 - `backup.js`, `sync.js`  export/import and sync

@@ -159,6 +159,7 @@ window.PP = window.PP || {};
     el.appendChild(h('div', { class: 'two' }, exp, imp));
     el.appendChild(syncPanel());
     if (PP.micHelp) { const mh = PP.micHelp(); mh.classList.add('panel'); el.appendChild(mh); }
+    el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'About the content' }), h('p', {}, 'Where the lessons and theory were checked, and the licences: ', h('a', { href: '#sources', text: 'Sources and credits' }), '.')));
     el.appendChild(h('section', { class: 'panel' }, h('h2', { text: 'On a phone or tablet' }),
       h('ul', {},
         h('li', { text: 'Install it: on iPhone or iPad tap Share, then Add to Home Screen. On Android or desktop Chrome, use Install app in the browser menu. It then works offline.' }),
@@ -468,6 +469,7 @@ window.PP = window.PP || {};
         items.filter(function (it) { return it.level === level; }).sort(function (a, b) { return a.order - b.order; }).forEach(function (it) { if (seen.indexOf(it.group) < 0) seen.push(it.group); });
         return seen;
       } });
+    el.appendChild(h('p', { class: 'small muted' }, 'Where this content was checked: ', h('a', { href: '#sources', text: 'Sources and credits' }), '.'));
   }
   function theoryTopic(el, id) {
     const i = PP.THEORY.map(function (t) { return t.id; }).indexOf(id);
@@ -627,6 +629,7 @@ window.PP = window.PP || {};
     else if (v === 'listen') PP.listen.view(el, cleanup);
     else if (v === 'read') PP.reading.view(el, r.id, cleanup);
     else if (v === 'keys') (PP.shell && PP.shell.instrument() === 'guitar' ? PP.fretboardPage.view(el, cleanup) : keysView(el));
+    else if (v === 'sources') PP.sources.view(el);
     else if (v === 'settings') settingsView(el);
     else homeView(el);
     PP.shell.mark(['path', 'lesson'].indexOf(v) >= 0 ? 'path' : v === 'read' ? 'drills' : v);

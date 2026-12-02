@@ -104,3 +104,40 @@ test('every new topic id is unique and old ids are kept', () => {
   assert.ok(NEWIDS().length >= 5);
   assert.equal(lcm(3, 2), 6);
 });
+
+// motion between two voices, each given as [from, to] midi
+function motion(a, b) {
+  const da = Math.sign(a[1] - a[0]), db = Math.sign(b[1] - b[0]);
+  if (!da && !db) return 'none';
+  if (!da || !db) return 'oblique';
+  if (da !== db) return 'contrary';
+  return 'parallel';
+}
+const midi = n => M.parseName(n).midi;
+test('counterpoint, polyrhythm, form, reharmonizing and writing', () => {
+  accepts('counterpoint', 'C4 and E4 to D4 and F4', motion([midi('C4'), midi('D4')], [midi('E4'), midi('F4')]));
+  accepts('counterpoint', 'holds C4', motion([midi('C4'), midi('C4')], [midi('E4'), midi('F4')]));
+  const lo = [midi('C3'), midi('D3')], hi = [midi('G3'), midi('A3')];
+  assert.equal(motion(lo, hi), 'parallel');
+  assert.equal((hi[0] - lo[0]) % 12, 7); assert.equal((hi[1] - lo[1]) % 12, 7);
+  accepts('counterpoint', 'What is the problem', 'parallel fifths');
+  // the written example: contrary motion with no consecutive perfect intervals
+  const up = ['C5', 'D5', 'E5', 'D5', 'C5'].map(midi), dn = ['C3', 'B2', 'A2', 'B2', 'C3'].map(midi);
+  const ivs = up.map((u, i) => (u - dn[i]) % 12);
+  assert.deepEqual(ivs, [0, 3, 7, 3, 0]);
+  accepts('polyrhythm', '3 against 2', lcm(3, 2));
+  accepts('polyrhythm', '4 against 3', lcm(4, 3));
+  accepts('polyrhythm', 'returns to beat 1'.replace('returns', 'return').replace('return to', 'return to'), lcm(3, 8) / 8);
+  accepts('song-form', 'bridge start', 8 + 8 + 1);
+  accepts('song-form', '4-bar phrase pair', 4 + 4);
+  const c = M.diatonic('C', true).filter(ch => M.chordNames(ch.root || ch.sym.match(/^[A-G][b#]?/)[0], M.parseChord(ch.sym).q).some(n => M.parseName(n).pc === M.parseName('D').pc));
+  accepts('reharmonize-melody', 'contain the melody note D', c.length);
+  assert.ok(M.chordNames('Db', '7').some(n => M.parseName(n).pc === M.parseName('F').pc));
+  accepts('reharmonize-melody', 'still contain F', 'yes');
+  accepts('reharmonize-melody', 'leads to Am7', M.diatonic('A', true)[4].sym);
+  accepts('write-tune', 'repeated a step higher', M.scaleNames('C', 'major')[(M.scaleNames('C', 'major').indexOf('E') + 1) % 7]);
+  accepts('write-tune', '3rd of the chord', M.chordNames('D', 'm7')[1]);
+  // E melody note sits in Cmaj7, Em7, Am7, Fmaj7
+  const e = M.diatonic('C', true).filter(ch => M.chordNames(M.parseChord(ch.sym).root, M.parseChord(ch.sym).q).some(n => M.parseName(n).pc === 4)).map(ch => ch.sym);
+  assert.deepEqual(e.sort(), ['Am7', 'Cmaj7', 'Em7', 'Fmaj7']);
+});

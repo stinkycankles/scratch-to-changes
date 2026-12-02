@@ -106,6 +106,106 @@ window.PP = window.PP || {};
     ]
   });
 
+  NEW.push({
+    id: 'counterpoint', level: 'advanced', group: 'Lines and voice leading', order: 95, title: 'Counterpoint and voice-leading basics',
+    intro: 'Counterpoint is the art of making two or more melodies fit together. The same ideas explain why some chord changes sound smooth and others sound clumsy.',
+    exercises: [
+      { q: 'Two voices move from C4 and E4 to D4 and F4. What kind of motion is it: parallel, contrary or oblique?', a: ['parallel', 'similar', 'parallel motion'], why: 'Both voices move up by a step, in the same direction and by the same distance, so the motion is parallel.' },
+      { q: 'One voice holds C4 while the other moves from E4 to F4. What kind of motion is it?', a: ['oblique', 'oblique motion'], why: 'One voice stays and the other moves, which is oblique motion.' },
+      { q: 'The lower voice moves C3 to D3 and the upper voice G3 to A3. What is the problem?', a: ['parallel fifths', 'parallel 5ths', 'parallel fifth'], why: 'Both intervals are perfect 5ths (7 half steps) and both voices move in the same direction. That makes parallel fifths, which weaken the independence of the voices.' }
+    ],
+    links: { lessons: ['3.2', '7.2'], drills: ['guide-tone-lines', 'triad-inversions-walk'] },
+    sections: [
+      { h: 'Two lines, one sound', html: '<p>In counterpoint each voice is a melody in its own right, and the voices also sound good together. That gives two ways to judge a line: horizontally (is it a good tune?) and vertically (does it fit with the other lines at each beat?). A good bass line is a melody. A good guide-tone line is a melody too. The pairing of the two is counterpoint.</p>' },
+      { h: 'Four kinds of motion', html: '<p>Two voices can move in four ways. <b>Parallel</b> motion keeps the interval the same (both go up a step). <b>Similar</b> motion goes the same direction by different amounts. <b>Contrary</b> motion goes opposite ways. <b>Oblique</b> motion has one voice hold and the other move. Contrary and oblique motion give the lines independence. Parallel motion makes them sound like one thick line. The example plays parallel thirds, then oblique motion (the top note holds), then contrary motion.</p>', play: 'C4+E4:1 D4+F4:1 E4+G4:1 C4+G4:1 D4+F4:1 E4+E4:2' },
+      { h: 'Rules of thumb', html: '<ul><li>Avoid parallel perfect fifths and octaves between independent voices: they fuse the lines into one.</li><li>Prefer contrary motion, especially when approaching a perfect interval.</li><li>Move mostly by step. After a leap, usually step back in the opposite direction.</li><li>Give each voice one high point, so it has a shape.</li><li>Use parallel 3rds and 6ths freely: they sound sweet and keep the lines distinct enough.</li></ul><p>These are guidelines from the style of Renaissance and Baroque music. They explain a lot, but jazz and later music break them on purpose, so treat them as tools.</p>' },
+      { h: 'Counterpoint in a jazz band', html: '<p>A walking bass line against a melody is counterpoint: the bass moves mostly by step while the melody has its own shape. A guide-tone line moves by half steps in contrary or oblique motion against the bass. Even the left hand and right hand in a solo piano arrangement are two voices.</p><p>When you reharmonize or voice chords, listen to the top and bottom voices as a duet. If they run in parallel, try changing one of them.</p>' },
+      { h: 'Voice leading in chords', html: '<p>When a chord changes, keep the notes common to both chords in the same voice and move the others by the smallest step. That is voice leading, and it is counterpoint applied to chords. In C to Am, the notes C and E are in both chords, so hold them and let G move down to A. The result is smooth and needs only one finger to move.</p>', play: 'C4+E4+G4:2 C4+E4+A4:2 D4+F4+A4:2 B3+D4+G4:2' },
+      { h: 'A worked example', html: '<p>Write a bass line for the melody C D E D C. Answer with contrary motion: while the melody climbs (C D E), let the bass descend (C B A), and when the melody comes back down, the bass comes back up. Check each pair of notes: an octave, a third, a fifth, a third, an octave. The two fifths and octaves are never next to each other, so there are no parallel perfect intervals. Always check the vertical sound by playing both lines together.</p>', play: 'C5+C3:1 D5+B2:1 E5+A2:1 D5+B2:1 C5+C3:2' },
+      { h: 'Common mistakes', html: '<ul><li>Writing each voice by itself and never checking the sound together.</li><li>Moving every voice at the same time in the same direction.</li><li>Making a line that leaps around without a clear shape.</li></ul>' }
+    ]
+  });
+
+  NEW.push({
+    id: 'polyrhythm', level: 'advanced', group: 'Arranging and writing', order: 115, title: 'Polyrhythm and advanced rhythm',
+    intro: 'Polyrhythm plays two different pulses at the same time, such as three notes against two. It is the engine of much Afro-Cuban music, and it gives jazz drummers and soloists a way to loosen the beat.',
+    exercises: [
+      { q: 'How many equal pulses are in the shortest grid that holds both 3 against 2?', a: ['6', 'six'], why: 'The smallest number that both 3 and 2 divide into is 6. One hand plays every 2nd pulse, the other every 3rd.' },
+      { q: 'How many equal pulses are in the shortest grid that holds both 4 against 3?', a: ['12', 'twelve'], why: 'The smallest number that both 4 and 3 divide into is 12.' },
+      { q: 'A group of 3 eighth notes repeats in 4/4 (8 eighths per bar). After how many bars does the pattern return to beat 1?', a: ['3', 'three'], why: 'The pattern repeats every 3 eighths and the bar every 8, so they line up again after 24 eighths, which is 3 bars.' }
+    ],
+    links: { lessons: ['5.5'], drills: ['swing-eighths'] },
+    sections: [
+      { h: 'Two pulses at once', html: '<p>A <b>polyrhythm</b> plays two different divisions of the same time span together. Three against two (3:2) fits three even notes in the space where two are played. They line up on the first beat and then drift apart until the next cycle, and that tension and release is the character of the sound.</p><p>Do not confuse it with swing, where the eighth notes are shaped, or with syncopation, where accents move off the beat. Polyrhythm is two separate divisions running together.</p>' },
+      { h: 'Counting it', html: '<p>Find the smallest number both parts divide into. For 3:2 it is 6. Write six pulses: 1 2 3 4 5 6. (The example plays them merged: left hand C and right hand E together, then the right hand, then the left, then the right.) One part plays pulses 1, 3 and 5 (three notes). The other plays pulses 1 and 4 (two notes). Count the six aloud, tap each hand separately, then put them together slowly. For 4:3 the grid is 12 pulses: one part on 1, 4, 7, 10 and the other on 1, 5, 9.</p>', play: 'C3+E4:0.6667 E4:0.3333 C3:0.3333 E4:0.6667' },
+      { h: 'Hemiola', html: '<p>A <b>hemiola</b> is a 3:2 relationship inside a single bar. Two groups of three eighths (6/8) can be felt as three groups of two (3/4). Many Latin and classical rhythms play between these two feels. If you count 1 2 3 4 5 6 and accent 1 and 4, it feels like 6/8. Accent 1, 3 and 5, and it feels like 3/4.</p>' },
+      { h: 'Grouping over the bar line', html: '<p>A pattern of three eighth notes repeated in 4/4 goes against the bar. It takes three bars to line up again, because 3 and 8 only meet at 24 eighths. Players use this to make a phrase that floats across the bar lines. When you solo, think of a short cell of three notes, repeat it, and end the phrase on a strong beat so that the listener hears you land.</p>' },
+      { h: 'In jazz', html: '<p>Jazz drummers and pianists often feel a 3:2 or 4:3 across the pulse and let it come and go. A soloist might play a group of five notes against the beat, or phrase in 3s over a 4/4 bar. This gives lift and surprise, but only if the underlying pulse stays steady. Players who do it well never lose the pulse. They simply imply a second one on top.</p>' },
+      { h: 'Learning it', html: '<p>Practise with a metronome on the slowest pulse. Say the combined pattern aloud, tap the two hands separately on a table, then together. Play one part on a note and the other on a different pitch so that you can hear both. Speed up slowly. When it feels easy, move it to the keyboard or the fretboard, and use it in a simple scale pattern.</p>' },
+      { h: 'Common mistakes', html: '<ul><li>Trying to play both parts at once before each one is solid.</li><li>Rushing the hand that has more notes.</li><li>Letting the metronome drop out too early.</li></ul>' }
+    ]
+  });
+
+  NEW.push({
+    id: 'song-form', level: 'advanced', group: 'Arranging and writing', order: 105, title: 'Song form, phrases and arranging',
+    intro: 'A tune is built from phrases, and phrases are built into sections. Seeing that structure helps you learn tunes faster, write your own, and arrange a performance with a beginning, a middle and an end.',
+    exercises: [
+      { q: 'A 32-bar AABA tune has 8-bar sections. In which bar does the bridge start?', a: ['17', 'bar 17'], why: 'Two 8-bar A sections take bars 1 to 16, so the bridge starts at bar 17.' },
+      { q: 'How many bars are in a 4-bar phrase pair (an antecedent and its consequent)?', a: ['8', 'eight'], why: 'A question phrase and an answer phrase of 4 bars each make 8 bars, which is the same length as an A section.' },
+      { q: 'A question phrase usually ends on which cadence: half or authentic?', a: ['half', 'half cadence'], why: 'A half cadence ends on V, which leaves the music open like a question. The answer phrase ends on an authentic cadence (V to I), which closes it.' }
+    ],
+    links: { lessons: ['8.4'], drills: ['hear-the-form', 'motif-development'] },
+    sections: [
+      { h: 'Phrases and periods', html: '<p>Most tunes divide into <b>phrases</b> of four bars, and two phrases often pair as a <b>period</b>: a question (the antecedent) and an answer (the consequent). The first ends with a half cadence (on V), so it feels unfinished. The second ends with an authentic cadence (V to I), and it finishes. Eight bars make one period.</p><p>Start by listening for these four-bar and eight-bar chunks in any tune you know. You will find that the form is more regular than it first sounds.</p>' },
+      { h: 'Common song forms', html: '<p><b>AABA</b> (32 bars): two matching A sections, a contrasting bridge, and a last A. <b>ABAC</b> (32 bars): the A returns but ends differently the second time. <b>AAB or blues</b> (12 bars): three four-bar phrases. <b>Verse and chorus</b>: contrasting sections that alternate. Many jazz standards come from the first two forms. Knowing the form tells you where you are, where the bridge is coming, and what to save for the end.</p>' },
+      { h: 'Making contrast', html: '<p>Sections need to differ so that the form can be heard. The bridge in AABA often moves to a new key area, changes the rhythm, or moves to a different register. The final A then feels like a return. When you write or arrange, change one or two things at a time: harmony first, then rhythm, then register or texture.</p>' },
+      { h: 'Arranging a performance', html: '<p>A jazz performance usually follows a plan: an <b>intro</b> (often the last four bars or a vamp), the <b>head</b> (the melody), a number of <b>solo choruses</b>, a <b>head out</b> (the melody again) and an <b>ending</b>. Endings include a tag (repeat the last two to four bars three times) or a turnaround. Agree on the plan before you play, so that the whole group knows who solos and where the ending is.</p>' },
+      { h: 'Arranging for yourself', html: '<p>On solo piano or guitar, do the work of the band: play the bass notes, the chords and the melody together, or alternate between them. Decide on a texture for each section: melody with chords on the first A, a walking bass on the second, a freer bridge, and a full return on the last A. The form tells you how to spread your ideas across the whole tune.</p>' },
+      { h: 'A short planning sheet', html: '<ul><li>Key, tempo and feel.</li><li>The form and number of bars in each section.</li><li>Intro and ending plan.</li><li>How many choruses each person solos.</li><li>One change for each section so that the form is audible.</li></ul>' },
+      { h: 'Common mistakes', html: '<ul><li>Playing every chorus at the same volume and density, so nothing builds.</li><li>Losing the bars in the bridge because it feels unfamiliar. Count them.</li><li>Ending without a plan: decide the final chord and who plays it.</li></ul>' }
+    ]
+  });
+
+  NEW.push({
+    id: 'reharmonize-melody', level: 'advanced', group: 'Arranging and writing', order: 120, title: 'Reharmonizing a melody step by step',
+    intro: 'Reharmonizing means keeping the melody and changing the chords under it. Done step by step, it is a repeatable method rather than a trick: check the melody first, then change one chord at a time.',
+    exercises: [
+      { q: 'How many diatonic 7th chords in C major contain the melody note D?', a: ['4', 'four'], why: 'D is in Dm7 (root), Em7 (7th), G7 (5th) and Bm7♭5 (3rd). The other three diatonic sevenths do not contain D.' },
+      { q: 'The melody note is F over G7. Does the tritone substitute D♭7 still contain F? Answer yes or no.', a: ['yes'], why: 'D♭7 is D♭ F A♭ C♭. F is its 3rd, so the melody note stays inside the new chord.' },
+      { q: 'Name the secondary dominant that leads to Am7.', a: ['E7'], why: 'The V7 of A is E7. It leads strongly into Am7, and a ii–V can lead in too (Bm7♭5 to E7).' }
+    ],
+    links: { lessons: ['8.3'], drills: ['harmonize-a-melody', 'reharm-one-note', 'tritone-sub-line'] },
+    sections: [
+      { h: 'Start with the melody', html: '<p>Write the original changes and the melody notes together. For every chord, label the melody notes on the strong beats as a chord tone, an extension or a tension. These are the notes you must keep covered. A new chord has to contain the melody note on a strong beat, or treat it as a pleasant extension (a 9th or 13th). Notes that clash by a half step with a chord tone, such as the 11th on a major chord, usually do not work.</p>' },
+      { h: 'Step 1: list the candidates', html: '<p>For each melody note, list the chords that contain it. In C major, the melody note E fits in Cmaj7 (3rd), Em7 (root), Am7 (5th) and Fmaj7 (7th). That is four chords to choose from for the same note. You can check this against the chords of the key with the diatonic chords widget.</p>', widget: ['diatonic'] },
+      { h: 'Step 2: choose tools', html: '<p>Pick from a small set of tools: swap a chord for its relative minor or major (C to Am), add a ii before a V, insert a secondary dominant before any chord, replace a dominant with its tritone substitute, or borrow a chord from the parallel minor (a ♭VII or iv). One tool at a time keeps you in control.</p>' },
+      { h: 'Step 3: change one chord at a time', html: '<p>Replace a single chord, then play the whole phrase. Listen to the melody note against the new chord. If it sounds right, keep it and move to the next. If it is harsh, change the chord or choose a different tool. A common pattern is to substitute one chord per two bars, so that the original harmony is still audible.</p>' },
+      { h: 'Step 4: check the bass', html: '<p>Play the new roots alone. A good reharmonization usually has a bass line that moves by step or by fifth. The tritone substitute is a good example: D to D♭ to C walks down by half steps. If the new bass line jumps without a reason, consider an inversion (a slash chord) to smooth it.</p>', play: 'D3+F3+A3+C4:3 Db3+F3+Ab3+B3:3 C3+E3+G3+B3:4' },
+      { h: 'A worked example', html: '<p>Take a bar of Cmaj7 with the melody note E, then a bar of Dm7 and G7 with the melody note F held across both, then Cmaj7 again. Replace the first Cmaj7 with Em7 (E is its root). Replace G7 with D♭7: the F is the 3rd of D♭7 (it was the 7th of G7), so the melody still sits inside the chord. The bass now walks E, D, D♭, C, and the melody has not changed at all.</p>' },
+      { h: 'Common mistakes', html: '<ul><li>Choosing chords without checking the melody note.</li><li>Changing every chord at once so that the tune is unrecognisable.</li><li>Forgetting that the bass line is part of the sound.</li><li>Using a substitute that does not resolve where the melody expects.</li></ul>' }
+    ]
+  });
+
+  NEW.push({
+    id: 'write-tune', level: 'advanced', group: 'Arranging and writing', order: 125, title: 'Writing your own tune',
+    intro: 'A tune starts with a small idea. Develop it, shape it into phrases, fit it to chords you choose, and then test it by playing and singing it.',
+    exercises: [
+      { q: 'A motif E G A is repeated a step higher in C major. Which note does the copy start on?', a: ['F'], why: 'Repeating a motif at a different pitch is a sequence. A step above E in C major is F.' },
+      { q: 'What is it called when you flip a motif upside down, so that rises become falls?', a: ['inversion', 'melodic inversion'], why: 'Melodic inversion mirrors each interval: a step up becomes a step down.' },
+      { q: 'Over Dm7, name the 3rd of the chord as a strong target note.', a: ['F'], why: 'Dm7 is D F A C. The 3rd is F, and it is the note that most clearly says "minor" on a strong beat.' }
+    ],
+    links: { lessons: ['8.1', '8.4'], drills: ['motif-development', 'write-melody-over-changes'] },
+    sections: [
+      { h: 'Start with a motif', html: '<p>A <b>motif</b> is a short idea of two to five notes with a clear rhythm. It might be a rise of a third, a repeated note then a leap, or a rhythm that you like. Do not aim for a whole tune at first. Play with the idea and see what it wants to do next.</p>', play: 'E4 G4 A4:2 _:1' },
+      { h: 'Develop it', html: '<p>Write the next phrase from the first. You can repeat it, move it up or down by step (a <b>sequence</b>), flip it upside down (<b>inversion</b>), stretch the rhythm (<b>augmentation</b>), or use only the first part (<b>fragmentation</b>). Each tool keeps the idea recognisable but fresh. A tune that uses one motif in different ways feels unified.</p>', play: 'E4 G4 A4:2 F4 A4 B4:2 D5 B4 G4:2 C5:4' },
+      { h: 'Shape each phrase', html: '<p>Give a four-bar phrase a direction: usually a rise toward a high point and a fall to a resting note. Leave some rests so that the listener can breathe. Vary the lengths of the phrases so that the tune does not feel like a list. End the final phrase on a note that fits the last chord (the root or the 3rd), and the whole thing will feel finished.</p>' },
+      { h: 'Melody over changes', html: '<p>Choose a chord progression first, or write the melody first and find chords for it. Either way, the strong beats should usually be chord tones, especially the 3rd and the 7th, and the weak beats can be passing or neighbour notes. Check each bar by playing the melody over the chord. A melody on a chord tone sounds stable, and on a tension (such as a 9th) it sounds coloured but not wrong.</p>' },
+      { h: 'Choose a form', html: '<p>A twelve-bar blues, an eight-bar period or a 32-bar AABA are good starting points. A fixed form gives you a frame: you only need to decide what happens in each part. Start small: an eight-bar tune is a finished piece.</p>' },
+      { h: 'Test and edit', html: '<p>Play your tune, sing it, and record it with the Recorder. Listen away from the keyboard. Mark any bar you do not like and ask why: is the rhythm too busy, is the melody note a clash, does the phrase never resolve? Change one thing and try again. Most good tunes are edited many times.</p>' },
+      { h: 'Common mistakes', html: '<ul><li>Too many ideas: three motifs and none developed.</li><li>Every phrase the same length and shape.</li><li>No rests, so that the tune has nowhere to breathe.</li><li>No high point, so the melody wanders.</li></ul>' }
+    ]
+  });
+
   // NEW-BATCH-END
 
   NEW.forEach(function (t) { PP.THEORY.push(t); });

@@ -19,3 +19,19 @@ Tested in Node only (`tests/pitch.test.mjs`), with synthetic tones at 44.1 kHz i
 
 ## Levels rework: drill levels
 All 157 drills already had a level, so none were assigned by judgment. Each drill now has a stable `order` (easy to hard, by authoring sequence) within its instrument, level and skill group; tests/drill-levels.test.mjs checks it.
+
+## Phase 5 Part A: theory expansion
+The Theory tab already held 35 topics when Phase 5 began, so Part A restructured and deepened them (short-on-top pages, engine-checked exercises with feedback, playable examples) and added 10 new topics (45 in all). Every exercise answer added in Phase 5 is checked against the music engine in `tests/theory-deeper.test.mjs` and `tests/theory-new.test.mjs`. For a teacher to confirm:
+- **Sources not read line by line.** Open Music Theory and the Maricopa Jazz Theory book both returned HTTP 403 to automated requests, so the new topics were written from standard treatments and were NOT compared passage by passage. Please spot-check against both.
+- **Minor blues (jazz-blues).** The bars 9 and 10 are written as A♭7 then G7 (♭VI7 to V7), with Dm7♭5 then G7 given as the other common version. Players differ; some also play Cm7 for bar 11 and a different turnaround in bar 12.
+- **Other blues forms (jazz-blues).** An 8-bar layout is given as I, V, IV, IV, I, V, I, V. For the 16-bar blues the topic says there is no single fixed chart. I was not certain of a standard layout, so none is given. Please check.
+- **Scale for V7 in a minor ii–V–i (minor-ii-v-i).** The topic lists altered, half-whole and Phrygian dominant and says teachers disagree. The ii chord is given locrian with a natural 9th (D locrian ♮2) as the usual choice, which some teachers would call a melodic-minor mode rather than locrian.
+- **Rootless Dm7♭5 voicing** F A♭ C E (♭3 ♭5 ♭7 9) uses the natural 9th, as the voicing engine does. Some players use the ♭9 (E♭) on half-diminished chords.
+- **Diminished 7th spelling (dim-chords).** With C as root the top note is strictly B𝄫; the topic says charts and players write it as A. Confirm the wording.
+- **Common-tone diminished (dim-chords).** The topic only says that the other voices move by step; the exact resolutions vary with voice leading.
+- **F/G and D/C slash chords (slash-chords).** F/G is described as a G9sus4 sound without the 5th, and D/C as a C lydian colour (C, 9, ♯11, 13) without a 3rd. Other names exist (for example C6/9♯11).
+- **Chord-symbol variants (lead-sheets).** Cmaj7, CΔ and CM7, and Cm7 and C−7, are listed as equivalents; some publishers use CΔ only for maj7 with a ♯11 implied or other conventions.
+- **Transposing instruments (transposition).** B♭ instruments sound a major 2nd below written, E♭ alto sax a major 6th below written. Baritone sax (an octave lower again) is left out on purpose.
+- **Counterpoint (counterpoint).** The rules of thumb are the Renaissance and Baroque ones; the topic says jazz often breaks them. The parallel-fifths example uses two voices only.
+- **Polyrhythm (polyrhythm).** The merged 3:2 playback example plays the combined pulses on one instrument, so it shows the pattern but cannot keep both hands ringing.
+- **Guitar.** No new guitar fingering or voicing choices were added in Part A beyond the shared widgets; the new topics reach the fretboard through the existing widgets and through the notation and tab switch.

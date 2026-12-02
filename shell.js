@@ -20,7 +20,7 @@ window.PP = window.PP || {};
     ];
   }
   const TABS = [['home', 'Today', 'home'], ['path', 'Course', 'route'], ['drills', 'Drills', 'barbell'], ['ear', 'Ear', 'ear'], ['more', 'More', 'dots']];
-  const MORE = ['theory', 'jazz', 'keys', 'settings', 'recordings', 'listen', 'more'];
+  const MORE = ['theory', 'jazz', 'keys', 'settings', 'recordings', 'listen', 'more', 'sources'];
 
   function link(n, cls) {
     const a = h('a', { href: '#' + n[0], 'data-v': n[0], class: cls || '' });

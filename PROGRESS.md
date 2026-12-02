@@ -27,16 +27,16 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
 - [x] Levels rework (levels rework prompt.md; Phase 5 not done, so only existing topics are levelled; new topics slot in via level/group/order)
   - [x] 1 theory topics get level, group, order (tests/theory-levels.test.mjs; beginner 11, intermediate 14, advanced 10); new `theory` store section (read marks) + pref.levels, sw v50
   - [x] 2 drills: stable `order` per instrument/level/skill (57/57/43), no drill lacked a level, sw v51  [x] 3 rebuild #theory and #drills (levels.js PP.levelsUI: level seg, Start here, details groups, search, deep links; sw v56; sweep of 375 checks passed, 0 JS errors)  [x] 4 docs, report
-- [~] Phase 5 (phase5.md, two parts). The Theory tab already had 35 topics, so Part A = new short-on-top renderer + deepen + about 10 new topics
+- [~] Phase 5 (phase5.md, two parts; Part A DONE). The Theory tab already had 35 topics, so Part A = new short-on-top renderer + deepen + about 10 new topics
   - [x] Part A infra: topic page = 3 open sections, rest in `<details>` with Expand/Collapse all, Related as a dropdown, section `play` (notation + Play), exercise `why`; data-theory-deeper.js patches topics by id (PATCH + PP.applyTheoryPatches); tests/theory-deeper.test.mjs checks every added answer against the engine; sw v58
   - [x] A2 deepen existing (all 14 plus inversions and jazz-blues blues sections; sw v59)
-  - [~] A3 new topics (data-theory-new.js, tests/theory-new.test.mjs): [x] lead-sheets transposition slash-chords minor-ii-v-i dim-chords [ ] counterpoint polyrhythm song-form reharmonize-melody write-tune, plus minor/16-bar blues sections in jazz-blues
-  - [ ] A4 Sources and credits page  [ ] A5 finish (sweep of theory routes, CONTENT-REVIEW.md)
+  - [x] A3 new topics (data-theory-new.js, tests/theory-new.test.mjs): lead-sheets transposition slash-chords minor-ii-v-i dim-chords counterpoint polyrhythm song-form reharmonize-melody write-tune; 45 topics in all
+  - [x] A4 Sources and credits (#sources, sources.js; linked from Settings and Theory)  [x] A5 finish: 50 routes x 4 sizes x 2 themes clean, CONTENT-REVIEW.md updated, sw v60
   - [ ] Part B: standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 5 Part A in progress (see Phases). Resume at A2 (next batch: modes extensions substitution forms inversions). Phase 4 needs hand-testing on real devices (real guitar and piano with the mic, recording and playback on phone and iPad, iOS mic permission).
+Phase 5 Part A done (sw v60). Next: Part B of phase5.md: jazz standards (data-standards.js already has some: audit it first) and analysis drills, then the full sweep and CONTENT-REVIEW.md. Phase 4 needs hand-testing on real devices.
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.
