@@ -23,6 +23,7 @@ Audio needs a user click before it plays (browser rule).
 - Drill sessions (`PP.session`) have three modes: 'stopwatch', 'timer' and 'none'. All of them log through `PP.drills.log`, and 'none' logs 0 minutes but keeps the bpm.
 - `#theory` and `#drills` share `levels.js` (`PP.levelsUI.page`): search, level `.seg`, Start here, `<details>` groups. Topics and drills carry `level`, `group`/`skill` and `order`; new ones slot in by those fields. The level is remembered in `pref.levels[page][instrument]`, opening a topic or drill sets it, and theory read marks live in the `theory` store section.
 - Theory topics: `data-theory.js` holds the first 35; `data-theory-deeper.js` patches them by id (extra sections, `play` examples, exercises with `why`); `data-theory-new.js` appends new topics. A topic shows its first `top` (default 3) sections open and the rest in `<details>`. Every added exercise answer is checked in `tests/theory-deeper.test.mjs` / `theory-new.test.mjs`. `#sources` is the credits page (sources.js).
+- Standards: `data-standards.js` (18, chords only) plus `data-standards-gtr.js` (guitar improv/voicing texts by id). Analysis drills: `data-analysis-drills.js` (narrowed specs of the quiz kinds in `analysis.js`); 20 per instrument.
 - Content lives in `data-lessons.js`, `data-theory.js`, `data-drills.js` and `data-standards.js`; edit those to change the course.
 
 ## Conventions
