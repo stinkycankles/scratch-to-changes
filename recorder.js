@@ -164,7 +164,10 @@
     return {
       // Only call from a click: the browser shows its permission prompt.
       start: function () {
-        return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
+        const dev = PP.mic && PP.mic.memory ? PP.mic.memory().device : '';
+        const audio = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+        if (dev) audio.deviceId = { ideal: dev }; // the input chosen in the mic panel
+        return navigator.mediaDevices.getUserMedia({ audio: audio })
           .then(function (s) {
             stream = s;
             mixed = opts.band && PP.audio && PP.audio.mix ? PP.audio.mix(s) : null;
@@ -354,7 +357,7 @@
         if (!take) { if (alive) say('Nothing was recorded.'); return; }
         const bpm = opts.bpm ? Math.round(Number(opts.bpm()) || 0) : 0;
         return add({ lessonId: lessonId, created: Date.now(), duration: take.duration, mime: take.mime, blob: take.blob, bpm: bpm, band: band, title: '', note: '', instrument: PP.shell ? PP.shell.instrument() : 'piano' })
-          .then(function () { if (alive) { say(''); refresh(); } }, function () { if (alive) say('Could not save the take (the browser storage may be full).'); });
+          .then(function () { if (alive) { say(''); refresh(); } }, function (e) { if (alive) say(e && e.name === 'QuotaExceededError' ? 'This device is out of space for takes. Delete some old takes on the Recordings page, then record again.' : 'Could not save the take (the browser storage may be full or blocked).'); });
       });
     }
 
