@@ -136,7 +136,34 @@
     try { return Object.assign({ url: '', code: '', rev: 0, syncedAt: null, dirty: false }, JSON.parse(localStorage.getItem(CFG_KEY)) || {}); }
     catch (e) { return { url: '', code: '', rev: 0, syncedAt: null, dirty: false }; }
   }
-  function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {} }
+  let storeOk = true;
+  function saveCfg() { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); storeOk = true; } catch (e) { storeOk = false; } }
+  // One plain-language message per failure. A failed fetch (TypeError) never says why, so list the usual causes.
+  function netMsg() {
+    if (navigator.onLine === false) return 'This device is offline. Progress is kept here and will sync when you are back online.';
+    return 'Could not reach the sync server. Check the address is exactly the one your other device uses, starts with https:// and is typed without spaces. If it is right, the server may be down, or a content blocker, VPN or iCloud Private Relay may be blocking it. Progress is kept here and will sync later.';
+  }
+  function checkUrl(url) {
+    if (!url) throw new Error('The Sync server box is empty. Type your server address (like https://your-worker.workers.dev) into it, then try again. The code alone is not enough.');
+    if (/^http:\/\//i.test(url)) throw new Error('Use https:// rather than http://. Browsers on iPhone and iPad block plain http from this page.');
+    if (!/^https:\/\/[^\s\/]+\.[^\s\/]+/i.test(url)) throw new Error('That does not look like a server address. It should start with https:// and look like https://your-worker.workers.dev (no spaces).');
+  }
+  function codeMsg(raw, code) {
+    if (!code) return 'The code box is empty. Paste the 26-character code from your other device.';
+    if (code.length !== 26) return 'The code has ' + code.length + ' usable characters but needs 26. Spaces and capitals do not matter; check nothing was cut off or added when you copied it.';
+    return 'That is not a valid sync code. Codes use only the letters a to z and the digits 2 to 7.';
+  }
+  async function bodyJson(r) {
+    try { return await r.json(); } catch (e) { throw new Error('The address answered, but not like a sync server (no data came back). Check you used the Worker address and not another website.'); }
+  }
+  function statusMsg(r, j) {
+    if (r.status === 404 && j && j.error === 'not found') return 'The server answered but this is not the sync address (page not found). Check the address.';
+    if (r.status === 400) return 'The server rejected the code as invalid. Check it for typos.';
+    if (r.status === 413) return 'Your progress is too big for the server (over 512 KB).';
+    if (r.status === 403 || r.status === 401) return 'The server refused the request (' + r.status + '). Check the address and that the Worker allows access.';
+    if (r.status >= 500) return 'The sync server had a problem (error ' + r.status + '). Try again in a minute.';
+    return 'The server answered with error ' + r.status + '.';
+  }
   function enabled() { return !!(cfg.code && cfg.url); }
   function set(st, msg) { status = st; message = msg || ''; watchers.forEach(function (f) { try { f(); } catch (e) {} }); }
   function endpoint() { return cfg.url + '/v1/sync/' + cfg.code; }
@@ -156,7 +183,7 @@
     if (body !== undefined) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
     return fetch(endpoint(), opt);
   }
-  function httpErr(r) { const e = new Error('Server said ' + r.status); e.http = r.status; return e; }
+  function httpErr(r) { const e = new Error(statusMsg(r)); e.http = r.status; return e; }
 
   async function push() {
     for (let i = 0; i < 4; i++) {
@@ -208,7 +235,9 @@
       set('idle');
       if (changed !== false) refreshView();
     } catch (e) {
-      set(navigator.onLine === false || !e.http ? 'offline' : 'error', e.http ? e.message : 'Could not reach the sync server. Progress is kept here and will sync later.');
+      const net = !e.http && e instanceof TypeError;
+      set(navigator.onLine === false || net ? 'offline' : 'error', (net || navigator.onLine === false) ? netMsg() : e.message);
+      if (!storeOk) message += ' Also: this browser would not save the sync settings, so sync may turn off after a reload (private browsing, or storage blocked).';
     } finally {
       busy = false;
       if (again) { again = false; setTimeout(syncNow, 500); }
@@ -242,23 +271,27 @@
     // Start a new code: this device's progress becomes the first copy on the server.
     create: async function (url) {
       url = cleanUrl(url);
-      if (!/^https?:\/\//.test(url)) throw new Error('Enter the server address, starting with https://');
+      checkUrl(url);
       cfg = { url: url, code: newCode(), rev: 0, syncedAt: null, dirty: true }; saveCfg();
+      if (!storeOk) throw new Error('This browser will not store the sync settings (private browsing or blocked storage), so sync cannot stay on. Turn off private browsing or allow website data, then try again.');
       await syncNow();
       return cfg.code;
     },
     // Join an existing code: merge what is on the server with what is here, then upload the result.
     join: async function (url, code) {
-      url = cleanUrl(url); code = cleanCode(code);
-      if (!/^https?:\/\//.test(url)) throw new Error('Enter the server address, starting with https://');
-      if (!CODE_RE.test(code)) throw new Error('A sync code is 26 letters and digits (2 to 7).');
+      const rawCode = code; url = cleanUrl(url); code = cleanCode(code);
+      checkUrl(url);
+      if (!CODE_RE.test(code)) throw new Error(codeMsg(rawCode, code));
       const prev = cfg;
       cfg = { url: url, code: code, rev: 0, syncedAt: null, dirty: false };
       let r;
-      try { r = await req('GET'); } catch (e) { cfg = prev; throw new Error('Could not reach the sync server.'); }
-      if (r.status === 404) { cfg = prev; throw new Error('No progress found for that code on this server.'); }
+      try { r = await req('GET'); } catch (e) { cfg = prev; throw new Error(netMsg()); }
+      if (r.status === 404) {
+        const nf = await r.json().catch(function () { return null; }); cfg = prev;
+        throw new Error(nf && nf.error === 'no data for this code' ? 'The server is reachable, but it has no progress saved under that code. Check the code, or that this is the same server your other device uses.' : statusMsg(r, nf));
+      }
       if (r.status !== 200) { cfg = prev; throw httpErr(r); }
-      const j = await r.json();
+      let j; try { j = await bodyJson(r); } catch (e) { cfg = prev; throw e; }
       PP.store.replace(mergeRoot(PP.store.root, j.data));
       cfg.rev = j.rev; cfg.dirty = true; saveCfg();
       await syncNow();

@@ -185,7 +185,7 @@ window.PP = window.PP || {};
       const s = Math.round((Date.now() - new Date(iso)) / 1000);
       return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : new Date(iso).toLocaleString();
     }
-    function input(id, value, ph) { return h('input', { type: 'text', id: id, value: value || '', placeholder: ph, autocomplete: 'off', spellcheck: 'false' }); }
+    function input(id, value, ph) { return h('input', { type: 'text', id: id, value: value || '', placeholder: ph, autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }); }
     let armed = false;
     function draw() {
       body.textContent = '';
