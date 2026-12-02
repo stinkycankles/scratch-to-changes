@@ -12,7 +12,7 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
   - [x] 3 Drills tab: real library on piano (pills, search, rows, random, group by skill); guitar stays Coming soon, sw v18
   - [x] 4 Rewrite 39 lessons short-on-top, one stage per commit: [x]1 [x]2 [x]3 [x]4 [x]5 [x]6 [x]7 [x]8
   - [x] 5 Finish: sweep 1857 routes x 4 sizes x 2 themes, 0 JS errors; drill logging in all 3 modes checked; docs updated
-- [x] Phase 3: notation, tab and guitar (Parts A and B done, sw v42)
+- [x] Phase 3: notation, tab and guitar (Parts A and B done, sw v42, deployed 2026-12-01 from a35009d, wrangler 85e83146)
   - [x] A1 notation + tab renderer (tab.js, PP.score; Notation/Tab/Both per instrument in pref.score; guitar staff 8va; play strings take S/F, NAME@S, h/p/s/b/bh/r/v, !pm !lr !st !ar)
   - [x] A2 reading practice (reading.js + reading-gtr.js: note/interval/chord/rhythm readers, guitar fretboard-notes and read-tab, PP.Fretboard, weak notes weighted, per-instrument stats, drills skill reading; sw v28)
   - [x] A3 guitar engine + plucked voice
@@ -23,12 +23,12 @@ Marks: `[ ]` not started, `[~]` in progress, `[x]` done. Not an app file: never 
 - [~] Phase 4: microphone and recording (prompt: phase4.md; mic.js, recorder.js already existed from Round 2, so each step is a gap-fill)
   - [x] 1 mic.js: remembered permission/device (pref.mic), device choice + fallback, mic-panel.js (PP.micPanel), sw v43
   - [x] 2 pitch.js (PP.pitch ranges, guitar written note, chord guess, tests/pitch.test.mjs, accuracy in CONTENT-REVIEW.md, sw v44)
-  - [ ] 3 use in app  [ ] 4 recorder audit  [ ] 5 help page  [ ] finish sweep + docs
+  - [x] 3 use in app: #listen (mic-practice.js: note/scale drills, in-time check, on-screen fallback, sw v46, #listen loads clean on both instruments) done; echo ear + reader already play-answerable  [ ] 4 recorder audit  [ ] 5 help page  [ ] finish sweep + docs
 - [ ] Phase 5: theory expansion, jazz standards, analysis drills
 - [ ] Phase 6: export/import, PWA, final verification
 
 ## Next actions
-Phase 4 step 3: use the mic in the app (note/scale drills lighting staff/tab/fretboard, note reader by playing, echo ear, play-along check, non-mic fallbacks).
+Phase 4 step 4: recorder.js audit and gap-fill (mime, IndexedDB, list, compare). Step 3 is committed.
 
 ## Decisions
 - Lesson rewrite format: new fields `why`, `chunks` [{t, d, eg}], `more` {deeper, works, example, mistakes, jazz}; old `learn` stays as source for Phase 1 checks only when still used. `ex`, `check`, `warm`, ids unchanged.

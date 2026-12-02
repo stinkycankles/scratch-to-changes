@@ -5,7 +5,7 @@
   'use strict';
   const PP = window.PP;
   if (!PP || !PP.mic || !PP.mic.toggle) return;
-  const h = PP.h;
+  const h = function () { return PP.h.apply(null, arguments); };
 
   PP.micPanel = function (opts) {
     opts = opts || {};

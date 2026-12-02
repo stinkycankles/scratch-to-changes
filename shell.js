@@ -20,7 +20,7 @@ window.PP = window.PP || {};
     ];
   }
   const TABS = [['home', 'Today', 'home'], ['path', 'Course', 'route'], ['drills', 'Drills', 'barbell'], ['ear', 'Ear', 'ear'], ['more', 'More', 'dots']];
-  const MORE = ['theory', 'jazz', 'keys', 'settings', 'recordings', 'more'];
+  const MORE = ['theory', 'jazz', 'keys', 'settings', 'recordings', 'listen', 'more'];
 
   function link(n, cls) {
     const a = h('a', { href: '#' + n[0], 'data-v': n[0], class: cls || '' });
@@ -68,7 +68,7 @@ window.PP = window.PP || {};
     el.appendChild(h('div', { class: 'page-head' }, h('h1', { class: 't-title', text: 'More' })));
     const rows = h('div', { class: 'card rows' });
     navItems().filter(function (n) { return ['theory', 'jazz', 'keys', 'settings'].indexOf(n[0]) >= 0; })
-      .concat([['recordings', 'Recordings', 'mic'], ['pick', 'Choose instrument', 'switch']])
+      .concat([['listen', 'Play and listen', 'mic'], ['recordings', 'Recordings', 'mic'], ['pick', 'Choose instrument', 'switch']])
       .forEach(function (n) {
         const a = h('a', { class: 'row', href: '#' + n[0] });
         a.innerHTML = PP.icon(n[2], 20) + '<span class="row-main"><span class="row-title">' + PP.esc(n[1]) + '</span></span>' + PP.icon('chevron-right', 18);
